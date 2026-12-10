@@ -97,185 +97,17 @@ bufr:
     atmosphericChemicalOrPhysicalConstituentType1:
       query: "*/ATCT[1]"
 
-    pressureMixrvqsq1:
-      query: "*/MIXRVQSQ{1}/PRLC"
+    pressureMixrvqsq:
+      query: "*/MIXRVQSQ/PRLC"
 
-    pressureMixrvqsq2:
-      query: "*/MIXRVQSQ{2}/PRLC"
+    decimalScaleOfFollowingValues1:
+      query: "*/MIXRVQSQ/DSFTV[1]"
 
-    pressureMixrvqsq3:
-      query: "*/MIXRVQSQ{3}/PRLC"
+    decimalScaleOfFollowingValues2:
+      query: "*/MIXRVQSQ/DSFTV[2]"
 
-    pressureMixrvqsq4:
-      query: "*/MIXRVQSQ{4}/PRLC"
-
-    pressureMixrvqsq5:
-      query: "*/MIXRVQSQ{5}/PRLC"
-
-    pressureMixrvqsq6:
-      query: "*/MIXRVQSQ{6}/PRLC"
-
-    pressureMixrvqsq7:
-      query: "*/MIXRVQSQ{7}/PRLC"
-
-    pressureMixrvqsq8:
-      query: "*/MIXRVQSQ{8}/PRLC"
-
-    pressureMixrvqsq9:
-      query: "*/MIXRVQSQ{9}/PRLC"
-
-    pressureMixrvqsq10:
-      query: "*/MIXRVQSQ{10}/PRLC"
-
-    pressureMixrvqsq11:
-      query: "*/MIXRVQSQ{11}/PRLC"
-
-    pressureMixrvqsq12:
-      query: "*/MIXRVQSQ{12}/PRLC"
-
-    pressureMixrvqsq13:
-      query: "*/MIXRVQSQ{13}/PRLC"
-
-    pressureMixrvqsq14:
-      query: "*/MIXRVQSQ{14}/PRLC"
-
-    pressureMixrvqsq15:
-      query: "*/MIXRVQSQ{15}/PRLC"
-
-    decimalScaleOfFollowingValues11:
-      query: "*/MIXRVQSQ{1}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues12:
-      query: "*/MIXRVQSQ{2}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues13:
-      query: "*/MIXRVQSQ{3}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues14:
-      query: "*/MIXRVQSQ{4}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues15:
-      query: "*/MIXRVQSQ{5}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues16:
-      query: "*/MIXRVQSQ{6}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues17:
-      query: "*/MIXRVQSQ{7}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues18:
-      query: "*/MIXRVQSQ{8}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues19:
-      query: "*/MIXRVQSQ{9}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues110:
-      query: "*/MIXRVQSQ{10}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues111:
-      query: "*/MIXRVQSQ{11}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues112:
-      query: "*/MIXRVQSQ{12}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues113:
-      query: "*/MIXRVQSQ{13}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues114:
-      query: "*/MIXRVQSQ{14}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues115:
-      query: "*/MIXRVQSQ{15}/DSFTV[1]"
-
-    decimalScaleOfFollowingValues21:
-      query: "*/MIXRVQSQ{1}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues22:
-      query: "*/MIXRVQSQ{2}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues23:
-      query: "*/MIXRVQSQ{3}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues24:
-      query: "*/MIXRVQSQ{4}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues25:
-      query: "*/MIXRVQSQ{5}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues26:
-      query: "*/MIXRVQSQ{6}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues27:
-      query: "*/MIXRVQSQ{7}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues28:
-      query: "*/MIXRVQSQ{8}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues29:
-      query: "*/MIXRVQSQ{9}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues210:
-      query: "*/MIXRVQSQ{10}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues211:
-      query: "*/MIXRVQSQ{11}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues212:
-      query: "*/MIXRVQSQ{12}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues213:
-      query: "*/MIXRVQSQ{13}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues214:
-      query: "*/MIXRVQSQ{14}/DSFTV[2]"
-
-    decimalScaleOfFollowingValues215:
-      query: "*/MIXRVQSQ{15}/DSFTV[2]"
-
-    qiWithoutForecastMixrvqsq1:
-      query: "*/MIXRVQSQ{1}/PCCF"
-
-    qiWithoutForecastMixrvqsq2:
-      query: "*/MIXRVQSQ{2}/PCCF"
-
-    qiWithoutForecastMixrvqsq3:
-      query: "*/MIXRVQSQ{3}/PCCF"
-
-    qiWithoutForecastMixrvqsq4:
-      query: "*/MIXRVQSQ{4}/PCCF"
-
-    qiWithoutForecastMixrvqsq5:
-      query: "*/MIXRVQSQ{5}/PCCF"
-
-    qiWithoutForecastMixrvqsq6:
-      query: "*/MIXRVQSQ{6}/PCCF"
-
-    qiWithoutForecastMixrvqsq7:
-      query: "*/MIXRVQSQ{7}/PCCF"
-
-    qiWithoutForecastMixrvqsq8:
-      query: "*/MIXRVQSQ{8}/PCCF"
-
-    qiWithoutForecastMixrvqsq9:
-      query: "*/MIXRVQSQ{9}/PCCF"
-
-    qiWithoutForecastMixrvqsq10:
-      query: "*/MIXRVQSQ{10}/PCCF"
-
-    qiWithoutForecastMixrvqsq11:
-      query: "*/MIXRVQSQ{11}/PCCF"
-
-    qiWithoutForecastMixrvqsq12:
-      query: "*/MIXRVQSQ{12}/PCCF"
-
-    qiWithoutForecastMixrvqsq13:
-      query: "*/MIXRVQSQ{13}/PCCF"
-
-    qiWithoutForecastMixrvqsq14:
-      query: "*/MIXRVQSQ{14}/PCCF"
-
-    qiWithoutForecastMixrvqsq15:
-      query: "*/MIXRVQSQ{15}/PCCF"
+    qiWithoutForecastMixrvqsq:
+      query: "*/MIXRVQSQ/PCCF"
 
     atmosphericChemicalOrPhysicalConstituentType2:
       query: "*/ATCT[2]"
@@ -283,29 +115,8 @@ bufr:
     profileOzoneQuality:
       query: "*/SBUVPOQ"
 
-    spectrographicWavelength1:
-      query: "*/WAVCLDSQ{1}/WAVL"
-
-    spectrographicWavelength2:
-      query: "*/WAVCLDSQ{2}/WAVL"
-
-    spectrographicWavelength3:
-      query: "*/WAVCLDSQ{3}/WAVL"
-
-    spectrographicWavelength4:
-      query: "*/WAVCLDSQ{4}/WAVL"
-
-    spectrographicWavelength5:
-      query: "*/WAVCLDSQ{5}/WAVL"
-
-    spectrographicWavelength6:
-      query: "*/WAVCLDSQ{6}/WAVL"
-
-    spectrographicWavelength7:
-      query: "*/WAVCLDSQ{7}/WAVL"
-
-    spectrographicWavelength8:
-      query: "*/WAVCLDSQ{8}/WAVL"
+    spectrographicWavelength:
+      query: "*/WAVCLDSQ/WAVL"
 
     # ObsValue
     airPressure:
@@ -329,74 +140,11 @@ bufr:
     ozoneLayer2:
       query: "*/OZOPQLSQ/OZOP[2]"
 
-    scaledSignificandOfVolumetricMixingRatio1:
-      query: "*/MIXRVQSQ{1}/MIXRV"
+    scaledSignificandOfVolumetricMixingRatio:
+      query: "*/MIXRVQSQ/MIXRV"
 
-    scaledSignificandOfVolumetricMixingRatio2:
-      query: "*/MIXRVQSQ{2}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio3:
-      query: "*/MIXRVQSQ{3}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio4:
-      query: "*/MIXRVQSQ{4}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio5:
-      query: "*/MIXRVQSQ{5}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio6:
-      query: "*/MIXRVQSQ{6}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio7:
-      query: "*/MIXRVQSQ{7}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio8:
-      query: "*/MIXRVQSQ{8}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio9:
-      query: "*/MIXRVQSQ{9}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio10:
-      query: "*/MIXRVQSQ{10}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio11:
-      query: "*/MIXRVQSQ{11}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio12:
-      query: "*/MIXRVQSQ{12}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio13:
-      query: "*/MIXRVQSQ{13}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio14:
-      query: "*/MIXRVQSQ{14}/MIXRV"
-
-    scaledSignificandOfVolumetricMixingRatio15:
-      query: "*/MIXRVQSQ{15}/MIXRV"
-
-    cloudAmountWavcldsq1:
-      query: "*/WAVCLDSQ{1}/CLDMNT"
-
-    cloudAmountWavcldsq2:
-      query: "*/WAVCLDSQ{2}/CLDMNT"
-
-    cloudAmountWavcldsq3:
-      query: "*/WAVCLDSQ{3}/CLDMNT"
-
-    cloudAmountWavcldsq4:
-      query: "*/WAVCLDSQ{4}/CLDMNT"
-
-    cloudAmountWavcldsq5:
-      query: "*/WAVCLDSQ{5}/CLDMNT"
-
-    cloudAmountWavcldsq6:
-      query: "*/WAVCLDSQ{6}/CLDMNT"
-
-    cloudAmountWavcldsq7:
-      query: "*/WAVCLDSQ{7}/CLDMNT"
-
-    cloudAmountWavcldsq8:
-      query: "*/WAVCLDSQ{8}/CLDMNT"
+    cloudAmountWavcldsq:
+      query: "*/WAVCLDSQ/CLDMNT"
 
     # QualityMarker
     typeOfLimitRepresentedByFollowingValue:
@@ -404,10 +152,14 @@ bufr:
 
 encoder:
   dimensions:
+    - name: Mixrvqsq
+      path: "*/MIXRVQSQ"
     - name: Ozopqlsq
       path: "*/OZOPQLSQ"
     - name: Lincofsq
       path: "*/OZOPQLSQ/LINCOFSQ"
+    - name: Wavcldsq
+      path: "*/WAVCLDSQ"
 
   globals:
     - name: "description"
@@ -604,334 +356,22 @@ encoder:
       chunks: [1000000]
       longName: "Atmospheric Chemical Or Physical Constituent Type"
 
-    - name: "MetaData/pressureMixrvqsq1"
-      source: variables/pressureMixrvqsq1
-      chunks: [1000000]
-      longName: "Pressure (1)"
+    - name: "MetaData/pressureMixrvqsq"
+      source: variables/pressureMixrvqsq
+      longName: "Pressure"
       units: "Pa"
 
-    - name: "MetaData/pressureMixrvqsq2"
-      source: variables/pressureMixrvqsq2
-      chunks: [1000000]
-      longName: "Pressure (2)"
-      units: "Pa"
+    - name: "MetaData/decimalScaleOfFollowingValues1"
+      source: variables/decimalScaleOfFollowingValues1
+      longName: "Decimal Scale Of Following Values"
 
-    - name: "MetaData/pressureMixrvqsq3"
-      source: variables/pressureMixrvqsq3
-      chunks: [1000000]
-      longName: "Pressure (3)"
-      units: "Pa"
+    - name: "MetaData/decimalScaleOfFollowingValues2"
+      source: variables/decimalScaleOfFollowingValues2
+      longName: "Decimal Scale Of Following Values"
 
-    - name: "MetaData/pressureMixrvqsq4"
-      source: variables/pressureMixrvqsq4
-      chunks: [1000000]
-      longName: "Pressure (4)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq5"
-      source: variables/pressureMixrvqsq5
-      chunks: [1000000]
-      longName: "Pressure (5)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq6"
-      source: variables/pressureMixrvqsq6
-      chunks: [1000000]
-      longName: "Pressure (6)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq7"
-      source: variables/pressureMixrvqsq7
-      chunks: [1000000]
-      longName: "Pressure (7)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq8"
-      source: variables/pressureMixrvqsq8
-      chunks: [1000000]
-      longName: "Pressure (8)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq9"
-      source: variables/pressureMixrvqsq9
-      chunks: [1000000]
-      longName: "Pressure (9)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq10"
-      source: variables/pressureMixrvqsq10
-      chunks: [1000000]
-      longName: "Pressure (10)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq11"
-      source: variables/pressureMixrvqsq11
-      chunks: [1000000]
-      longName: "Pressure (11)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq12"
-      source: variables/pressureMixrvqsq12
-      chunks: [1000000]
-      longName: "Pressure (12)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq13"
-      source: variables/pressureMixrvqsq13
-      chunks: [1000000]
-      longName: "Pressure (13)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq14"
-      source: variables/pressureMixrvqsq14
-      chunks: [1000000]
-      longName: "Pressure (14)"
-      units: "Pa"
-
-    - name: "MetaData/pressureMixrvqsq15"
-      source: variables/pressureMixrvqsq15
-      chunks: [1000000]
-      longName: "Pressure (15)"
-      units: "Pa"
-
-    - name: "MetaData/decimalScaleOfFollowingValues11"
-      source: variables/decimalScaleOfFollowingValues11
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (1)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues12"
-      source: variables/decimalScaleOfFollowingValues12
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (2)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues13"
-      source: variables/decimalScaleOfFollowingValues13
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (3)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues14"
-      source: variables/decimalScaleOfFollowingValues14
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (4)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues15"
-      source: variables/decimalScaleOfFollowingValues15
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (5)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues16"
-      source: variables/decimalScaleOfFollowingValues16
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (6)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues17"
-      source: variables/decimalScaleOfFollowingValues17
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (7)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues18"
-      source: variables/decimalScaleOfFollowingValues18
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (8)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues19"
-      source: variables/decimalScaleOfFollowingValues19
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (9)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues110"
-      source: variables/decimalScaleOfFollowingValues110
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (10)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues111"
-      source: variables/decimalScaleOfFollowingValues111
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (11)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues112"
-      source: variables/decimalScaleOfFollowingValues112
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (12)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues113"
-      source: variables/decimalScaleOfFollowingValues113
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (13)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues114"
-      source: variables/decimalScaleOfFollowingValues114
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (14)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues115"
-      source: variables/decimalScaleOfFollowingValues115
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (15)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues21"
-      source: variables/decimalScaleOfFollowingValues21
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (1)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues22"
-      source: variables/decimalScaleOfFollowingValues22
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (2)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues23"
-      source: variables/decimalScaleOfFollowingValues23
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (3)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues24"
-      source: variables/decimalScaleOfFollowingValues24
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (4)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues25"
-      source: variables/decimalScaleOfFollowingValues25
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (5)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues26"
-      source: variables/decimalScaleOfFollowingValues26
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (6)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues27"
-      source: variables/decimalScaleOfFollowingValues27
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (7)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues28"
-      source: variables/decimalScaleOfFollowingValues28
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (8)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues29"
-      source: variables/decimalScaleOfFollowingValues29
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (9)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues210"
-      source: variables/decimalScaleOfFollowingValues210
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (10)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues211"
-      source: variables/decimalScaleOfFollowingValues211
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (11)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues212"
-      source: variables/decimalScaleOfFollowingValues212
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (12)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues213"
-      source: variables/decimalScaleOfFollowingValues213
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (13)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues214"
-      source: variables/decimalScaleOfFollowingValues214
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (14)"
-
-    - name: "MetaData/decimalScaleOfFollowingValues215"
-      source: variables/decimalScaleOfFollowingValues215
-      chunks: [1000000]
-      longName: "Decimal Scale Of Following Values (15)"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq1"
-      source: variables/qiWithoutForecastMixrvqsq1
-      chunks: [1000000]
-      longName: "Per Cent Confidence (1)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq2"
-      source: variables/qiWithoutForecastMixrvqsq2
-      chunks: [1000000]
-      longName: "Per Cent Confidence (2)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq3"
-      source: variables/qiWithoutForecastMixrvqsq3
-      chunks: [1000000]
-      longName: "Per Cent Confidence (3)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq4"
-      source: variables/qiWithoutForecastMixrvqsq4
-      chunks: [1000000]
-      longName: "Per Cent Confidence (4)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq5"
-      source: variables/qiWithoutForecastMixrvqsq5
-      chunks: [1000000]
-      longName: "Per Cent Confidence (5)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq6"
-      source: variables/qiWithoutForecastMixrvqsq6
-      chunks: [1000000]
-      longName: "Per Cent Confidence (6)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq7"
-      source: variables/qiWithoutForecastMixrvqsq7
-      chunks: [1000000]
-      longName: "Per Cent Confidence (7)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq8"
-      source: variables/qiWithoutForecastMixrvqsq8
-      chunks: [1000000]
-      longName: "Per Cent Confidence (8)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq9"
-      source: variables/qiWithoutForecastMixrvqsq9
-      chunks: [1000000]
-      longName: "Per Cent Confidence (9)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq10"
-      source: variables/qiWithoutForecastMixrvqsq10
-      chunks: [1000000]
-      longName: "Per Cent Confidence (10)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq11"
-      source: variables/qiWithoutForecastMixrvqsq11
-      chunks: [1000000]
-      longName: "Per Cent Confidence (11)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq12"
-      source: variables/qiWithoutForecastMixrvqsq12
-      chunks: [1000000]
-      longName: "Per Cent Confidence (12)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq13"
-      source: variables/qiWithoutForecastMixrvqsq13
-      chunks: [1000000]
-      longName: "Per Cent Confidence (13)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq14"
-      source: variables/qiWithoutForecastMixrvqsq14
-      chunks: [1000000]
-      longName: "Per Cent Confidence (14)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastMixrvqsq15"
-      source: variables/qiWithoutForecastMixrvqsq15
-      chunks: [1000000]
-      longName: "Per Cent Confidence (15)"
+    - name: "MetaData/qiWithoutForecastMixrvqsq"
+      source: variables/qiWithoutForecastMixrvqsq
+      longName: "Per Cent Confidence"
       units: "%"
 
     - name: "MetaData/atmosphericChemicalOrPhysicalConstituentType2"
@@ -944,52 +384,9 @@ encoder:
       chunks: [1000000]
       longName: "Profile Ozone Quality"
 
-    - name: "MetaData/spectrographicWavelength1"
-      source: variables/spectrographicWavelength1
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (1)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength2"
-      source: variables/spectrographicWavelength2
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (2)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength3"
-      source: variables/spectrographicWavelength3
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (3)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength4"
-      source: variables/spectrographicWavelength4
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (4)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength5"
-      source: variables/spectrographicWavelength5
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (5)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength6"
-      source: variables/spectrographicWavelength6
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (6)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength7"
-      source: variables/spectrographicWavelength7
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (7)"
-      units: "m"
-
-    - name: "MetaData/spectrographicWavelength8"
-      source: variables/spectrographicWavelength8
-      chunks: [1000000]
-      longName: "Spectrographic Wavelength (8)"
+    - name: "MetaData/spectrographicWavelength"
+      source: variables/spectrographicWavelength
+      longName: "Spectrographic Wavelength"
       units: "m"
 
     # ObsValue
@@ -1032,127 +429,13 @@ encoder:
       longName: "Ozone P"
       units: "DU"
 
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio1"
-      source: variables/scaledSignificandOfVolumetricMixingRatio1
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (1)"
+    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio"
+      source: variables/scaledSignificandOfVolumetricMixingRatio
+      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio"
 
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio2"
-      source: variables/scaledSignificandOfVolumetricMixingRatio2
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (2)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio3"
-      source: variables/scaledSignificandOfVolumetricMixingRatio3
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (3)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio4"
-      source: variables/scaledSignificandOfVolumetricMixingRatio4
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (4)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio5"
-      source: variables/scaledSignificandOfVolumetricMixingRatio5
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (5)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio6"
-      source: variables/scaledSignificandOfVolumetricMixingRatio6
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (6)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio7"
-      source: variables/scaledSignificandOfVolumetricMixingRatio7
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (7)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio8"
-      source: variables/scaledSignificandOfVolumetricMixingRatio8
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (8)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio9"
-      source: variables/scaledSignificandOfVolumetricMixingRatio9
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (9)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio10"
-      source: variables/scaledSignificandOfVolumetricMixingRatio10
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (10)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio11"
-      source: variables/scaledSignificandOfVolumetricMixingRatio11
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (11)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio12"
-      source: variables/scaledSignificandOfVolumetricMixingRatio12
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (12)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio13"
-      source: variables/scaledSignificandOfVolumetricMixingRatio13
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (13)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio14"
-      source: variables/scaledSignificandOfVolumetricMixingRatio14
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (14)"
-
-    - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio15"
-      source: variables/scaledSignificandOfVolumetricMixingRatio15
-      chunks: [1000000]
-      longName: "Scaled (SIGNIFICAND OF) Volumetric Mixing Ratio (15)"
-
-    - name: "ObsValue/cloudAmountWavcldsq1"
-      source: variables/cloudAmountWavcldsq1
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (1)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq2"
-      source: variables/cloudAmountWavcldsq2
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (2)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq3"
-      source: variables/cloudAmountWavcldsq3
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (3)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq4"
-      source: variables/cloudAmountWavcldsq4
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (4)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq5"
-      source: variables/cloudAmountWavcldsq5
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (5)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq6"
-      source: variables/cloudAmountWavcldsq6
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (6)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq7"
-      source: variables/cloudAmountWavcldsq7
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (7)"
-      units: "%"
-
-    - name: "ObsValue/cloudAmountWavcldsq8"
-      source: variables/cloudAmountWavcldsq8
-      chunks: [1000000]
-      longName: "Cloud Amount In Segment (8)"
+    - name: "ObsValue/cloudAmountWavcldsq"
+      source: variables/cloudAmountWavcldsq
+      longName: "Cloud Amount In Segment"
       units: "%"
 
     # QualityMarker

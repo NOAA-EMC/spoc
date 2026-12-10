@@ -55,11 +55,8 @@ bufr:
     heightOfStation:
       query: "*/OLPDTSQ/HMSL"
 
-    ozoneProfileComputationMethodOzdsq1:
-      query: "*/OLPDTSQ/OZDSQ{1}/OPCM"
-
-    ozoneProfileComputationMethodOzdsq2:
-      query: "*/OLPDTSQ/OZDSQ{2}/OPCM"
+    ozoneProfileComputationMethodOzdsq:
+      query: "*/OLPDTSQ/OZDSQ/OPCM"
 
     ozoneProfileComputationMethodOlpdtsq:
       query: "*/OLPDTSQ/OPCM"
@@ -101,11 +98,8 @@ bufr:
     airTemperature:
       query: "*/OLPDTSQ/TMDBST"
 
-    log10OfNumberDensityOfOzone1:
-      query: "*/OLPDTSQ/OZDSQ{1}/LTNDO"
-
-    log10OfNumberDensityOfOzone2:
-      query: "*/OLPDTSQ/OZDSQ{2}/LTNDO"
+    log10OfNumberDensityOfOzone:
+      query: "*/OLPDTSQ/OZDSQ/LTNDO"
 
     scaledSignificandOfVolumetricMixingRatio:
       query: "*/OLPDTSQ/MIXRV"
@@ -116,6 +110,8 @@ encoder:
       path: "*/LPSDVALS"
     - name: Olpdtsq
       path: "*/OLPDTSQ"
+    - name: Ozdsq
+      path: "*/OLPDTSQ/OZDSQ"
     - name: Qmrkhsq
       path: "*/QMRKHSQ"
 
@@ -244,13 +240,9 @@ encoder:
       longName: "Height Or Altitude"
       units: "m"
 
-    - name: "MetaData/ozoneProfileComputationMethodOzdsq1"
-      source: variables/ozoneProfileComputationMethodOzdsq1
-      longName: "Ozone Profile Computation Method (1)"
-
-    - name: "MetaData/ozoneProfileComputationMethodOzdsq2"
-      source: variables/ozoneProfileComputationMethodOzdsq2
-      longName: "Ozone Profile Computation Method (2)"
+    - name: "MetaData/ozoneProfileComputationMethodOzdsq"
+      source: variables/ozoneProfileComputationMethodOzdsq
+      longName: "Ozone Profile Computation Method"
 
     - name: "MetaData/ozoneProfileComputationMethodOlpdtsq"
       source: variables/ozoneProfileComputationMethodOlpdtsq
@@ -311,14 +303,9 @@ encoder:
       longName: "TEMPERATURE/AIR Temperature"
       units: "K"
 
-    - name: "ObsValue/log10OfNumberDensityOfOzone1"
-      source: variables/log10OfNumberDensityOfOzone1
-      longName: "LOG10 Of Number Density Of Ozone (1)"
-      units: "log(m-3)"
-
-    - name: "ObsValue/log10OfNumberDensityOfOzone2"
-      source: variables/log10OfNumberDensityOfOzone2
-      longName: "LOG10 Of Number Density Of Ozone (2)"
+    - name: "ObsValue/log10OfNumberDensityOfOzone"
+      source: variables/log10OfNumberDensityOfOzone
+      longName: "LOG10 Of Number Density Of Ozone"
       units: "log(m-3)"
 
     - name: "ObsValue/scaledSignificandOfVolumetricMixingRatio"

@@ -325,29 +325,11 @@ bufr:
     verticalSignificanceNwp2:
       query: "*/VSNWP[2]"
 
-    windGeneratingApplication1:
-      query: "*/AMVQIC{1}/GNAPS"
+    windGeneratingApplication:
+      query: "*/AMVQIC/GNAPS"
 
-    windGeneratingApplication2:
-      query: "*/AMVQIC{2}/GNAPS"
-
-    windGeneratingApplication3:
-      query: "*/AMVQIC{3}/GNAPS"
-
-    windGeneratingApplication4:
-      query: "*/AMVQIC{4}/GNAPS"
-
-    qiWithoutForecast1:
-      query: "*/AMVQIC{1}/PCCF"
-
-    qiWithoutForecast2:
-      query: "*/AMVQIC{2}/PCCF"
-
-    qiWithoutForecast3:
-      query: "*/AMVQIC{3}/PCCF"
-
-    qiWithoutForecast4:
-      query: "*/AMVQIC{4}/PCCF"
+    qiWithoutForecast:
+      query: "*/AMVQIC/PCCF"
 
     measurementUncertaintyExpression1:
       query: "*/MUNCEX[1]"
@@ -902,6 +884,8 @@ encoder:
     - name: Channel
       source: variables/sensorChannelNumber
       path: "*/AMVIII"
+    - name: WindQualityIndicator
+      path: "*/AMVQIC"
 
   globals:
     - name: "description"
@@ -1515,48 +1499,13 @@ encoder:
       chunks: [1000000]
       longName: "Vertical Significance For Nwp"
 
-    - name: "MetaData/windGeneratingApplication1"
-      source: variables/windGeneratingApplication1
-      chunks: [1000000]
-      longName: "Standard generating application (1)"
+    - name: "MetaData/windGeneratingApplication"
+      source: variables/windGeneratingApplication
+      longName: "Standard generating application"
 
-    - name: "MetaData/windGeneratingApplication2"
-      source: variables/windGeneratingApplication2
-      chunks: [1000000]
-      longName: "Standard generating application (2)"
-
-    - name: "MetaData/windGeneratingApplication3"
-      source: variables/windGeneratingApplication3
-      chunks: [1000000]
-      longName: "Standard generating application (3)"
-
-    - name: "MetaData/windGeneratingApplication4"
-      source: variables/windGeneratingApplication4
-      chunks: [1000000]
-      longName: "Standard generating application (4)"
-
-    - name: "MetaData/qiWithoutForecast1"
-      source: variables/qiWithoutForecast1
-      chunks: [1000000]
-      longName: "Percent Confidence (1)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecast2"
-      source: variables/qiWithoutForecast2
-      chunks: [1000000]
-      longName: "Percent Confidence (2)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecast3"
-      source: variables/qiWithoutForecast3
-      chunks: [1000000]
-      longName: "Percent Confidence (3)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecast4"
-      source: variables/qiWithoutForecast4
-      chunks: [1000000]
-      longName: "Percent Confidence (4)"
+    - name: "MetaData/qiWithoutForecast"
+      source: variables/qiWithoutForecast
+      longName: "Percent Confidence"
       units: "%"
 
     - name: "MetaData/measurementUncertaintyExpression1"

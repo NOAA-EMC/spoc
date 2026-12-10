@@ -40,79 +40,37 @@ bufr:
     sensorChannelNumber:
       query: "*/SSMISCHN/CHNM"
 
-    year1:
-      query: "*/SATEPHEM{1}/YEAR"
+    year:
+      query: "*/SATEPHEM/YEAR"
 
-    year2:
-      query: "*/SATEPHEM{2}/YEAR"
+    month:
+      query: "*/SATEPHEM/MNTH"
 
-    year3:
-      query: "*/SATEPHEM{3}/YEAR"
+    day:
+      query: "*/SATEPHEM/DAYS"
 
-    month1:
-      query: "*/SATEPHEM{1}/MNTH"
+    timePeriodOrDisplacement:
+      query: "*/SATEPHEM/TPSE"
 
-    month2:
-      query: "*/SATEPHEM{2}/MNTH"
+    latitudeCLATH:
+      query: "*/SATEPHEM/CLATH"
 
-    month3:
-      query: "*/SATEPHEM{3}/MNTH"
+    longitudeCLONH:
+      query: "*/SATEPHEM/CLONH"
 
-    day1:
-      query: "*/SATEPHEM{1}/DAYS"
-
-    day2:
-      query: "*/SATEPHEM{2}/DAYS"
-
-    day3:
-      query: "*/SATEPHEM{3}/DAYS"
-
-    timePeriodOrDisplacement1:
-      query: "*/SATEPHEM{1}/TPSE"
-
-    timePeriodOrDisplacement2:
-      query: "*/SATEPHEM{2}/TPSE"
-
-    timePeriodOrDisplacement3:
-      query: "*/SATEPHEM{3}/TPSE"
-
-    latitudeCLATH1:
-      query: "*/SATEPHEM{1}/CLATH"
-
-    latitudeCLATH2:
-      query: "*/SATEPHEM{2}/CLATH"
-
-    latitudeCLATH3:
-      query: "*/SATEPHEM{3}/CLATH"
-
-    longitudeCLONH1:
-      query: "*/SATEPHEM{1}/CLONH"
-
-    longitudeCLONH2:
-      query: "*/SATEPHEM{2}/CLONH"
-
-    longitudeCLONH3:
-      query: "*/SATEPHEM{3}/CLONH"
-
-    stationElevation1:
-      query: "*/SATEPHEM{1}/SELV"
-
-    stationElevation2:
-      query: "*/SATEPHEM{2}/SELV"
-
-    stationElevation3:
-      query: "*/SATEPHEM{3}/SELV"
+    stationElevation:
+      query: "*/SATEPHEM/SELV"
 
     timeSignificance2:
       query: "*/TSIG[2]"
 
-    year2_2:
+    year2:
       query: "*/YEAR[2]"
 
-    month2_2:
+    month2:
       query: "*/MNTH[2]"
 
-    day2_2:
+    day2:
       query: "*/DAYS[2]"
 
     hour:
@@ -127,17 +85,8 @@ bufr:
     ssmisSubframeIdNumber:
       query: "*/SSID"
 
-    multiplexorHousekeeping1:
-      query: "*/MUHOSEQN{1}/MUHO"
-
-    multiplexorHousekeeping2:
-      query: "*/MUHOSEQN{2}/MUHO"
-
-    multiplexorHousekeeping3:
-      query: "*/MUHOSEQN{3}/MUHO"
-
-    multiplexorHousekeeping4:
-      query: "*/MUHOSEQN{4}/MUHO"
+    multiplexorHousekeeping:
+      query: "*/MUHOSEQN/MUHO"
 
     dimensionalSignificance:
       query: "*/DIMS"
@@ -164,22 +113,22 @@ bufr:
     coldTargetCalibration:
       query: "*/SSMISCHN/CTCA"
 
-    warmLoadTemperature1:
-      query: "*/WLTMSEQN{1}/WLTM"
-
-    warmLoadTemperature2:
-      query: "*/WLTMSEQN{2}/WLTM"
-
-    warmLoadTemperature3:
-      query: "*/WLTMSEQN{3}/WLTM"
+    warmLoadTemperature:
+      query: "*/WLTMSEQN/WLTM"
 
 encoder:
   dimensions:
+    - name: Muhoseqn
+      path: "*/MUHOSEQN"
+    - name: Ephemeris
+      path: "*/SATEPHEM"
     - name: Sclingeo
       path: "*/SCLINGEO"
     - name: Channel
       source: variables/sensorChannelNumber
       path: "*/SSMISCHN"
+    - name: WarmLoadSensor
+      path: "*/WLTMSEQN"
 
   globals:
     - name: "description"
@@ -281,130 +230,39 @@ encoder:
       source: variables/sensorChannelNumber
       longName: "Channel Number"
 
-    - name: "MetaData/year1"
-      source: variables/year1
-      chunks: [1000000]
-      longName: "Year (1)"
+    - name: "MetaData/year"
+      source: variables/year
+      longName: "Year"
       units: "year"
 
-    - name: "MetaData/year2"
-      source: variables/year2
-      chunks: [1000000]
-      longName: "Year (2)"
-      units: "year"
-
-    - name: "MetaData/year3"
-      source: variables/year3
-      chunks: [1000000]
-      longName: "Year (3)"
-      units: "year"
-
-    - name: "MetaData/month1"
-      source: variables/month1
-      chunks: [1000000]
-      longName: "Month (1)"
+    - name: "MetaData/month"
+      source: variables/month
+      longName: "Month"
       units: "month"
 
-    - name: "MetaData/month2"
-      source: variables/month2
-      chunks: [1000000]
-      longName: "Month (2)"
-      units: "month"
-
-    - name: "MetaData/month3"
-      source: variables/month3
-      chunks: [1000000]
-      longName: "Month (3)"
-      units: "month"
-
-    - name: "MetaData/day1"
-      source: variables/day1
-      chunks: [1000000]
-      longName: "Day (1)"
+    - name: "MetaData/day"
+      source: variables/day
+      longName: "Day"
       units: "day"
 
-    - name: "MetaData/day2"
-      source: variables/day2
-      chunks: [1000000]
-      longName: "Day (2)"
-      units: "day"
-
-    - name: "MetaData/day3"
-      source: variables/day3
-      chunks: [1000000]
-      longName: "Day (3)"
-      units: "day"
-
-    - name: "MetaData/timePeriodOrDisplacement1"
-      source: variables/timePeriodOrDisplacement1
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
+    - name: "MetaData/timePeriodOrDisplacement"
+      source: variables/timePeriodOrDisplacement
+      longName: "Time Period Or Displacement"
       units: "s"
 
-    - name: "MetaData/timePeriodOrDisplacement2"
-      source: variables/timePeriodOrDisplacement2
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
-      units: "s"
-
-    - name: "MetaData/timePeriodOrDisplacement3"
-      source: variables/timePeriodOrDisplacement3
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (3)"
-      units: "s"
-
-    - name: "MetaData/latitudeCLATH1"
-      source: variables/latitudeCLATH1
-      chunks: [1000000]
-      longName: "Latitude (HIGH ACCURACY) (1)"
+    - name: "MetaData/latitudeCLATH"
+      source: variables/latitudeCLATH
+      longName: "Latitude (HIGH ACCURACY)"
       units: "degree"
 
-    - name: "MetaData/latitudeCLATH2"
-      source: variables/latitudeCLATH2
-      chunks: [1000000]
-      longName: "Latitude (HIGH ACCURACY) (2)"
+    - name: "MetaData/longitudeCLONH"
+      source: variables/longitudeCLONH
+      longName: "Longitude (HIGH ACCURACY)"
       units: "degree"
 
-    - name: "MetaData/latitudeCLATH3"
-      source: variables/latitudeCLATH3
-      chunks: [1000000]
-      longName: "Latitude (HIGH ACCURACY) (3)"
-      units: "degree"
-
-    - name: "MetaData/longitudeCLONH1"
-      source: variables/longitudeCLONH1
-      chunks: [1000000]
-      longName: "Longitude (HIGH ACCURACY) (1)"
-      units: "degree"
-
-    - name: "MetaData/longitudeCLONH2"
-      source: variables/longitudeCLONH2
-      chunks: [1000000]
-      longName: "Longitude (HIGH ACCURACY) (2)"
-      units: "degree"
-
-    - name: "MetaData/longitudeCLONH3"
-      source: variables/longitudeCLONH3
-      chunks: [1000000]
-      longName: "Longitude (HIGH ACCURACY) (3)"
-      units: "degree"
-
-    - name: "MetaData/stationElevation1"
-      source: variables/stationElevation1
-      chunks: [1000000]
-      longName: "Height Of Station (1)"
-      units: "m"
-
-    - name: "MetaData/stationElevation2"
-      source: variables/stationElevation2
-      chunks: [1000000]
-      longName: "Height Of Station (2)"
-      units: "m"
-
-    - name: "MetaData/stationElevation3"
-      source: variables/stationElevation3
-      chunks: [1000000]
-      longName: "Height Of Station (3)"
+    - name: "MetaData/stationElevation"
+      source: variables/stationElevation
+      longName: "Height Of Station"
       units: "m"
 
     - name: "MetaData/timeSignificance2"
@@ -412,20 +270,20 @@ encoder:
       chunks: [1000000]
       longName: "Time Significance"
 
-    - name: "MetaData/year2_2"
-      source: variables/year2_2
+    - name: "MetaData/year2"
+      source: variables/year2
       chunks: [1000000]
       longName: "Year"
       units: "year"
 
-    - name: "MetaData/month2_2"
-      source: variables/month2_2
+    - name: "MetaData/month2"
+      source: variables/month2
       chunks: [1000000]
       longName: "Month"
       units: "month"
 
-    - name: "MetaData/day2_2"
-      source: variables/day2_2
+    - name: "MetaData/day2"
+      source: variables/day2
       chunks: [1000000]
       longName: "Day"
       units: "day"
@@ -452,28 +310,9 @@ encoder:
       chunks: [1000000]
       longName: "Ssmis Subframe Id Number"
 
-    - name: "MetaData/multiplexorHousekeeping1"
-      source: variables/multiplexorHousekeeping1
-      chunks: [1000000]
-      longName: "Multiplexor Housekeeping (1)"
-      units: "K"
-
-    - name: "MetaData/multiplexorHousekeeping2"
-      source: variables/multiplexorHousekeeping2
-      chunks: [1000000]
-      longName: "Multiplexor Housekeeping (2)"
-      units: "K"
-
-    - name: "MetaData/multiplexorHousekeeping3"
-      source: variables/multiplexorHousekeeping3
-      chunks: [1000000]
-      longName: "Multiplexor Housekeeping (3)"
-      units: "K"
-
-    - name: "MetaData/multiplexorHousekeeping4"
-      source: variables/multiplexorHousekeeping4
-      chunks: [1000000]
-      longName: "Multiplexor Housekeeping (4)"
+    - name: "MetaData/multiplexorHousekeeping"
+      source: variables/multiplexorHousekeeping
+      longName: "Multiplexor Housekeeping"
       units: "K"
 
     - name: "MetaData/dimensionalSignificance"
@@ -515,20 +354,7 @@ encoder:
       source: variables/coldTargetCalibration
       longName: "Cold Target Calibration"
 
-    - name: "ObsValue/warmLoadTemperature1"
-      source: variables/warmLoadTemperature1
-      chunks: [1000000]
-      longName: "Warm Load Temperature (1)"
-      units: "K"
-
-    - name: "ObsValue/warmLoadTemperature2"
-      source: variables/warmLoadTemperature2
-      chunks: [1000000]
-      longName: "Warm Load Temperature (2)"
-      units: "K"
-
-    - name: "ObsValue/warmLoadTemperature3"
-      source: variables/warmLoadTemperature3
-      chunks: [1000000]
-      longName: "Warm Load Temperature (3)"
+    - name: "ObsValue/warmLoadTemperature"
+      source: variables/warmLoadTemperature
+      longName: "Warm Load Temperature"
       units: "K"

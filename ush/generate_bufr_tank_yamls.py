@@ -13,10 +13,11 @@ between files. Each repeated sequence in a tank is therefore stored in one of th
 ways:
 
 - One variable-length vertical or long sequence becomes rows, using group_by_variable.
-- Channels and fixed sequences of LONG_SEQUENCE or more stay as dimensions.
-- Other sequences become numbered variables, using the fixed count from the BUFR table
-  or a limit based on tank/aux/bufr_tank_sequence_sizes.yaml. Anything over the
-  limit is dropped.
+- Channels and fixed-length sequences stay as dimensions, because their size never changes.
+  In tanks with levels, fixed sequences shorter than MAX_NUMBERED_WITH_GROUP become
+  numbered variables instead, because bufr-query cannot also keep them as dimensions.
+- Other variable-length sequences become numbered variables, with a limit based on
+  tank/aux/bufr_tank_sequence_sizes.yaml. Anything over the limit is dropped.
 - Extra long variable-length sequences stay as dimensions, with a warning in the YAML.
 - Raw report text stays in pieces for tanks without levels, for the ingestor to join.
   Tanks with levels do not store it, and file names are never stored.
@@ -263,6 +264,25 @@ DIM_NAMES = {
     "ASCATSG0": "ScatterometerBeam",
     "CORNSQ": "CorrectionSequence",
     "MDPT": "ProviderMetadata",
+    # Fixed-length sequences
+    "ALLSKYRC": "AllSkyRadiance",
+    "AMVQIC": "WindQualityIndicator",
+    "AVCSEQ": "AvhrrChannel",
+    "AVHRCHN": "AvhrrChannel",
+    "BCFQFSQ": "CrisBand",
+    "CLFRASEQ": "CloudFraction",
+    "CRISCS": "ViirsScene",
+    "CSRADSEQ": "ClearSkyRadiance",
+    "IASIL1CB": "IasiBand",
+    "IASIL1CS": "AvhrrScene",
+    "LGRSQ1": "IntermediateWind",
+    "LGRSQ2": "HeightAssignment",
+    "LGRSQ4": "PercentConfidence",
+    "QCPRMS": "QualityControl",
+    "RPSEQ1": "IntermediateWind",
+    "SATEPHEM": "Ephemeris",
+    "VIIRCH": "ViirsChannel",
+    "WLTMSEQN": "WarmLoadSensor",
 }
 
 # BUFR Table B class -> group for mnemonics without an explicit name
@@ -315,7 +335,7 @@ DROPPED_SEQUENCES = {"FILENAME": "source file name"}
 RAW_REPORT_SEQUENCE = "RAWRPT"
 # Sequences that are vertical levels or range gates even when they are short
 VERTICAL_SEQUENCES = {"UARLV", "UARLVB", "WPLVL", "PFLEV", "OZPROFSQ", "NL2RF", "NL2RW", "NP3RW"}
-# A sequence this long is flattened or kept as a dimension instead of numbered
+# A variable-length sequence this long is flattened or kept as a dimension instead of numbered
 LONG_SEQUENCE = 20
 MAX_NUMBERED = 20
 MAX_NUMBERED_WITH_GROUP = 50
@@ -554,14 +574,23 @@ def concrete_dim_paths(dim_paths, queries):
     return [path for listed in dim_paths for path in actual.get(listed, [])]
 
 
-def read_replications(path):
-    """Parse a gettab listing into sequence -> (kind, fixed count) from Table D."""
+def read_replications(path, subset=None):
+    """Parse a gettab listing into sequence -> (kind, fixed count) from Table D.
+
+    A table can define a sequence with different counts in different subsets, such as
+    ATNCHV with 15 AMSU-A and 5 MHS channels. The count in the subset's own definition
+    wins.
+    """
     replications = {}
+    own = {}
     with open(path, errors="replace") as handle:
         for line in handle:
             cols = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cols) != 2:
                 continue
+            if cols[0] == subset:
+                for mnem, count in re.findall(r'"([A-Z0-9]+)"(\d+)', cols[1]):
+                    own[mnem] = ("fixed", int(count))
             for mnem, count in re.findall(r'"([A-Z0-9]+)"(\d+)', cols[1]):
                 replications[mnem] = ("fixed", int(count))
             for mnem in re.findall(r"\{([A-Z0-9]+)\}", cols[1]):
@@ -570,6 +599,7 @@ def read_replications(path):
                 replications.setdefault(mnem, ("delayed", None))
             for mnem in re.findall(r"<([A-Z0-9]+)>", cols[1]):
                 replications[mnem] = ("fixed", 1)
+    replications.update(own)
     return replications
 
 
@@ -585,10 +615,16 @@ class Plan:
         self.keep = {}  # path -> (dimension name, channel query or None, varies)
         self.number = {}  # path -> count
         self.drop = {}  # path -> reason
+        # Fixed sequences shorter than LONG_SEQUENCE in this tank, and those kept as dimensions
+        self.short_fixed = set()
+        self.short_fixed_dims = set()
 
 
-def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None):
-    """Choose group_by, kept dimension or numbered variables for each sequence."""
+def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None, numbered=frozenset()):
+    """Choose group_by, kept dimension or numbered variables for each sequence.
+
+    Sequences in ``numbered`` become numbered variables even when their length is fixed.
+    """
     plan = Plan()
     dropped_sequences = {**DROPPED_SEQUENCES, **(tank_dropped or {})}
     paths = concrete_dim_paths(dim_paths, queries)
@@ -654,7 +690,7 @@ def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None):
             plan.number[path] = 1
         elif seq in TEXT_SEQUENCES:
             plan.number[path] = TEXT_SEQUENCES[seq]
-        elif kind == "fixed" and fixed >= LONG_SEQUENCE:
+        elif kind == "fixed" and fixed > 1 and seq not in numbered:
             plan.keep[path] = (dimension_name(path, None), None, False)
         elif kind == "fixed":
             plan.number[path] = fixed
@@ -680,6 +716,13 @@ def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None):
         for parent in plan.number:
             if path.startswith(parent + "/") and replications.get(sequence_of(parent), ("delayed",))[0] != "fixed":
                 plan.number[parent] = 1
+
+    def short_fixed(path):
+        kind, fixed = replications.get(sequence_of(path), ("delayed", None))
+        return kind == "fixed" and 1 < fixed < LONG_SEQUENCE and channels.get(path) is None
+
+    plan.short_fixed = {sequence_of(p) for p in [*plan.keep, *plan.number] if short_fixed(p)}
+    plan.short_fixed_dims = {sequence_of(p) for p in plan.keep if short_fixed(p)}
     return plan
 
 
@@ -725,7 +768,7 @@ def pick_coordinate(queries, top_names):
 
 
 def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, sizes, replications,
-          profile=None, profile_sequence=None):  # fmt: skip
+          profile=None, profile_sequence=None, numbered=frozenset()):  # fmt: skip
     # bufr-query's QueryParser segfaults on "."-prefixed mnemonics, so they cannot be mapped
     unparsable = [q for q in queries if q.mnemonic.startswith(".")]
     queries = [q for q in queries if not q.mnemonic.startswith(".")]
@@ -788,7 +831,9 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
     uniquify(remaining, reserved)
 
     said = next((q for q in remaining if q.mnemonic == "SAID" and q.dim == 1 and not q.parents and q.index is None), None)  # fmt: skip
-    plan = plan_sequences(dim_paths, remaining, sizes, replications, TANK_DROPPED_SEQUENCES.get(tank))
+    plan = plan_sequences(
+        dim_paths, remaining, sizes, replications, TANK_DROPPED_SEQUENCES.get(tank), numbered
+    )
     dropped = [q for q in remaining if not expand_query(q, plan)]
     remaining = [item for q in remaining for item in expand_query(q, plan)]
     names = set(reserved)
@@ -929,7 +974,8 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
     return "\n".join(out) + "\n", {"said": said is not None, "dims": len(dims), "vars": len(ordered) + 3 + has_receipt,
                                    "mapped": entry is not None, "subset": subset, "dataset": dataset,
                                    "unparsable": [q.query for q in unparsable],
-                                   "group": plan.group_path}  # fmt: skip
+                                   "group": plan.group_path, "short_fixed": plan.short_fixed,
+                                   "short_fixed_dims": plan.short_fixed_dims}  # fmt: skip
 
 
 def _rename_variable(text, old_full, new_full):
@@ -1103,29 +1149,54 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     summary, failures, texts, types = {}, {}, {}, {}
     datasets = collections.defaultdict(list)
+
+    def build_tank(path, tank, profiles, profile, sequence, numbered=frozenset()):
+        key = f"{tank}_{profile}" if profile else tank
+        try:
+            subset, dim_paths, queries = parse_listing(path)
+            others = [s for s in profiles.values() if s and s != sequence]
+            queries = [q for q in queries if not any(q.path.startswith(f"{o}/") for o in others)]
+            dim_paths = [p for p in dim_paths if not any(p[2:] == o or p[2:].startswith(f"{o}/") for o in others)]
+            table_a, table_b = read_tables(f"{tables_dir}/{tank}.txt")
+            replications = read_replications(f"{tables_dir}/{tank}.txt", subset)
+            text, info = build(
+                tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, sizes,
+                replications, profile, sequence, numbered,
+            )  # fmt: skip
+        except ValueError as error:
+            failures[key] = str(error)
+            return None
+        texts[key] = text
+        types[key] = {q.path: q.dtype for q in queries}
+        summary[key] = info
+        return key, info
+
+    sources = {}
     for path in sorted(glob.glob(f"{queries_dir}/b*.txt")):
         tank = os.path.basename(path)[:-4]
         profiles = MULTI_PROFILE_TANKS.get(tank, {None: None})
         for profile, sequence in profiles.items():
-            key = f"{tank}_{profile}" if profile else tank
-            try:
-                subset, dim_paths, queries = parse_listing(path)
-                others = [s for s in profiles.values() if s and s != sequence]
-                queries = [q for q in queries if not any(q.path.startswith(f"{o}/") for o in others)]
-                dim_paths = [p for p in dim_paths if not any(p[2:] == o or p[2:].startswith(f"{o}/") for o in others)]
-                table_a, table_b = read_tables(f"{tables_dir}/{tank}.txt")
-                replications = read_replications(f"{tables_dir}/{tank}.txt")
-                text, info = build(
-                    tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, sizes,
-                    replications, profile, sequence,
-                )  # fmt: skip
-            except ValueError as error:
-                failures[key] = str(error)
-                continue
-            texts[key] = text
-            types[key] = {q.path: q.dtype for q in queries}
-            datasets[info["dataset"] or key].append(key)
-            summary[key] = info
+            built = build_tank(path, tank, profiles, profile, sequence)
+            if built:
+                key, info = built
+                sources[key] = (path, tank, profiles, profile, sequence)
+                datasets[info["dataset"] or key].append(key)
+
+    # Tanks in a dataset must store the same variables, so a short fixed sequence is a
+    # dimension only if every tank in the dataset keeps it as one. Otherwise it is
+    # numbered in all of them.
+    for tanks in datasets.values():
+        if len(tanks) < 2:
+            continue
+        short_fixed = set().union(*(summary[t]["short_fixed"] for t in tanks))
+        numbered = frozenset(
+            seq for seq in short_fixed
+            if not all(seq in summary[t]["short_fixed_dims"] for t in tanks)
+        )  # fmt: skip
+        if numbered:
+            for key in tanks:
+                if summary[key]["short_fixed_dims"] & numbered:
+                    build_tank(*sources[key], numbered=numbered)
 
     problems = []
     for tanks in datasets.values():

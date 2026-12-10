@@ -85,161 +85,35 @@ bufr:
     timePeriodHours:
       query: "*/TPHR"
 
-    timeSignificance1Lgrsq11:
-      query: "*/LGRSQ1{1}/TSIG[1]"
+    timeSignificance1Lgrsq1:
+      query: "*/LGRSQ1/TSIG[1]"
 
-    timeSignificance1Lgrsq12:
-      query: "*/LGRSQ1{2}/TSIG[1]"
+    hour1:
+      query: "*/LGRSQ1/HOUR[1]"
 
-    timeSignificance1Lgrsq13:
-      query: "*/LGRSQ1{3}/TSIG[1]"
+    minutes1:
+      query: "*/LGRSQ1/MINU[1]"
 
-    timeSignificance1Lgrsq14:
-      query: "*/LGRSQ1{4}/TSIG[1]"
+    seconds1:
+      query: "*/LGRSQ1/SECO[1]"
 
-    hour11:
-      query: "*/LGRSQ1{1}/HOUR[1]"
+    timeSignificance2Lgrsq1:
+      query: "*/LGRSQ1/TSIG[2]"
 
-    hour12:
-      query: "*/LGRSQ1{2}/HOUR[1]"
+    hour2:
+      query: "*/LGRSQ1/HOUR[2]"
 
-    hour13:
-      query: "*/LGRSQ1{3}/HOUR[1]"
+    minutes2:
+      query: "*/LGRSQ1/MINU[2]"
 
-    hour14:
-      query: "*/LGRSQ1{4}/HOUR[1]"
+    seconds2:
+      query: "*/LGRSQ1/SECO[2]"
 
-    minutes11:
-      query: "*/LGRSQ1{1}/MINU[1]"
+    heightAssignmentMethodLgrsq2:
+      query: "*/LGRSQ2/HAMD"
 
-    minutes12:
-      query: "*/LGRSQ1{2}/MINU[1]"
-
-    minutes13:
-      query: "*/LGRSQ1{3}/MINU[1]"
-
-    minutes14:
-      query: "*/LGRSQ1{4}/MINU[1]"
-
-    seconds11:
-      query: "*/LGRSQ1{1}/SECO[1]"
-
-    seconds12:
-      query: "*/LGRSQ1{2}/SECO[1]"
-
-    seconds13:
-      query: "*/LGRSQ1{3}/SECO[1]"
-
-    seconds14:
-      query: "*/LGRSQ1{4}/SECO[1]"
-
-    timeSignificance2Lgrsq11:
-      query: "*/LGRSQ1{1}/TSIG[2]"
-
-    timeSignificance2Lgrsq12:
-      query: "*/LGRSQ1{2}/TSIG[2]"
-
-    timeSignificance2Lgrsq13:
-      query: "*/LGRSQ1{3}/TSIG[2]"
-
-    timeSignificance2Lgrsq14:
-      query: "*/LGRSQ1{4}/TSIG[2]"
-
-    hour21:
-      query: "*/LGRSQ1{1}/HOUR[2]"
-
-    hour22:
-      query: "*/LGRSQ1{2}/HOUR[2]"
-
-    hour23:
-      query: "*/LGRSQ1{3}/HOUR[2]"
-
-    hour24:
-      query: "*/LGRSQ1{4}/HOUR[2]"
-
-    minutes21:
-      query: "*/LGRSQ1{1}/MINU[2]"
-
-    minutes22:
-      query: "*/LGRSQ1{2}/MINU[2]"
-
-    minutes23:
-      query: "*/LGRSQ1{3}/MINU[2]"
-
-    minutes24:
-      query: "*/LGRSQ1{4}/MINU[2]"
-
-    seconds21:
-      query: "*/LGRSQ1{1}/SECO[2]"
-
-    seconds22:
-      query: "*/LGRSQ1{2}/SECO[2]"
-
-    seconds23:
-      query: "*/LGRSQ1{3}/SECO[2]"
-
-    seconds24:
-      query: "*/LGRSQ1{4}/SECO[2]"
-
-    heightAssignmentMethodLgrsq21:
-      query: "*/LGRSQ2{1}/HAMD"
-
-    heightAssignmentMethodLgrsq22:
-      query: "*/LGRSQ2{2}/HAMD"
-
-    heightAssignmentMethodLgrsq23:
-      query: "*/LGRSQ2{3}/HAMD"
-
-    heightAssignmentMethodLgrsq24:
-      query: "*/LGRSQ2{4}/HAMD"
-
-    heightAssignmentMethodLgrsq25:
-      query: "*/LGRSQ2{5}/HAMD"
-
-    heightAssignmentMethodLgrsq26:
-      query: "*/LGRSQ2{6}/HAMD"
-
-    heightAssignmentMethodLgrsq27:
-      query: "*/LGRSQ2{7}/HAMD"
-
-    heightAssignmentMethodLgrsq28:
-      query: "*/LGRSQ2{8}/HAMD"
-
-    heightAssignmentMethodLgrsq29:
-      query: "*/LGRSQ2{9}/HAMD"
-
-    heightAssignmentMethodLgrsq210:
-      query: "*/LGRSQ2{10}/HAMD"
-
-    pressureLgrsq21:
-      query: "*/LGRSQ2{1}/PRLC"
-
-    pressureLgrsq22:
-      query: "*/LGRSQ2{2}/PRLC"
-
-    pressureLgrsq23:
-      query: "*/LGRSQ2{3}/PRLC"
-
-    pressureLgrsq24:
-      query: "*/LGRSQ2{4}/PRLC"
-
-    pressureLgrsq25:
-      query: "*/LGRSQ2{5}/PRLC"
-
-    pressureLgrsq26:
-      query: "*/LGRSQ2{6}/PRLC"
-
-    pressureLgrsq27:
-      query: "*/LGRSQ2{7}/PRLC"
-
-    pressureLgrsq28:
-      query: "*/LGRSQ2{8}/PRLC"
-
-    pressureLgrsq29:
-      query: "*/LGRSQ2{9}/PRLC"
-
-    pressureLgrsq210:
-      query: "*/LGRSQ2{10}/PRLC"
+    pressureLgrsq2:
+      query: "*/LGRSQ2/PRLC"
 
     dataPresentIndicator:
       query: "*/LGRSQ3/DPRI"
@@ -250,35 +124,8 @@ bufr:
     windGeneratingApplication1:
       query: "*/GNAP[1]"
 
-    qiWithoutForecastLgrsq411:
-      query: "*/LGRSQ4[1]{1}/PCCF"
-
-    qiWithoutForecastLgrsq412:
-      query: "*/LGRSQ4[1]{2}/PCCF"
-
-    qiWithoutForecastLgrsq413:
-      query: "*/LGRSQ4[1]{3}/PCCF"
-
-    qiWithoutForecastLgrsq414:
-      query: "*/LGRSQ4[1]{4}/PCCF"
-
-    qiWithoutForecastLgrsq415:
-      query: "*/LGRSQ4[1]{5}/PCCF"
-
-    qiWithoutForecastLgrsq416:
-      query: "*/LGRSQ4[1]{6}/PCCF"
-
-    qiWithoutForecastLgrsq417:
-      query: "*/LGRSQ4[1]{7}/PCCF"
-
-    qiWithoutForecastLgrsq418:
-      query: "*/LGRSQ4[1]{8}/PCCF"
-
-    qiWithoutForecastLgrsq419:
-      query: "*/LGRSQ4[1]{9}/PCCF"
-
-    qiWithoutForecastLgrsq4110:
-      query: "*/LGRSQ4[1]{10}/PCCF"
+    qiWithoutForecastLgrsq41:
+      query: "*/LGRSQ4[1]/PCCF"
 
     generatingCenterLong2:
       query: "*/GCLONG[2]"
@@ -286,35 +133,8 @@ bufr:
     windGeneratingApplication2:
       query: "*/GNAP[2]"
 
-    qiWithoutForecastLgrsq421:
-      query: "*/LGRSQ4[2]{1}/PCCF"
-
-    qiWithoutForecastLgrsq422:
-      query: "*/LGRSQ4[2]{2}/PCCF"
-
-    qiWithoutForecastLgrsq423:
-      query: "*/LGRSQ4[2]{3}/PCCF"
-
-    qiWithoutForecastLgrsq424:
-      query: "*/LGRSQ4[2]{4}/PCCF"
-
-    qiWithoutForecastLgrsq425:
-      query: "*/LGRSQ4[2]{5}/PCCF"
-
-    qiWithoutForecastLgrsq426:
-      query: "*/LGRSQ4[2]{6}/PCCF"
-
-    qiWithoutForecastLgrsq427:
-      query: "*/LGRSQ4[2]{7}/PCCF"
-
-    qiWithoutForecastLgrsq428:
-      query: "*/LGRSQ4[2]{8}/PCCF"
-
-    qiWithoutForecastLgrsq429:
-      query: "*/LGRSQ4[2]{9}/PCCF"
-
-    qiWithoutForecastLgrsq4210:
-      query: "*/LGRSQ4[2]{10}/PCCF"
+    qiWithoutForecastLgrsq42:
+      query: "*/LGRSQ4[2]/PCCF"
 
     generatingCenterLong3:
       query: "*/GCLONG[3]"
@@ -322,35 +142,8 @@ bufr:
     windGeneratingApplication3:
       query: "*/GNAP[3]"
 
-    qiWithoutForecastLgrsq431:
-      query: "*/LGRSQ4[3]{1}/PCCF"
-
-    qiWithoutForecastLgrsq432:
-      query: "*/LGRSQ4[3]{2}/PCCF"
-
-    qiWithoutForecastLgrsq433:
-      query: "*/LGRSQ4[3]{3}/PCCF"
-
-    qiWithoutForecastLgrsq434:
-      query: "*/LGRSQ4[3]{4}/PCCF"
-
-    qiWithoutForecastLgrsq435:
-      query: "*/LGRSQ4[3]{5}/PCCF"
-
-    qiWithoutForecastLgrsq436:
-      query: "*/LGRSQ4[3]{6}/PCCF"
-
-    qiWithoutForecastLgrsq437:
-      query: "*/LGRSQ4[3]{7}/PCCF"
-
-    qiWithoutForecastLgrsq438:
-      query: "*/LGRSQ4[3]{8}/PCCF"
-
-    qiWithoutForecastLgrsq439:
-      query: "*/LGRSQ4[3]{9}/PCCF"
-
-    qiWithoutForecastLgrsq4310:
-      query: "*/LGRSQ4[3]{10}/PCCF"
+    qiWithoutForecastLgrsq43:
+      query: "*/LGRSQ4[3]/PCCF"
 
     # ObsValue
     windDirection:
@@ -362,64 +155,29 @@ bufr:
     coldestClusterTemperature:
       query: "*/CCST"
 
-    windDirectionLgrsq11:
-      query: "*/LGRSQ1{1}/WDIR"
+    windDirectionLgrsq1:
+      query: "*/LGRSQ1/WDIR"
 
-    windDirectionLgrsq12:
-      query: "*/LGRSQ1{2}/WDIR"
+    windSpeedLgrsq1:
+      query: "*/LGRSQ1/WSPD"
 
-    windDirectionLgrsq13:
-      query: "*/LGRSQ1{3}/WDIR"
-
-    windDirectionLgrsq14:
-      query: "*/LGRSQ1{4}/WDIR"
-
-    windSpeedLgrsq11:
-      query: "*/LGRSQ1{1}/WSPD"
-
-    windSpeedLgrsq12:
-      query: "*/LGRSQ1{2}/WSPD"
-
-    windSpeedLgrsq13:
-      query: "*/LGRSQ1{3}/WSPD"
-
-    windSpeedLgrsq14:
-      query: "*/LGRSQ1{4}/WSPD"
-
-    airTemperature1:
-      query: "*/LGRSQ2{1}/TMDBST"
-
-    airTemperature2:
-      query: "*/LGRSQ2{2}/TMDBST"
-
-    airTemperature3:
-      query: "*/LGRSQ2{3}/TMDBST"
-
-    airTemperature4:
-      query: "*/LGRSQ2{4}/TMDBST"
-
-    airTemperature5:
-      query: "*/LGRSQ2{5}/TMDBST"
-
-    airTemperature6:
-      query: "*/LGRSQ2{6}/TMDBST"
-
-    airTemperature7:
-      query: "*/LGRSQ2{7}/TMDBST"
-
-    airTemperature8:
-      query: "*/LGRSQ2{8}/TMDBST"
-
-    airTemperature9:
-      query: "*/LGRSQ2{9}/TMDBST"
-
-    airTemperature10:
-      query: "*/LGRSQ2{10}/TMDBST"
+    airTemperature:
+      query: "*/LGRSQ2/TMDBST"
 
 encoder:
   dimensions:
+    - name: IntermediateWind
+      path: "*/LGRSQ1"
+    - name: HeightAssignment
+      path: "*/LGRSQ2"
     - name: Lgrsq3
       path: "*/LGRSQ3"
+    - name: PercentConfidence1
+      path: "*/LGRSQ4[1]"
+    - name: PercentConfidence2
+      path: "*/LGRSQ4[2]"
+    - name: PercentConfidence3
+      path: "*/LGRSQ4[3]"
 
   globals:
     - name: "description"
@@ -608,298 +366,51 @@ encoder:
       longName: "Time Period Or Displacement"
       units: "h"
 
-    - name: "MetaData/timeSignificance1Lgrsq11"
-      source: variables/timeSignificance1Lgrsq11
-      chunks: [1000000]
-      longName: "Time Significance (1)"
+    - name: "MetaData/timeSignificance1Lgrsq1"
+      source: variables/timeSignificance1Lgrsq1
+      longName: "Time Significance"
 
-    - name: "MetaData/timeSignificance1Lgrsq12"
-      source: variables/timeSignificance1Lgrsq12
-      chunks: [1000000]
-      longName: "Time Significance (2)"
-
-    - name: "MetaData/timeSignificance1Lgrsq13"
-      source: variables/timeSignificance1Lgrsq13
-      chunks: [1000000]
-      longName: "Time Significance (3)"
-
-    - name: "MetaData/timeSignificance1Lgrsq14"
-      source: variables/timeSignificance1Lgrsq14
-      chunks: [1000000]
-      longName: "Time Significance (4)"
-
-    - name: "MetaData/hour11"
-      source: variables/hour11
-      chunks: [1000000]
-      longName: "Hour (1)"
+    - name: "MetaData/hour1"
+      source: variables/hour1
+      longName: "Hour"
       units: "h"
 
-    - name: "MetaData/hour12"
-      source: variables/hour12
-      chunks: [1000000]
-      longName: "Hour (2)"
+    - name: "MetaData/minutes1"
+      source: variables/minutes1
+      longName: "Minutes"
+      units: "min"
+
+    - name: "MetaData/seconds1"
+      source: variables/seconds1
+      longName: "Seconds"
+      units: "s"
+
+    - name: "MetaData/timeSignificance2Lgrsq1"
+      source: variables/timeSignificance2Lgrsq1
+      longName: "Time Significance"
+
+    - name: "MetaData/hour2"
+      source: variables/hour2
+      longName: "Hour"
       units: "h"
 
-    - name: "MetaData/hour13"
-      source: variables/hour13
-      chunks: [1000000]
-      longName: "Hour (3)"
-      units: "h"
-
-    - name: "MetaData/hour14"
-      source: variables/hour14
-      chunks: [1000000]
-      longName: "Hour (4)"
-      units: "h"
-
-    - name: "MetaData/minutes11"
-      source: variables/minutes11
-      chunks: [1000000]
-      longName: "Minutes (1)"
+    - name: "MetaData/minutes2"
+      source: variables/minutes2
+      longName: "Minutes"
       units: "min"
 
-    - name: "MetaData/minutes12"
-      source: variables/minutes12
-      chunks: [1000000]
-      longName: "Minutes (2)"
-      units: "min"
-
-    - name: "MetaData/minutes13"
-      source: variables/minutes13
-      chunks: [1000000]
-      longName: "Minutes (3)"
-      units: "min"
-
-    - name: "MetaData/minutes14"
-      source: variables/minutes14
-      chunks: [1000000]
-      longName: "Minutes (4)"
-      units: "min"
-
-    - name: "MetaData/seconds11"
-      source: variables/seconds11
-      chunks: [1000000]
-      longName: "Seconds (1)"
+    - name: "MetaData/seconds2"
+      source: variables/seconds2
+      longName: "Seconds"
       units: "s"
 
-    - name: "MetaData/seconds12"
-      source: variables/seconds12
-      chunks: [1000000]
-      longName: "Seconds (2)"
-      units: "s"
+    - name: "MetaData/heightAssignmentMethodLgrsq2"
+      source: variables/heightAssignmentMethodLgrsq2
+      longName: "Height Assignment Method"
 
-    - name: "MetaData/seconds13"
-      source: variables/seconds13
-      chunks: [1000000]
-      longName: "Seconds (3)"
-      units: "s"
-
-    - name: "MetaData/seconds14"
-      source: variables/seconds14
-      chunks: [1000000]
-      longName: "Seconds (4)"
-      units: "s"
-
-    - name: "MetaData/timeSignificance2Lgrsq11"
-      source: variables/timeSignificance2Lgrsq11
-      chunks: [1000000]
-      longName: "Time Significance (1)"
-
-    - name: "MetaData/timeSignificance2Lgrsq12"
-      source: variables/timeSignificance2Lgrsq12
-      chunks: [1000000]
-      longName: "Time Significance (2)"
-
-    - name: "MetaData/timeSignificance2Lgrsq13"
-      source: variables/timeSignificance2Lgrsq13
-      chunks: [1000000]
-      longName: "Time Significance (3)"
-
-    - name: "MetaData/timeSignificance2Lgrsq14"
-      source: variables/timeSignificance2Lgrsq14
-      chunks: [1000000]
-      longName: "Time Significance (4)"
-
-    - name: "MetaData/hour21"
-      source: variables/hour21
-      chunks: [1000000]
-      longName: "Hour (1)"
-      units: "h"
-
-    - name: "MetaData/hour22"
-      source: variables/hour22
-      chunks: [1000000]
-      longName: "Hour (2)"
-      units: "h"
-
-    - name: "MetaData/hour23"
-      source: variables/hour23
-      chunks: [1000000]
-      longName: "Hour (3)"
-      units: "h"
-
-    - name: "MetaData/hour24"
-      source: variables/hour24
-      chunks: [1000000]
-      longName: "Hour (4)"
-      units: "h"
-
-    - name: "MetaData/minutes21"
-      source: variables/minutes21
-      chunks: [1000000]
-      longName: "Minutes (1)"
-      units: "min"
-
-    - name: "MetaData/minutes22"
-      source: variables/minutes22
-      chunks: [1000000]
-      longName: "Minutes (2)"
-      units: "min"
-
-    - name: "MetaData/minutes23"
-      source: variables/minutes23
-      chunks: [1000000]
-      longName: "Minutes (3)"
-      units: "min"
-
-    - name: "MetaData/minutes24"
-      source: variables/minutes24
-      chunks: [1000000]
-      longName: "Minutes (4)"
-      units: "min"
-
-    - name: "MetaData/seconds21"
-      source: variables/seconds21
-      chunks: [1000000]
-      longName: "Seconds (1)"
-      units: "s"
-
-    - name: "MetaData/seconds22"
-      source: variables/seconds22
-      chunks: [1000000]
-      longName: "Seconds (2)"
-      units: "s"
-
-    - name: "MetaData/seconds23"
-      source: variables/seconds23
-      chunks: [1000000]
-      longName: "Seconds (3)"
-      units: "s"
-
-    - name: "MetaData/seconds24"
-      source: variables/seconds24
-      chunks: [1000000]
-      longName: "Seconds (4)"
-      units: "s"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq21"
-      source: variables/heightAssignmentMethodLgrsq21
-      chunks: [1000000]
-      longName: "Height Assignment Method (1)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq22"
-      source: variables/heightAssignmentMethodLgrsq22
-      chunks: [1000000]
-      longName: "Height Assignment Method (2)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq23"
-      source: variables/heightAssignmentMethodLgrsq23
-      chunks: [1000000]
-      longName: "Height Assignment Method (3)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq24"
-      source: variables/heightAssignmentMethodLgrsq24
-      chunks: [1000000]
-      longName: "Height Assignment Method (4)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq25"
-      source: variables/heightAssignmentMethodLgrsq25
-      chunks: [1000000]
-      longName: "Height Assignment Method (5)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq26"
-      source: variables/heightAssignmentMethodLgrsq26
-      chunks: [1000000]
-      longName: "Height Assignment Method (6)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq27"
-      source: variables/heightAssignmentMethodLgrsq27
-      chunks: [1000000]
-      longName: "Height Assignment Method (7)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq28"
-      source: variables/heightAssignmentMethodLgrsq28
-      chunks: [1000000]
-      longName: "Height Assignment Method (8)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq29"
-      source: variables/heightAssignmentMethodLgrsq29
-      chunks: [1000000]
-      longName: "Height Assignment Method (9)"
-
-    - name: "MetaData/heightAssignmentMethodLgrsq210"
-      source: variables/heightAssignmentMethodLgrsq210
-      chunks: [1000000]
-      longName: "Height Assignment Method (10)"
-
-    - name: "MetaData/pressureLgrsq21"
-      source: variables/pressureLgrsq21
-      chunks: [1000000]
-      longName: "Pressure (1)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq22"
-      source: variables/pressureLgrsq22
-      chunks: [1000000]
-      longName: "Pressure (2)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq23"
-      source: variables/pressureLgrsq23
-      chunks: [1000000]
-      longName: "Pressure (3)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq24"
-      source: variables/pressureLgrsq24
-      chunks: [1000000]
-      longName: "Pressure (4)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq25"
-      source: variables/pressureLgrsq25
-      chunks: [1000000]
-      longName: "Pressure (5)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq26"
-      source: variables/pressureLgrsq26
-      chunks: [1000000]
-      longName: "Pressure (6)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq27"
-      source: variables/pressureLgrsq27
-      chunks: [1000000]
-      longName: "Pressure (7)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq28"
-      source: variables/pressureLgrsq28
-      chunks: [1000000]
-      longName: "Pressure (8)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq29"
-      source: variables/pressureLgrsq29
-      chunks: [1000000]
-      longName: "Pressure (9)"
-      units: "Pa"
-
-    - name: "MetaData/pressureLgrsq210"
-      source: variables/pressureLgrsq210
-      chunks: [1000000]
-      longName: "Pressure (10)"
+    - name: "MetaData/pressureLgrsq2"
+      source: variables/pressureLgrsq2
+      longName: "Pressure"
       units: "Pa"
 
     - name: "MetaData/dataPresentIndicator"
@@ -916,64 +427,9 @@ encoder:
       chunks: [1000000]
       longName: "Generating Application"
 
-    - name: "MetaData/qiWithoutForecastLgrsq411"
-      source: variables/qiWithoutForecastLgrsq411
-      chunks: [1000000]
-      longName: "Percent Confidence (1)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq412"
-      source: variables/qiWithoutForecastLgrsq412
-      chunks: [1000000]
-      longName: "Percent Confidence (2)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq413"
-      source: variables/qiWithoutForecastLgrsq413
-      chunks: [1000000]
-      longName: "Percent Confidence (3)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq414"
-      source: variables/qiWithoutForecastLgrsq414
-      chunks: [1000000]
-      longName: "Percent Confidence (4)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq415"
-      source: variables/qiWithoutForecastLgrsq415
-      chunks: [1000000]
-      longName: "Percent Confidence (5)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq416"
-      source: variables/qiWithoutForecastLgrsq416
-      chunks: [1000000]
-      longName: "Percent Confidence (6)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq417"
-      source: variables/qiWithoutForecastLgrsq417
-      chunks: [1000000]
-      longName: "Percent Confidence (7)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq418"
-      source: variables/qiWithoutForecastLgrsq418
-      chunks: [1000000]
-      longName: "Percent Confidence (8)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq419"
-      source: variables/qiWithoutForecastLgrsq419
-      chunks: [1000000]
-      longName: "Percent Confidence (9)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq4110"
-      source: variables/qiWithoutForecastLgrsq4110
-      chunks: [1000000]
-      longName: "Percent Confidence (10)"
+    - name: "MetaData/qiWithoutForecastLgrsq41"
+      source: variables/qiWithoutForecastLgrsq41
+      longName: "Percent Confidence"
       units: "%"
 
     - name: "MetaData/generatingCenterLong2"
@@ -986,64 +442,9 @@ encoder:
       chunks: [1000000]
       longName: "Generating Application"
 
-    - name: "MetaData/qiWithoutForecastLgrsq421"
-      source: variables/qiWithoutForecastLgrsq421
-      chunks: [1000000]
-      longName: "Percent Confidence (1)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq422"
-      source: variables/qiWithoutForecastLgrsq422
-      chunks: [1000000]
-      longName: "Percent Confidence (2)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq423"
-      source: variables/qiWithoutForecastLgrsq423
-      chunks: [1000000]
-      longName: "Percent Confidence (3)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq424"
-      source: variables/qiWithoutForecastLgrsq424
-      chunks: [1000000]
-      longName: "Percent Confidence (4)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq425"
-      source: variables/qiWithoutForecastLgrsq425
-      chunks: [1000000]
-      longName: "Percent Confidence (5)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq426"
-      source: variables/qiWithoutForecastLgrsq426
-      chunks: [1000000]
-      longName: "Percent Confidence (6)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq427"
-      source: variables/qiWithoutForecastLgrsq427
-      chunks: [1000000]
-      longName: "Percent Confidence (7)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq428"
-      source: variables/qiWithoutForecastLgrsq428
-      chunks: [1000000]
-      longName: "Percent Confidence (8)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq429"
-      source: variables/qiWithoutForecastLgrsq429
-      chunks: [1000000]
-      longName: "Percent Confidence (9)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq4210"
-      source: variables/qiWithoutForecastLgrsq4210
-      chunks: [1000000]
-      longName: "Percent Confidence (10)"
+    - name: "MetaData/qiWithoutForecastLgrsq42"
+      source: variables/qiWithoutForecastLgrsq42
+      longName: "Percent Confidence"
       units: "%"
 
     - name: "MetaData/generatingCenterLong3"
@@ -1056,64 +457,9 @@ encoder:
       chunks: [1000000]
       longName: "Generating Application"
 
-    - name: "MetaData/qiWithoutForecastLgrsq431"
-      source: variables/qiWithoutForecastLgrsq431
-      chunks: [1000000]
-      longName: "Percent Confidence (1)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq432"
-      source: variables/qiWithoutForecastLgrsq432
-      chunks: [1000000]
-      longName: "Percent Confidence (2)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq433"
-      source: variables/qiWithoutForecastLgrsq433
-      chunks: [1000000]
-      longName: "Percent Confidence (3)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq434"
-      source: variables/qiWithoutForecastLgrsq434
-      chunks: [1000000]
-      longName: "Percent Confidence (4)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq435"
-      source: variables/qiWithoutForecastLgrsq435
-      chunks: [1000000]
-      longName: "Percent Confidence (5)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq436"
-      source: variables/qiWithoutForecastLgrsq436
-      chunks: [1000000]
-      longName: "Percent Confidence (6)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq437"
-      source: variables/qiWithoutForecastLgrsq437
-      chunks: [1000000]
-      longName: "Percent Confidence (7)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq438"
-      source: variables/qiWithoutForecastLgrsq438
-      chunks: [1000000]
-      longName: "Percent Confidence (8)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq439"
-      source: variables/qiWithoutForecastLgrsq439
-      chunks: [1000000]
-      longName: "Percent Confidence (9)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecastLgrsq4310"
-      source: variables/qiWithoutForecastLgrsq4310
-      chunks: [1000000]
-      longName: "Percent Confidence (10)"
+    - name: "MetaData/qiWithoutForecastLgrsq43"
+      source: variables/qiWithoutForecastLgrsq43
+      longName: "Percent Confidence"
       units: "%"
 
     # ObsValue
@@ -1135,110 +481,17 @@ encoder:
       longName: "Coldest Cluster Temperature"
       units: "K"
 
-    - name: "ObsValue/windDirectionLgrsq11"
-      source: variables/windDirectionLgrsq11
-      chunks: [1000000]
-      longName: "Wind Direction (1)"
+    - name: "ObsValue/windDirectionLgrsq1"
+      source: variables/windDirectionLgrsq1
+      longName: "Wind Direction"
       units: "degree"
 
-    - name: "ObsValue/windDirectionLgrsq12"
-      source: variables/windDirectionLgrsq12
-      chunks: [1000000]
-      longName: "Wind Direction (2)"
-      units: "degree"
-
-    - name: "ObsValue/windDirectionLgrsq13"
-      source: variables/windDirectionLgrsq13
-      chunks: [1000000]
-      longName: "Wind Direction (3)"
-      units: "degree"
-
-    - name: "ObsValue/windDirectionLgrsq14"
-      source: variables/windDirectionLgrsq14
-      chunks: [1000000]
-      longName: "Wind Direction (4)"
-      units: "degree"
-
-    - name: "ObsValue/windSpeedLgrsq11"
-      source: variables/windSpeedLgrsq11
-      chunks: [1000000]
-      longName: "Wind Speed (1)"
+    - name: "ObsValue/windSpeedLgrsq1"
+      source: variables/windSpeedLgrsq1
+      longName: "Wind Speed"
       units: "m s-1"
 
-    - name: "ObsValue/windSpeedLgrsq12"
-      source: variables/windSpeedLgrsq12
-      chunks: [1000000]
-      longName: "Wind Speed (2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeedLgrsq13"
-      source: variables/windSpeedLgrsq13
-      chunks: [1000000]
-      longName: "Wind Speed (3)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeedLgrsq14"
-      source: variables/windSpeedLgrsq14
-      chunks: [1000000]
-      longName: "Wind Speed (4)"
-      units: "m s-1"
-
-    - name: "ObsValue/airTemperature1"
-      source: variables/airTemperature1
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (1)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature2"
-      source: variables/airTemperature2
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (2)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature3"
-      source: variables/airTemperature3
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (3)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature4"
-      source: variables/airTemperature4
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (4)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature5"
-      source: variables/airTemperature5
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (5)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature6"
-      source: variables/airTemperature6
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (6)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature7"
-      source: variables/airTemperature7
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (7)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature8"
-      source: variables/airTemperature8
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (8)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature9"
-      source: variables/airTemperature9
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (9)"
-      units: "K"
-
-    - name: "ObsValue/airTemperature10"
-      source: variables/airTemperature10
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (10)"
+    - name: "ObsValue/airTemperature"
+      source: variables/airTemperature
+      longName: "TEMPERATURE/DRY Bulb Temperature"
       units: "K"
