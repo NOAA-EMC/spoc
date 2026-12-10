@@ -44,23 +44,11 @@ bufr:
     stationElevation:
       query: "*/SELV"
 
-    timePeriodHoursSnswemsq1:
-      query: "*/SNSWEMSQ{1}/TPHR"
+    timePeriodHoursSnswemsq:
+      query: "*/SNSWEMSQ/TPHR"
 
-    timePeriodHoursSnswemsq2:
-      query: "*/SNSWEMSQ{2}/TPHR"
-
-    timePeriodHoursSnswemsq3:
-      query: "*/SNSWEMSQ{3}/TPHR"
-
-    timePeriodHoursSnswemsq4:
-      query: "*/SNSWEMSQ{4}/TPHR"
-
-    timePeriodHoursMndofssq1:
-      query: "*/MNDOFSSQ{1}/TPHR"
-
-    timePeriodHoursMndofssq2:
-      query: "*/MNDOFSSQ{2}/TPHR"
+    timePeriodHoursMndofssq:
+      query: "*/MNDOFSSQ/TPHR"
 
     # ObsValue
     snowReportRemarks:
@@ -69,23 +57,11 @@ bufr:
     totalSnowDepth:
       query: "*/MNTOSDSQ/TOSD"
 
-    snowWaterEquivalent1:
-      query: "*/SNSWEMSQ{1}/SWEM"
+    snowWaterEquivalent:
+      query: "*/SNSWEMSQ/SWEM"
 
-    snowWaterEquivalent2:
-      query: "*/SNSWEMSQ{2}/SWEM"
-
-    snowWaterEquivalent3:
-      query: "*/SNSWEMSQ{3}/SWEM"
-
-    snowWaterEquivalent4:
-      query: "*/SNSWEMSQ{4}/SWEM"
-
-    depthOfFreshSnow1:
-      query: "*/MNDOFSSQ{1}/DOFS"
-
-    depthOfFreshSnow2:
-      query: "*/MNDOFSSQ{2}/DOFS"
+    depthOfFreshSnow:
+      query: "*/MNDOFSSQ/DOFS"
 
     # QualityMarker
     fslQcDataMntosdsq:
@@ -97,61 +73,33 @@ bufr:
     fslQcResultsMntosdsq:
       query: "*/MNTOSDSQ/QCR"
 
-    fslQcDataSnswemsq1:
-      query: "*/SNSWEMSQ{1}/QCD"
+    fslQcDataSnswemsq:
+      query: "*/SNSWEMSQ/QCD"
 
-    fslQcDataSnswemsq2:
-      query: "*/SNSWEMSQ{2}/QCD"
+    fslQcAppliedSnswemsq:
+      query: "*/SNSWEMSQ/QCA"
 
-    fslQcDataSnswemsq3:
-      query: "*/SNSWEMSQ{3}/QCD"
+    fslQcResultsSnswemsq:
+      query: "*/SNSWEMSQ/QCR"
 
-    fslQcDataSnswemsq4:
-      query: "*/SNSWEMSQ{4}/QCD"
+    fslQcDataMndofssq:
+      query: "*/MNDOFSSQ/QCD"
 
-    fslQcAppliedSnswemsq1:
-      query: "*/SNSWEMSQ{1}/QCA"
+    fslQcAppliedMndofssq:
+      query: "*/MNDOFSSQ/QCA"
 
-    fslQcAppliedSnswemsq2:
-      query: "*/SNSWEMSQ{2}/QCA"
-
-    fslQcAppliedSnswemsq3:
-      query: "*/SNSWEMSQ{3}/QCA"
-
-    fslQcAppliedSnswemsq4:
-      query: "*/SNSWEMSQ{4}/QCA"
-
-    fslQcResultsSnswemsq1:
-      query: "*/SNSWEMSQ{1}/QCR"
-
-    fslQcResultsSnswemsq2:
-      query: "*/SNSWEMSQ{2}/QCR"
-
-    fslQcResultsSnswemsq3:
-      query: "*/SNSWEMSQ{3}/QCR"
-
-    fslQcResultsSnswemsq4:
-      query: "*/SNSWEMSQ{4}/QCR"
-
-    fslQcDataMndofssq1:
-      query: "*/MNDOFSSQ{1}/QCD"
-
-    fslQcDataMndofssq2:
-      query: "*/MNDOFSSQ{2}/QCD"
-
-    fslQcAppliedMndofssq1:
-      query: "*/MNDOFSSQ{1}/QCA"
-
-    fslQcAppliedMndofssq2:
-      query: "*/MNDOFSSQ{2}/QCA"
-
-    fslQcResultsMndofssq1:
-      query: "*/MNDOFSSQ{1}/QCR"
-
-    fslQcResultsMndofssq2:
-      query: "*/MNDOFSSQ{2}/QCR"
+    fslQcResultsMndofssq:
+      query: "*/MNDOFSSQ/QCR"
 
 encoder:
+  dimensions:
+    # Variable length: listed in the growableDimensions global
+    - name: FreshSnowPeriod
+      path: "*/MNDOFSSQ"
+    # Variable length: listed in the growableDimensions global
+    - name: Snswemsq
+      path: "*/SNSWEMSQ"
+
   globals:
     - name: "description"
       type: string
@@ -172,6 +120,10 @@ encoder:
     - name: "restricted"
       type: string
       value: "true"
+
+    - name: "growableDimensions"
+      type: string
+      value: "FreshSnowPeriod,Snswemsq"
 
     - name: "bufrCategory"
       type: string
@@ -246,40 +198,14 @@ encoder:
       longName: "Height Of Station"
       units: "m"
 
-    - name: "MetaData/timePeriodHoursSnswemsq1"
-      source: variables/timePeriodHoursSnswemsq1
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
+    - name: "MetaData/timePeriodHoursSnswemsq"
+      source: variables/timePeriodHoursSnswemsq
+      longName: "Time Period Or Displacement"
       units: "h"
 
-    - name: "MetaData/timePeriodHoursSnswemsq2"
-      source: variables/timePeriodHoursSnswemsq2
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHoursSnswemsq3"
-      source: variables/timePeriodHoursSnswemsq3
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (3)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHoursSnswemsq4"
-      source: variables/timePeriodHoursSnswemsq4
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (4)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHoursMndofssq1"
-      source: variables/timePeriodHoursMndofssq1
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHoursMndofssq2"
-      source: variables/timePeriodHoursMndofssq2
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
+    - name: "MetaData/timePeriodHoursMndofssq"
+      source: variables/timePeriodHoursMndofssq
+      longName: "Time Period Or Displacement"
       units: "h"
 
     # ObsValue
@@ -294,40 +220,14 @@ encoder:
       longName: "Total Snow Depth"
       units: "m"
 
-    - name: "ObsValue/snowWaterEquivalent1"
-      source: variables/snowWaterEquivalent1
-      chunks: [1000000]
-      longName: "Snow Water Equivalent (1)"
+    - name: "ObsValue/snowWaterEquivalent"
+      source: variables/snowWaterEquivalent
+      longName: "Snow Water Equivalent"
       units: "kg m-2"
 
-    - name: "ObsValue/snowWaterEquivalent2"
-      source: variables/snowWaterEquivalent2
-      chunks: [1000000]
-      longName: "Snow Water Equivalent (2)"
-      units: "kg m-2"
-
-    - name: "ObsValue/snowWaterEquivalent3"
-      source: variables/snowWaterEquivalent3
-      chunks: [1000000]
-      longName: "Snow Water Equivalent (3)"
-      units: "kg m-2"
-
-    - name: "ObsValue/snowWaterEquivalent4"
-      source: variables/snowWaterEquivalent4
-      chunks: [1000000]
-      longName: "Snow Water Equivalent (4)"
-      units: "kg m-2"
-
-    - name: "ObsValue/depthOfFreshSnow1"
-      source: variables/depthOfFreshSnow1
-      chunks: [1000000]
-      longName: "Depth Of Fresh Snow (1)"
-      units: "m"
-
-    - name: "ObsValue/depthOfFreshSnow2"
-      source: variables/depthOfFreshSnow2
-      chunks: [1000000]
-      longName: "Depth Of Fresh Snow (2)"
+    - name: "ObsValue/depthOfFreshSnow"
+      source: variables/depthOfFreshSnow
+      longName: "Depth Of Fresh Snow"
       units: "m"
 
     # QualityMarker
@@ -346,92 +246,26 @@ encoder:
       chunks: [1000000]
       longName: "Fsl \"QC RESULTS\" Flag"
 
-    - name: "QualityMarker/fslQcDataSnswemsq1"
-      source: variables/fslQcDataSnswemsq1
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (1)"
+    - name: "QualityMarker/fslQcDataSnswemsq"
+      source: variables/fslQcDataSnswemsq
+      longName: "Fsl \"QC DATA\" Flag"
 
-    - name: "QualityMarker/fslQcDataSnswemsq2"
-      source: variables/fslQcDataSnswemsq2
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (2)"
+    - name: "QualityMarker/fslQcAppliedSnswemsq"
+      source: variables/fslQcAppliedSnswemsq
+      longName: "Fsl \"QC APPLIED\" Flag"
 
-    - name: "QualityMarker/fslQcDataSnswemsq3"
-      source: variables/fslQcDataSnswemsq3
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (3)"
+    - name: "QualityMarker/fslQcResultsSnswemsq"
+      source: variables/fslQcResultsSnswemsq
+      longName: "Fsl \"QC RESULTS\" Flag"
 
-    - name: "QualityMarker/fslQcDataSnswemsq4"
-      source: variables/fslQcDataSnswemsq4
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (4)"
+    - name: "QualityMarker/fslQcDataMndofssq"
+      source: variables/fslQcDataMndofssq
+      longName: "Fsl \"QC DATA\" Flag"
 
-    - name: "QualityMarker/fslQcAppliedSnswemsq1"
-      source: variables/fslQcAppliedSnswemsq1
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (1)"
+    - name: "QualityMarker/fslQcAppliedMndofssq"
+      source: variables/fslQcAppliedMndofssq
+      longName: "Fsl \"QC APPLIED\" Flag"
 
-    - name: "QualityMarker/fslQcAppliedSnswemsq2"
-      source: variables/fslQcAppliedSnswemsq2
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (2)"
-
-    - name: "QualityMarker/fslQcAppliedSnswemsq3"
-      source: variables/fslQcAppliedSnswemsq3
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (3)"
-
-    - name: "QualityMarker/fslQcAppliedSnswemsq4"
-      source: variables/fslQcAppliedSnswemsq4
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (4)"
-
-    - name: "QualityMarker/fslQcResultsSnswemsq1"
-      source: variables/fslQcResultsSnswemsq1
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (1)"
-
-    - name: "QualityMarker/fslQcResultsSnswemsq2"
-      source: variables/fslQcResultsSnswemsq2
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (2)"
-
-    - name: "QualityMarker/fslQcResultsSnswemsq3"
-      source: variables/fslQcResultsSnswemsq3
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (3)"
-
-    - name: "QualityMarker/fslQcResultsSnswemsq4"
-      source: variables/fslQcResultsSnswemsq4
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (4)"
-
-    - name: "QualityMarker/fslQcDataMndofssq1"
-      source: variables/fslQcDataMndofssq1
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (1)"
-
-    - name: "QualityMarker/fslQcDataMndofssq2"
-      source: variables/fslQcDataMndofssq2
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (2)"
-
-    - name: "QualityMarker/fslQcAppliedMndofssq1"
-      source: variables/fslQcAppliedMndofssq1
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (1)"
-
-    - name: "QualityMarker/fslQcAppliedMndofssq2"
-      source: variables/fslQcAppliedMndofssq2
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (2)"
-
-    - name: "QualityMarker/fslQcResultsMndofssq1"
-      source: variables/fslQcResultsMndofssq1
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (1)"
-
-    - name: "QualityMarker/fslQcResultsMndofssq2"
-      source: variables/fslQcResultsMndofssq2
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (2)"
+    - name: "QualityMarker/fslQcResultsMndofssq"
+      source: variables/fslQcResultsMndofssq
+      longName: "Fsl \"QC RESULTS\" Flag"

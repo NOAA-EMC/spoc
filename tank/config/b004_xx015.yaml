@@ -123,100 +123,20 @@ bufr:
       query: "*/ABSENT"
       type: int
 
-    cloudAmount1:
-      query: "*/ABSENT"
+    cloudAmount:
+      query: "*/ABSENT1/ABSENT"
       type: int
 
-    cloudAmount2:
-      query: "*/ABSENT"
+    cloudType:
+      query: "*/ABSENT1/ABSENT"
       type: int
 
-    cloudAmount3:
-      query: "*/ABSENT"
+    heightbasecloud:
+      query: "*/ABSENT1/ABSENT"
       type: int
 
-    cloudAmount4:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount5:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount6:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType1:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType2:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType3:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType4:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType5:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType6:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud1:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud2:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud3:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud4:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud5:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud6:
-      query: "*/ABSENT"
-      type: int
-
-    heightOfTopOfCloud1:
-      query: "*/ABSENT"
-      type: int
-
-    heightOfTopOfCloud2:
-      query: "*/ABSENT"
-      type: int
-
-    heightOfTopOfCloud3:
-      query: "*/ABSENT"
-      type: int
-
-    heightOfTopOfCloud4:
-      query: "*/ABSENT"
-      type: int
-
-    heightOfTopOfCloud5:
-      query: "*/ABSENT"
-      type: int
-
-    heightOfTopOfCloud6:
-      query: "*/ABSENT"
+    heightOfTopOfCloud:
+      query: "*/ABSENT1/ABSENT"
       type: int
 
     airframeIcing:
@@ -261,10 +181,17 @@ bufr:
 
 encoder:
   dimensions:
+    # Not in this tank: other tanks in this dataset have it
+    - name: Afcld
+      path: "*/ABSENT1"
     - name: RawReportChunk
       path: "*/RAWRPT"
 
   globals:
+    - name: "growableDimensions"
+      type: string
+      value: Afcld
+
     - name: "description"
       type: string
       value: "MTYP 004-015 High density recconnaissance obs (HDOB)"
@@ -492,136 +419,22 @@ encoder:
       chunks: [1000000]
       longName: "Day Of The Week"
 
-    - name: "ObsValue/cloudAmount1"
-      source: variables/cloudAmount1
-      chunks: [1000000]
-      longName: "Cloud Amount (1)"
+    - name: "ObsValue/cloudAmount"
+      source: variables/cloudAmount
+      longName: "Cloud Amount"
 
-    - name: "ObsValue/cloudAmount2"
-      source: variables/cloudAmount2
-      chunks: [1000000]
-      longName: "Cloud Amount (2)"
+    - name: "ObsValue/cloudType"
+      source: variables/cloudType
+      longName: "Cloud Type"
 
-    - name: "ObsValue/cloudAmount3"
-      source: variables/cloudAmount3
-      chunks: [1000000]
-      longName: "Cloud Amount (3)"
-
-    - name: "ObsValue/cloudAmount4"
-      source: variables/cloudAmount4
-      chunks: [1000000]
-      longName: "Cloud Amount (4)"
-
-    - name: "ObsValue/cloudAmount5"
-      source: variables/cloudAmount5
-      chunks: [1000000]
-      longName: "Cloud Amount (5)"
-
-    - name: "ObsValue/cloudAmount6"
-      source: variables/cloudAmount6
-      chunks: [1000000]
-      longName: "Cloud Amount (6)"
-
-    - name: "ObsValue/cloudType1"
-      source: variables/cloudType1
-      chunks: [1000000]
-      longName: "Cloud Type (1)"
-
-    - name: "ObsValue/cloudType2"
-      source: variables/cloudType2
-      chunks: [1000000]
-      longName: "Cloud Type (2)"
-
-    - name: "ObsValue/cloudType3"
-      source: variables/cloudType3
-      chunks: [1000000]
-      longName: "Cloud Type (3)"
-
-    - name: "ObsValue/cloudType4"
-      source: variables/cloudType4
-      chunks: [1000000]
-      longName: "Cloud Type (4)"
-
-    - name: "ObsValue/cloudType5"
-      source: variables/cloudType5
-      chunks: [1000000]
-      longName: "Cloud Type (5)"
-
-    - name: "ObsValue/cloudType6"
-      source: variables/cloudType6
-      chunks: [1000000]
-      longName: "Cloud Type (6)"
-
-    - name: "ObsValue/heightbasecloud1"
-      source: variables/heightbasecloud1
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (1)"
+    - name: "ObsValue/heightbasecloud"
+      source: variables/heightbasecloud
+      longName: "Height Of Base Of Cloud"
       units: "m"
 
-    - name: "ObsValue/heightbasecloud2"
-      source: variables/heightbasecloud2
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (2)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud3"
-      source: variables/heightbasecloud3
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (3)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud4"
-      source: variables/heightbasecloud4
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (4)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud5"
-      source: variables/heightbasecloud5
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (5)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud6"
-      source: variables/heightbasecloud6
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (6)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloud1"
-      source: variables/heightOfTopOfCloud1
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (1)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloud2"
-      source: variables/heightOfTopOfCloud2
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (2)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloud3"
-      source: variables/heightOfTopOfCloud3
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (3)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloud4"
-      source: variables/heightOfTopOfCloud4
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (4)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloud5"
-      source: variables/heightOfTopOfCloud5
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (5)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloud6"
-      source: variables/heightOfTopOfCloud6
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (6)"
+    - name: "ObsValue/heightOfTopOfCloud"
+      source: variables/heightOfTopOfCloud
+      longName: "Height Of Top Of Cloud"
       units: "m"
 
     - name: "ObsValue/airframeIcing"

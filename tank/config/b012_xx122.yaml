@@ -185,104 +185,23 @@ bufr:
     indexOfSelectedWindVector:
       query: "*/ISWV"
 
-    windSpeed1:
-      query: "*/AMBIGWND{1}/WS10"
+    windSpeed:
+      query: "*/AMBIGWND/WS10"
 
-    windSpeed2:
-      query: "*/AMBIGWND{2}/WS10"
+    windDirection:
+      query: "*/AMBIGWND/WD10"
 
-    windSpeed3:
-      query: "*/AMBIGWND{3}/WS10"
+    backscatterDistance:
+      query: "*/AMBIGWND/BSCD"
 
-    windSpeed4:
-      query: "*/AMBIGWND{4}/WS10"
-
-    windSpeed5:
-      query: "*/AMBIGWND{5}/WS10"
-
-    windSpeed6:
-      query: "*/AMBIGWND{6}/WS10"
-
-    windSpeed7:
-      query: "*/AMBIGWND{7}/WS10"
-
-    windSpeed8:
-      query: "*/AMBIGWND{8}/WS10"
-
-    windDirection1:
-      query: "*/AMBIGWND{1}/WD10"
-
-    windDirection2:
-      query: "*/AMBIGWND{2}/WD10"
-
-    windDirection3:
-      query: "*/AMBIGWND{3}/WD10"
-
-    windDirection4:
-      query: "*/AMBIGWND{4}/WD10"
-
-    windDirection5:
-      query: "*/AMBIGWND{5}/WD10"
-
-    windDirection6:
-      query: "*/AMBIGWND{6}/WD10"
-
-    windDirection7:
-      query: "*/AMBIGWND{7}/WD10"
-
-    windDirection8:
-      query: "*/AMBIGWND{8}/WD10"
-
-    backscatterDistance1:
-      query: "*/AMBIGWND{1}/BSCD"
-
-    backscatterDistance2:
-      query: "*/AMBIGWND{2}/BSCD"
-
-    backscatterDistance3:
-      query: "*/AMBIGWND{3}/BSCD"
-
-    backscatterDistance4:
-      query: "*/AMBIGWND{4}/BSCD"
-
-    backscatterDistance5:
-      query: "*/AMBIGWND{5}/BSCD"
-
-    backscatterDistance6:
-      query: "*/AMBIGWND{6}/BSCD"
-
-    backscatterDistance7:
-      query: "*/AMBIGWND{7}/BSCD"
-
-    backscatterDistance8:
-      query: "*/AMBIGWND{8}/BSCD"
-
-    likelihoodComputedForSolution1:
-      query: "*/AMBIGWND{1}/LKCS"
-
-    likelihoodComputedForSolution2:
-      query: "*/AMBIGWND{2}/LKCS"
-
-    likelihoodComputedForSolution3:
-      query: "*/AMBIGWND{3}/LKCS"
-
-    likelihoodComputedForSolution4:
-      query: "*/AMBIGWND{4}/LKCS"
-
-    likelihoodComputedForSolution5:
-      query: "*/AMBIGWND{5}/LKCS"
-
-    likelihoodComputedForSolution6:
-      query: "*/AMBIGWND{6}/LKCS"
-
-    likelihoodComputedForSolution7:
-      query: "*/AMBIGWND{7}/LKCS"
-
-    likelihoodComputedForSolution8:
-      query: "*/AMBIGWND{8}/LKCS"
+    likelihoodComputedForSolution:
+      query: "*/AMBIGWND/LKCS"
 
 encoder:
   dimensions:
+    # Variable length: listed in the growableDimensions global
+    - name: AmbiguousWind
+      path: "*/AMBIGWND"
     - name: ScatterometerBeam
       path: "*/ASCATSG0"
 
@@ -306,6 +225,10 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
+
+    - name: "growableDimensions"
+      type: string
+      value: "AmbiguousWind"
 
     - name: "satelliteVariable"
       type: string
@@ -639,178 +562,20 @@ encoder:
       chunks: [1000000]
       longName: "Index Of Selected Wind Vector"
 
-    - name: "ObsValue/windSpeed1"
-      source: variables/windSpeed1
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (1)"
+    - name: "ObsValue/windSpeed"
+      source: variables/windSpeed
+      longName: "Wind Speed At 10 Meters"
       units: "m s-1"
 
-    - name: "ObsValue/windSpeed2"
-      source: variables/windSpeed2
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeed3"
-      source: variables/windSpeed3
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (3)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeed4"
-      source: variables/windSpeed4
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (4)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeed5"
-      source: variables/windSpeed5
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (5)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeed6"
-      source: variables/windSpeed6
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (6)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeed7"
-      source: variables/windSpeed7
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (7)"
-      units: "m s-1"
-
-    - name: "ObsValue/windSpeed8"
-      source: variables/windSpeed8
-      chunks: [1000000]
-      longName: "Wind Speed At 10 Meters (8)"
-      units: "m s-1"
-
-    - name: "ObsValue/windDirection1"
-      source: variables/windDirection1
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (1)"
+    - name: "ObsValue/windDirection"
+      source: variables/windDirection
+      longName: "Wind Direction At 10 Meters"
       units: "degree"
 
-    - name: "ObsValue/windDirection2"
-      source: variables/windDirection2
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (2)"
-      units: "degree"
+    - name: "ObsValue/backscatterDistance"
+      source: variables/backscatterDistance
+      longName: "Backscatter Distance"
 
-    - name: "ObsValue/windDirection3"
-      source: variables/windDirection3
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (3)"
-      units: "degree"
-
-    - name: "ObsValue/windDirection4"
-      source: variables/windDirection4
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (4)"
-      units: "degree"
-
-    - name: "ObsValue/windDirection5"
-      source: variables/windDirection5
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (5)"
-      units: "degree"
-
-    - name: "ObsValue/windDirection6"
-      source: variables/windDirection6
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (6)"
-      units: "degree"
-
-    - name: "ObsValue/windDirection7"
-      source: variables/windDirection7
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (7)"
-      units: "degree"
-
-    - name: "ObsValue/windDirection8"
-      source: variables/windDirection8
-      chunks: [1000000]
-      longName: "Wind Direction At 10 Meters (8)"
-      units: "degree"
-
-    - name: "ObsValue/backscatterDistance1"
-      source: variables/backscatterDistance1
-      chunks: [1000000]
-      longName: "Backscatter Distance (1)"
-
-    - name: "ObsValue/backscatterDistance2"
-      source: variables/backscatterDistance2
-      chunks: [1000000]
-      longName: "Backscatter Distance (2)"
-
-    - name: "ObsValue/backscatterDistance3"
-      source: variables/backscatterDistance3
-      chunks: [1000000]
-      longName: "Backscatter Distance (3)"
-
-    - name: "ObsValue/backscatterDistance4"
-      source: variables/backscatterDistance4
-      chunks: [1000000]
-      longName: "Backscatter Distance (4)"
-
-    - name: "ObsValue/backscatterDistance5"
-      source: variables/backscatterDistance5
-      chunks: [1000000]
-      longName: "Backscatter Distance (5)"
-
-    - name: "ObsValue/backscatterDistance6"
-      source: variables/backscatterDistance6
-      chunks: [1000000]
-      longName: "Backscatter Distance (6)"
-
-    - name: "ObsValue/backscatterDistance7"
-      source: variables/backscatterDistance7
-      chunks: [1000000]
-      longName: "Backscatter Distance (7)"
-
-    - name: "ObsValue/backscatterDistance8"
-      source: variables/backscatterDistance8
-      chunks: [1000000]
-      longName: "Backscatter Distance (8)"
-
-    - name: "ObsValue/likelihoodComputedForSolution1"
-      source: variables/likelihoodComputedForSolution1
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (1)"
-
-    - name: "ObsValue/likelihoodComputedForSolution2"
-      source: variables/likelihoodComputedForSolution2
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (2)"
-
-    - name: "ObsValue/likelihoodComputedForSolution3"
-      source: variables/likelihoodComputedForSolution3
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (3)"
-
-    - name: "ObsValue/likelihoodComputedForSolution4"
-      source: variables/likelihoodComputedForSolution4
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (4)"
-
-    - name: "ObsValue/likelihoodComputedForSolution5"
-      source: variables/likelihoodComputedForSolution5
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (5)"
-
-    - name: "ObsValue/likelihoodComputedForSolution6"
-      source: variables/likelihoodComputedForSolution6
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (6)"
-
-    - name: "ObsValue/likelihoodComputedForSolution7"
-      source: variables/likelihoodComputedForSolution7
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (7)"
-
-    - name: "ObsValue/likelihoodComputedForSolution8"
-      source: variables/likelihoodComputedForSolution8
-      chunks: [1000000]
-      longName: "Likelihood Computed For Solution (8)"
+    - name: "ObsValue/likelihoodComputedForSolution"
+      source: variables/likelihoodComputedForSolution
+      longName: "Likelihood Computed For Solution"

@@ -16,14 +16,19 @@ ways:
 - Channels and fixed-length sequences stay as dimensions, because their size never changes.
   In tanks with levels, fixed sequences shorter than MAX_NUMBERED_WITH_GROUP become
   numbered variables instead, because bufr-query cannot also keep them as dimensions.
-- Other variable-length sequences become numbered variables, with a limit based on
-  tank/aux/bufr_tank_sequence_sizes.yaml. Anything over the limit is dropped.
-- Extra long variable-length sequences stay as dimensions, with a warning in the YAML.
+- Other variable-length sequences stay as dimensions too. Their size can change between
+  appends, so the mapping lists them in its growableDimensions global, and GEODE pads
+  or widens them. In tanks with levels they become numbered variables instead, with a
+  limit based on tank/aux/bufr_tank_sequence_sizes.yaml; anything over the limit is
+  dropped.
 - Raw report text stays in pieces for tanks without levels, for the ingestor to join.
   Tanks with levels do not store it, and file names are never stored.
 
 Tanks that share a dataset in GEODE's table_a_mapping.yaml get the same set of variables, because
-the store cannot append data whose variables differ. See share_variables.
+the store cannot append data whose variables differ. See share_variables. A sequence one of
+them numbers is numbered in all of them, and if one has levels, every short sequence is
+numbered, because its placeholders cannot have another dimension. A name with different
+dimensions in different tanks gets the dimension names added; see separate_shapes.
 
 Satellite tanks are split by satellite in the ingestor, through a satelliteVariable
 global, except datasets that already name their satellite (SINGLE_SATELLITE_PREFIXES).
@@ -615,9 +620,10 @@ class Plan:
         self.keep = {}  # path -> (dimension name, channel query or None, varies)
         self.number = {}  # path -> count
         self.drop = {}  # path -> reason
-        # Fixed sequences shorter than LONG_SEQUENCE in this tank, and those kept as dimensions
-        self.short_fixed = set()
-        self.short_fixed_dims = set()
+        # Sequences that used to be numbered (fixed or variable length, shorter than
+        # LONG_SEQUENCE) in this tank, and those of them kept as dimensions
+        self.short = set()
+        self.short_dims = set()
 
 
 def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None, numbered=frozenset()):
@@ -694,7 +700,7 @@ def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None, n
             plan.keep[path] = (dimension_name(path, None), None, False)
         elif kind == "fixed":
             plan.number[path] = fixed
-        elif size(path) >= LONG_SEQUENCE:
+        elif size(path) >= LONG_SEQUENCE or seq not in numbered:
             plan.keep[path] = (dimension_name(path, None), None, True)
         else:
             plan.number[path] = min(MAX_NUMBERED, max(2, 2 * size(path)))
@@ -702,7 +708,12 @@ def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None, n
     # bufr-query cannot group by one sequence while another stays a repeated dimension
     if plan.group_path is not None:
         for path, (_name, source, varies) in list(plan.keep.items()):
-            count = 2 * size(path) if varies else replications[sequence_of(path)][1]
+            if not varies:
+                count = replications[sequence_of(path)][1]
+            elif size(path) >= LONG_SEQUENCE:
+                count = 2 * size(path)
+            else:
+                count = min(MAX_NUMBERED, max(2, 2 * size(path)))
             if source is None and count <= MAX_NUMBERED_WITH_GROUP:
                 del plan.keep[path]
                 plan.number[path] = count
@@ -717,12 +728,19 @@ def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None, n
             if path.startswith(parent + "/") and replications.get(sequence_of(parent), ("delayed",))[0] != "fixed":
                 plan.number[parent] = 1
 
-    def short_fixed(path):
-        kind, fixed = replications.get(sequence_of(path), ("delayed", None))
-        return kind == "fixed" and 1 < fixed < LONG_SEQUENCE and channels.get(path) is None
+    def short(path):
+        seq = sequence_of(path)
+        if channels.get(path) is not None or seq in SINGLE_SEQUENCES or seq in TEXT_SEQUENCES:
+            return False
+        if seq == RAW_REPORT_SEQUENCE:
+            return False
+        kind, fixed = replications.get(seq, ("delayed", None))
+        if kind == "fixed":
+            return 1 < fixed < LONG_SEQUENCE
+        return size(path) < LONG_SEQUENCE
 
-    plan.short_fixed = {sequence_of(p) for p in [*plan.keep, *plan.number] if short_fixed(p)}
-    plan.short_fixed_dims = {sequence_of(p) for p in plan.keep if short_fixed(p)}
+    plan.short = {sequence_of(p) for p in [*plan.keep, *plan.number] if short(p)}
+    plan.short_dims = {sequence_of(p) for p in plan.keep if short(p)}
     return plan
 
 
@@ -912,7 +930,7 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
         out.append("  dimensions:")
         for name, path, source, varies in dims:
             if varies and name != "RawReportChunk":
-                out.append("    # Variable length: appending can fail if the size changes")
+                out.append("    # Variable length: listed in the growableDimensions global")
             out.append(f"    - name: {name}")
             if source is not None:
                 out.append(f"      source: variables/{source.name}")
@@ -932,6 +950,10 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
         globs.append(("restricted", str(entry["restricted"]).lower()))
     if tank in STACKED_TANKS:
         globs.append(("recordType", profile))
+    growable = sorted(name for name, _path, _source, varies in dims if varies and name != "RawReportChunk")
+    if growable:
+        # GEODE pads or widens these on append, because their size can change
+        globs.append(("growableDimensions", ",".join(growable)))
     if said is not None and not (entry and entry["dataset"].startswith(SINGLE_SATELLITE_PREFIXES)):
         # Split by satellite in the ingestor, named from configs/bufr/satellite_names.yaml
         globs.append(("satelliteVariable", f"{said.group}/{said.name}"))
@@ -974,8 +996,8 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
     return "\n".join(out) + "\n", {"said": said is not None, "dims": len(dims), "vars": len(ordered) + 3 + has_receipt,
                                    "mapped": entry is not None, "subset": subset, "dataset": dataset,
                                    "unparsable": [q.query for q in unparsable],
-                                   "group": plan.group_path, "short_fixed": plan.short_fixed,
-                                   "short_fixed_dims": plan.short_fixed_dims}  # fmt: skip
+                                   "group": plan.group_path, "short": plan.short,
+                                   "short_dims": plan.short_dims}  # fmt: skip
 
 
 def _rename_variable(text, old_full, new_full):
@@ -1007,20 +1029,103 @@ def _majority(values):
     return sorted(counts, key=lambda v: (-counts[v], len(v), v))[0]
 
 
-def _absent_prefix(config, source_config, source_query):
-    """Find where a placeholder must sit so its shape matches this tank's layout."""
+def _absent_prefix(config, source_config, source_query, added):
+    """Find where a placeholder must sit so its shape matches this tank's layout.
+
+    A dimension this tank does not have is added to ``added`` (name -> path) on a path
+    no subset contains, and listed as growable. bufr-query leaves such a dimension out,
+    and the GEODE ingestor restores it with size 1 for GEODE to pad.
+    """
+    inside = [
+        dim for dim in source_config["encoder"].get("dimensions") or []
+        if source_query and source_query.startswith(dim["path"] + "/")
+    ]  # fmt: skip
     group_key = config["bufr"].get("group_by_variable")
     if group_key:
+        # bufr-query cannot keep another dimension in a tank grouped by levels
+        extra = [d["name"] for d in inside if d["name"] != "RawReportChunk"]
+        if extra:
+            raise ValueError(f"no placeholder on {','.join(extra)} for {source_query} in a tank with levels")
         return config["bufr"]["variables"][group_key]["query"].rsplit("/", 1)[0]
     dimensions = {d["name"]: d["path"] for d in config["encoder"].get("dimensions") or []}
-    for dim in source_config["encoder"].get("dimensions") or []:
-        if source_query and source_query.startswith(dim["path"] + "/"):
-            if dim["name"] == "RawReportChunk" and dim["name"] not in dimensions:
-                return "*"  # the ingestor stores an empty rawReport for these
-            if dim["name"] not in dimensions:
-                raise ValueError(f"no dimension {dim['name']} for {source_query}")
-            return dimensions[dim["name"]]
-    return "*"
+    dimensions.update(added)
+    prefix = "*"
+    for dim in sorted(inside, key=lambda d: len(d["path"])):
+        name = dim["name"]
+        if name == "RawReportChunk" and name not in dimensions:
+            return "*"  # the ingestor stores an empty rawReport for these
+        if name not in dimensions:
+            added[name] = dimensions[name] = f"{prefix}/{ABSENT_MNEMONIC}{len(added) + 1}"
+        prefix = dimensions[name]
+    return prefix
+
+
+def _add_dimensions(text, added):
+    """Add placeholder dimensions to a mapping and list them as growable."""
+    if not added:
+        return text
+    lines = []
+    for name, path in added.items():
+        lines += ["    # Not in this tank: other tanks in this dataset have it",
+                  f"    - name: {name}", f'      path: "{path}"']  # fmt: skip
+    if "\n  dimensions:\n" in text:
+        text = text.replace("\n  dimensions:\n", "\n  dimensions:\n" + "\n".join(lines) + "\n", 1)
+    else:
+        text = text.replace("\nencoder:\n", "\nencoder:\n  dimensions:\n" + "\n".join(lines) + "\n\n", 1)
+    match = re.search(r'(    - name: "growableDimensions"\n      type: string\n      value: )(.*)\n', text)
+    if match:
+        names = sorted(set(match.group(2).strip().strip("'\"").split(",")) | set(added))
+        return text[: match.start(2)] + ",".join(names) + text[match.end(2):]
+    entry = ['    - name: "growableDimensions"', "      type: string", f"      value: {','.join(sorted(added))}", ""]
+    return text.replace("\n  globals:\n", "\n  globals:\n" + "\n".join(entry) + "\n", 1)
+
+
+def _variable_dims(config):
+    """Return {encoder name: names of the dimensions its query is inside, outermost first}."""
+    dims = []
+    for dim in config["encoder"].get("dimensions") or []:
+        paths = dim.get("path") or dim.get("paths") or []
+        dims += [(path, dim["name"]) for path in ([paths] if isinstance(paths, str) else paths)]
+    dims.sort(key=lambda d: len(d[0]))
+    shapes = {}
+    for item in config["encoder"]["variables"]:
+        query = config["bufr"]["variables"][item["source"].split("/")[-1]].get("query") or ""
+        shapes[item["name"]] = tuple(name for path, name in dims if query.startswith(path + "/"))
+    return shapes
+
+
+def separate_shapes(texts):
+    """Give a name used with different dimensions in a dataset's tanks one meaning each.
+
+    A sequence kept as a dimension takes the plain variable name, which another tank can
+    use for a value outside any sequence (CTWNDS/TPMI and SHTPMISQ/TPMI are both
+    timePeriodMinutes). They cannot be written to one array, so the plain name stays with
+    the version on Location only (or the most common one) and the others get their
+    dimension names added, as in timePeriodMinutesCtwnds. Returns the renames made.
+    """
+    shapes = {tank: _variable_dims(yaml.safe_load(text)) for tank, text in texts.items()}
+    names = set().union(*(set(s) for s in shapes.values()))
+    by_name = collections.defaultdict(lambda: collections.defaultdict(list))
+    for tank, tank_shapes in shapes.items():
+        for name, dims in tank_shapes.items():
+            by_name[name][dims].append(tank)
+    renames = []
+    for name, groups in sorted(by_name.items()):
+        if len(groups) < 2:
+            continue
+        keep = () if () in groups else max(groups, key=lambda d: (len(groups[d]), d))
+        for dims, members in sorted(groups.items()):
+            if dims == keep:
+                continue
+            base = name + "".join(dims)
+            new, count = base, 2
+            while new in names:
+                new, count = f"{base}{count}", count + 1
+            names.add(new)
+            for tank in members:
+                texts[tank] = _rename_variable(texts[tank], name, new)
+                renames.append(f"{tank}: {name} -> {new}")
+    return renames
 
 
 def share_variables(texts, types):
@@ -1067,6 +1172,7 @@ def share_variables(texts, types):
         if not missing:
             continue
         bufr_lines, encoder_lines = [], []
+        added = {}
         taken = {entry["key"] for entry in entries.values()}
         for name in missing:
             source_tank, entry = union[name]
@@ -1076,7 +1182,7 @@ def share_variables(texts, types):
             taken.add(key)
             query = entry["bufr"].get("query")
             try:
-                prefix = _absent_prefix(config, parsed[source_tank][0], query)
+                prefix = _absent_prefix(config, parsed[source_tank][0], query, added)
             except ValueError as error:
                 problems.append(f"{tank}: {error}")
                 continue
@@ -1097,7 +1203,8 @@ def share_variables(texts, types):
         comment = "    # Not in this tank: other tanks in this dataset have these"
         text = "\n".join([head.rstrip("\n"), "", comment, *bufr_lines]).rstrip("\n") + "\n" + marker + tail
         comment = "    # Not in this tank: read as missing so the dataset has one set of variables"
-        texts[tank] = "\n".join([text.rstrip("\n"), "", comment, *encoder_lines]).rstrip("\n") + "\n"
+        text = "\n".join([text.rstrip("\n"), "", comment, *encoder_lines]).rstrip("\n") + "\n"
+        texts[tank] = _add_dimensions(text, added)
     return problems
 
 
@@ -1182,26 +1289,35 @@ def main():
                 sources[key] = (path, tank, profiles, profile, sequence)
                 datasets[info["dataset"] or key].append(key)
 
-    # Tanks in a dataset must store the same variables, so a short fixed sequence is a
-    # dimension only if every tank in the dataset keeps it as one. Otherwise it is
-    # numbered in all of them.
+    # Tanks in a dataset must store the same variables, so a short sequence that one
+    # tank numbers (such as one with levels) is numbered in all of them.
     for tanks in datasets.values():
         if len(tanks) < 2:
             continue
-        short_fixed = set().union(*(summary[t]["short_fixed"] for t in tanks))
-        numbered = frozenset(
-            seq for seq in short_fixed
-            if not all(seq in summary[t]["short_fixed_dims"] for t in tanks)
-        )  # fmt: skip
-        if numbered:
+        # A tank without the sequence gets a placeholder dimension; see _absent_prefix.
+        # A tank grouped by levels cannot hold one, so with one in the dataset every short
+        # sequence is numbered. Numbering can make a tank grouped, so repeat until stable.
+        numbered = frozenset()
+        while True:
+            short = set().union(*(summary[t]["short"] for t in tanks))
+            wanted_numbered = set(numbered) | {
+                seq for seq in short
+                if any(seq in summary[t]["short"] and seq not in summary[t]["short_dims"] for t in tanks)
+            }  # fmt: skip
+            if any(summary[t]["group"] for t in tanks):
+                wanted_numbered |= set().union(*(summary[t]["short_dims"] for t in tanks))
+            if wanted_numbered == numbered:
+                break
+            numbered = frozenset(wanted_numbered)
             for key in tanks:
-                if summary[key]["short_fixed_dims"] & numbered:
+                if summary[key]["short_dims"] & numbered:
                     build_tank(*sources[key], numbered=numbered)
 
-    problems = []
+    problems, renames = [], []
     for tanks in datasets.values():
         if len(tanks) > 1:
             group = {tank: texts[tank] for tank in tanks}
+            renames += separate_shapes(group)
             problems += share_variables(group, types)
             texts.update(group)
     for tank, text in texts.items():
@@ -1211,6 +1327,7 @@ def main():
             with open(f"{out_dir}/{tank}.yaml", "w") as handle:
                 handle.write(text)
     print(json.dumps({"generated": len(summary), "failures": failures, "problems": problems,
+                      "renames": renames,
                       "unmapped": [t for t, i in summary.items() if not i["mapped"]],
                       "unknown_units": UNKNOWN_UNITS.most_common()}, indent=1))  # fmt: skip
 

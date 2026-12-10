@@ -53,35 +53,14 @@ bufr:
     stationElevation:
       query: "*/SELV"
 
-    timePeriodHours1:
-      query: "*/CNTOPCSQ{1}/TPHR"
+    timePeriodHours:
+      query: "*/CNTOPCSQ/TPHR"
 
-    timePeriodHours2:
-      query: "*/CNTOPCSQ{2}/TPHR"
+    timePeriodMinutes:
+      query: "*/CNTOPCSQ/TPMI"
 
-    timePeriodHours3:
-      query: "*/CNTOPCSQ{3}/TPHR"
-
-    timePeriodHours4:
-      query: "*/CNTOPCSQ{4}/TPHR"
-
-    timePeriodMinutes1:
-      query: "*/CNTOPCSQ{1}/TPMI"
-
-    timePeriodMinutes2:
-      query: "*/CNTOPCSQ{2}/TPMI"
-
-    timePeriodMinutes3:
-      query: "*/CNTOPCSQ{3}/TPMI"
-
-    timePeriodMinutes4:
-      query: "*/CNTOPCSQ{4}/TPMI"
-
-    depthBelowLandSurface1:
-      query: "*/MNSOMTSQ{1}/DBLS"
-
-    depthBelowLandSurface2:
-      query: "*/MNSOMTSQ{2}/DBLS"
+    depthBelowLandSurface:
+      query: "*/MNSOMTSQ/DBLS"
 
     # ObsValue
     airTemperatureTMDB:
@@ -108,29 +87,14 @@ bufr:
     rainfallWaterEquivalentOfSnowAveragedRate:
       query: "*/MNREQVSQ/REQV"
 
-    totalPrecipitation1:
-      query: "*/CNTOPCSQ{1}/TOPC"
+    totalPrecipitation:
+      query: "*/CNTOPCSQ/TOPC"
 
-    totalPrecipitation2:
-      query: "*/CNTOPCSQ{2}/TOPC"
+    soilMoistureAvailability:
+      query: "*/MNSOMTSQ/WTNS"
 
-    totalPrecipitation3:
-      query: "*/CNTOPCSQ{3}/TOPC"
-
-    totalPrecipitation4:
-      query: "*/CNTOPCSQ{4}/TOPC"
-
-    soilMoistureAvailability1:
-      query: "*/MNSOMTSQ{1}/WTNS"
-
-    soilMoistureAvailability2:
-      query: "*/MNSOMTSQ{2}/WTNS"
-
-    soilTemperature1:
-      query: "*/MNSOMTSQ{1}/STEMH"
-
-    soilTemperature2:
-      query: "*/MNSOMTSQ{2}/STEMH"
+    soilTemperature:
+      query: "*/MNSOMTSQ/STEMH"
 
     # QualityMarker
     fslQcDataMntmdbsq:
@@ -196,79 +160,42 @@ bufr:
     fslQcResultsMnreqvsq:
       query: "*/MNREQVSQ/QCR"
 
-    fslQcDataCntopcsq1:
-      query: "*/CNTOPCSQ{1}/QCD"
+    fslQcDataCntopcsq:
+      query: "*/CNTOPCSQ/QCD"
 
-    fslQcDataCntopcsq2:
-      query: "*/CNTOPCSQ{2}/QCD"
+    fslQcAppliedCntopcsq:
+      query: "*/CNTOPCSQ/QCA"
 
-    fslQcDataCntopcsq3:
-      query: "*/CNTOPCSQ{3}/QCD"
+    fslQcResultsCntopcsq:
+      query: "*/CNTOPCSQ/QCR"
 
-    fslQcDataCntopcsq4:
-      query: "*/CNTOPCSQ{4}/QCD"
+    fslQcData1:
+      query: "*/MNSOMTSQ/QCD[1]"
 
-    fslQcAppliedCntopcsq1:
-      query: "*/CNTOPCSQ{1}/QCA"
+    fslQcApplied1:
+      query: "*/MNSOMTSQ/QCA[1]"
 
-    fslQcAppliedCntopcsq2:
-      query: "*/CNTOPCSQ{2}/QCA"
+    fslQcResults1:
+      query: "*/MNSOMTSQ/QCR[1]"
 
-    fslQcAppliedCntopcsq3:
-      query: "*/CNTOPCSQ{3}/QCA"
+    fslQcData2:
+      query: "*/MNSOMTSQ/QCD[2]"
 
-    fslQcAppliedCntopcsq4:
-      query: "*/CNTOPCSQ{4}/QCA"
+    fslQcApplied2:
+      query: "*/MNSOMTSQ/QCA[2]"
 
-    fslQcResultsCntopcsq1:
-      query: "*/CNTOPCSQ{1}/QCR"
-
-    fslQcResultsCntopcsq2:
-      query: "*/CNTOPCSQ{2}/QCR"
-
-    fslQcResultsCntopcsq3:
-      query: "*/CNTOPCSQ{3}/QCR"
-
-    fslQcResultsCntopcsq4:
-      query: "*/CNTOPCSQ{4}/QCR"
-
-    fslQcData11:
-      query: "*/MNSOMTSQ{1}/QCD[1]"
-
-    fslQcData12:
-      query: "*/MNSOMTSQ{2}/QCD[1]"
-
-    fslQcApplied11:
-      query: "*/MNSOMTSQ{1}/QCA[1]"
-
-    fslQcApplied12:
-      query: "*/MNSOMTSQ{2}/QCA[1]"
-
-    fslQcResults11:
-      query: "*/MNSOMTSQ{1}/QCR[1]"
-
-    fslQcResults12:
-      query: "*/MNSOMTSQ{2}/QCR[1]"
-
-    fslQcData21:
-      query: "*/MNSOMTSQ{1}/QCD[2]"
-
-    fslQcData22:
-      query: "*/MNSOMTSQ{2}/QCD[2]"
-
-    fslQcApplied21:
-      query: "*/MNSOMTSQ{1}/QCA[2]"
-
-    fslQcApplied22:
-      query: "*/MNSOMTSQ{2}/QCA[2]"
-
-    fslQcResults21:
-      query: "*/MNSOMTSQ{1}/QCR[2]"
-
-    fslQcResults22:
-      query: "*/MNSOMTSQ{2}/QCR[2]"
+    fslQcResults2:
+      query: "*/MNSOMTSQ/QCR[2]"
 
 encoder:
+  dimensions:
+    # Variable length: listed in the growableDimensions global
+    - name: ContinuousPrecipitationPeriod
+      path: "*/CNTOPCSQ"
+    # Variable length: listed in the growableDimensions global
+    - name: SoilMoistureSensor
+      path: "*/MNSOMTSQ"
+
   globals:
     - name: "description"
       type: string
@@ -289,6 +216,10 @@ encoder:
     - name: "restricted"
       type: string
       value: "true"
+
+    - name: "growableDimensions"
+      type: string
+      value: "ContinuousPrecipitationPeriod,SoilMoistureSensor"
 
     - name: "bufrCategory"
       type: string
@@ -379,64 +310,19 @@ encoder:
       longName: "Height Of Station"
       units: "m"
 
-    - name: "MetaData/timePeriodHours1"
-      source: variables/timePeriodHours1
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
+    - name: "MetaData/timePeriodHours"
+      source: variables/timePeriodHours
+      longName: "Time Period Or Displacement"
       units: "h"
 
-    - name: "MetaData/timePeriodHours2"
-      source: variables/timePeriodHours2
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHours3"
-      source: variables/timePeriodHours3
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (3)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHours4"
-      source: variables/timePeriodHours4
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (4)"
-      units: "h"
-
-    - name: "MetaData/timePeriodMinutes1"
-      source: variables/timePeriodMinutes1
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
+    - name: "MetaData/timePeriodMinutes"
+      source: variables/timePeriodMinutes
+      longName: "Time Period Or Displacement"
       units: "min"
 
-    - name: "MetaData/timePeriodMinutes2"
-      source: variables/timePeriodMinutes2
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes3"
-      source: variables/timePeriodMinutes3
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (3)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes4"
-      source: variables/timePeriodMinutes4
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (4)"
-      units: "min"
-
-    - name: "MetaData/depthBelowLandSurface1"
-      source: variables/depthBelowLandSurface1
-      chunks: [1000000]
-      longName: "Depth Below Land Surface (1)"
-      units: "m"
-
-    - name: "MetaData/depthBelowLandSurface2"
-      source: variables/depthBelowLandSurface2
-      chunks: [1000000]
-      longName: "Depth Below Land Surface (2)"
+    - name: "MetaData/depthBelowLandSurface"
+      source: variables/depthBelowLandSurface
+      longName: "Depth Below Land Surface"
       units: "m"
 
     # ObsValue
@@ -488,52 +374,19 @@ encoder:
       longName: "RAINFALL/WATER Equivalent Of Snow (AVERAGED RATE)"
       units: "kg m-2 s-1"
 
-    - name: "ObsValue/totalPrecipitation1"
-      source: variables/totalPrecipitation1
-      chunks: [1000000]
-      longName: "Total PRECIPITATION/TOTAL Water Equivalent (1)"
+    - name: "ObsValue/totalPrecipitation"
+      source: variables/totalPrecipitation
+      longName: "Total PRECIPITATION/TOTAL Water Equivalent"
       units: "kg m-2"
 
-    - name: "ObsValue/totalPrecipitation2"
-      source: variables/totalPrecipitation2
-      chunks: [1000000]
-      longName: "Total PRECIPITATION/TOTAL Water Equivalent (2)"
-      units: "kg m-2"
-
-    - name: "ObsValue/totalPrecipitation3"
-      source: variables/totalPrecipitation3
-      chunks: [1000000]
-      longName: "Total PRECIPITATION/TOTAL Water Equivalent (3)"
-      units: "kg m-2"
-
-    - name: "ObsValue/totalPrecipitation4"
-      source: variables/totalPrecipitation4
-      chunks: [1000000]
-      longName: "Total PRECIPITATION/TOTAL Water Equivalent (4)"
-      units: "kg m-2"
-
-    - name: "ObsValue/soilMoistureAvailability1"
-      source: variables/soilMoistureAvailability1
-      chunks: [1000000]
-      longName: "Soil Moisture Availability (1)"
+    - name: "ObsValue/soilMoistureAvailability"
+      source: variables/soilMoistureAvailability
+      longName: "Soil Moisture Availability"
       units: "%"
 
-    - name: "ObsValue/soilMoistureAvailability2"
-      source: variables/soilMoistureAvailability2
-      chunks: [1000000]
-      longName: "Soil Moisture Availability (2)"
-      units: "%"
-
-    - name: "ObsValue/soilTemperature1"
-      source: variables/soilTemperature1
-      chunks: [1000000]
-      longName: "Soil Temperature (1)"
-      units: "K"
-
-    - name: "ObsValue/soilTemperature2"
-      source: variables/soilTemperature2
-      chunks: [1000000]
-      longName: "Soil Temperature (2)"
+    - name: "ObsValue/soilTemperature"
+      source: variables/soilTemperature
+      longName: "Soil Temperature"
       units: "K"
 
     # QualityMarker
@@ -642,122 +495,38 @@ encoder:
       chunks: [1000000]
       longName: "Fsl \"QC RESULTS\" Flag"
 
-    - name: "QualityMarker/fslQcDataCntopcsq1"
-      source: variables/fslQcDataCntopcsq1
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (1)"
+    - name: "QualityMarker/fslQcDataCntopcsq"
+      source: variables/fslQcDataCntopcsq
+      longName: "Fsl \"QC DATA\" Flag"
 
-    - name: "QualityMarker/fslQcDataCntopcsq2"
-      source: variables/fslQcDataCntopcsq2
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (2)"
+    - name: "QualityMarker/fslQcAppliedCntopcsq"
+      source: variables/fslQcAppliedCntopcsq
+      longName: "Fsl \"QC APPLIED\" Flag"
 
-    - name: "QualityMarker/fslQcDataCntopcsq3"
-      source: variables/fslQcDataCntopcsq3
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (3)"
+    - name: "QualityMarker/fslQcResultsCntopcsq"
+      source: variables/fslQcResultsCntopcsq
+      longName: "Fsl \"QC RESULTS\" Flag"
 
-    - name: "QualityMarker/fslQcDataCntopcsq4"
-      source: variables/fslQcDataCntopcsq4
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (4)"
+    - name: "QualityMarker/fslQcData1"
+      source: variables/fslQcData1
+      longName: "Fsl \"QC DATA\" Flag"
 
-    - name: "QualityMarker/fslQcAppliedCntopcsq1"
-      source: variables/fslQcAppliedCntopcsq1
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (1)"
+    - name: "QualityMarker/fslQcApplied1"
+      source: variables/fslQcApplied1
+      longName: "Fsl \"QC APPLIED\" Flag"
 
-    - name: "QualityMarker/fslQcAppliedCntopcsq2"
-      source: variables/fslQcAppliedCntopcsq2
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (2)"
+    - name: "QualityMarker/fslQcResults1"
+      source: variables/fslQcResults1
+      longName: "Fsl \"QC RESULTS\" Flag"
 
-    - name: "QualityMarker/fslQcAppliedCntopcsq3"
-      source: variables/fslQcAppliedCntopcsq3
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (3)"
+    - name: "QualityMarker/fslQcData2"
+      source: variables/fslQcData2
+      longName: "Fsl \"QC DATA\" Flag"
 
-    - name: "QualityMarker/fslQcAppliedCntopcsq4"
-      source: variables/fslQcAppliedCntopcsq4
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (4)"
+    - name: "QualityMarker/fslQcApplied2"
+      source: variables/fslQcApplied2
+      longName: "Fsl \"QC APPLIED\" Flag"
 
-    - name: "QualityMarker/fslQcResultsCntopcsq1"
-      source: variables/fslQcResultsCntopcsq1
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (1)"
-
-    - name: "QualityMarker/fslQcResultsCntopcsq2"
-      source: variables/fslQcResultsCntopcsq2
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (2)"
-
-    - name: "QualityMarker/fslQcResultsCntopcsq3"
-      source: variables/fslQcResultsCntopcsq3
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (3)"
-
-    - name: "QualityMarker/fslQcResultsCntopcsq4"
-      source: variables/fslQcResultsCntopcsq4
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (4)"
-
-    - name: "QualityMarker/fslQcData11"
-      source: variables/fslQcData11
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (1)"
-
-    - name: "QualityMarker/fslQcData12"
-      source: variables/fslQcData12
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (2)"
-
-    - name: "QualityMarker/fslQcApplied11"
-      source: variables/fslQcApplied11
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (1)"
-
-    - name: "QualityMarker/fslQcApplied12"
-      source: variables/fslQcApplied12
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (2)"
-
-    - name: "QualityMarker/fslQcResults11"
-      source: variables/fslQcResults11
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (1)"
-
-    - name: "QualityMarker/fslQcResults12"
-      source: variables/fslQcResults12
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (2)"
-
-    - name: "QualityMarker/fslQcData21"
-      source: variables/fslQcData21
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (1)"
-
-    - name: "QualityMarker/fslQcData22"
-      source: variables/fslQcData22
-      chunks: [1000000]
-      longName: "Fsl \"QC DATA\" Flag (2)"
-
-    - name: "QualityMarker/fslQcApplied21"
-      source: variables/fslQcApplied21
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (1)"
-
-    - name: "QualityMarker/fslQcApplied22"
-      source: variables/fslQcApplied22
-      chunks: [1000000]
-      longName: "Fsl \"QC APPLIED\" Flag (2)"
-
-    - name: "QualityMarker/fslQcResults21"
-      source: variables/fslQcResults21
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (1)"
-
-    - name: "QualityMarker/fslQcResults22"
-      source: variables/fslQcResults22
-      chunks: [1000000]
-      longName: "Fsl \"QC RESULTS\" Flag (2)"
+    - name: "QualityMarker/fslQcResults2"
+      source: variables/fslQcResults2
+      longName: "Fsl \"QC RESULTS\" Flag"

@@ -50,53 +50,56 @@ bufr:
       query: "*/HMSL"
 
     latitude2:
-      query: "*/PIXELS{1}/CLATH"
+      query: "*/PIXELS/CLATH"
 
     longitude2:
-      query: "*/PIXELS{1}/CLONH"
+      query: "*/PIXELS/CLONH"
 
     sensorScanPosition:
-      query: "*/PIXELS{1}/FOVN"
+      query: "*/PIXELS/FOVN"
 
     satelliteZenithAngle:
-      query: "*/PIXELS{1}/GMIANG/SAZA"
+      query: "*/PIXELS/GMIANG/SAZA"
 
     sensorAzimuthAngle:
-      query: "*/PIXELS{1}/GMIANG/BEARAZ"
+      query: "*/PIXELS/GMIANG/BEARAZ"
 
     solarZenithAngle:
-      query: "*/PIXELS{1}/GMIANG/SOZA"
+      query: "*/PIXELS/GMIANG/SOZA"
 
     solarAzimuthAngle:
-      query: "*/PIXELS{1}/GMIANG/SOLAZI"
+      query: "*/PIXELS/GMIANG/SOLAZI"
 
     satelliteSunGlintAngle:
-      query: "*/PIXELS{1}/GMIANG/SSGA"
+      query: "*/PIXELS/GMIANG/SSGA"
 
     sensorChannelNumberGmicht:
-      query: "*/PIXELS{1}/GMICHT/CHNM"
+      query: "*/PIXELS/GMICHT/CHNM"
 
     # ObsValue
     brightnessTemperature:
-      query: "*/PIXELS{1}/GMICHT/TMBR"
+      query: "*/PIXELS/GMICHT/TMBR"
 
     # QualityMarker
     v2BitIndicatorOfQuality:
-      query: "*/PIXELS{1}/GMICHT/TPQC2"
+      query: "*/PIXELS/GMICHT/TPQC2"
 
     radianceDataQualityFlags:
-      query: "*/PIXELS{1}/GMICHT/VIIRSQ"
+      query: "*/PIXELS/GMICHT/VIIRSQ"
 
 encoder:
   dimensions:
     - name: Channel
       source: variables/sensorChannelNumberChinfo
       path: "*/CHINFO"
+    # Variable length: listed in the growableDimensions global
+    - name: Pixels
+      path: "*/PIXELS"
     - name: Gmiang
-      path: "*/PIXELS{1}/GMIANG"
+      path: "*/PIXELS/GMIANG"
     - name: Gmicht
       source: variables/sensorChannelNumberGmicht
-      path: "*/PIXELS{1}/GMICHT"
+      path: "*/PIXELS/GMICHT"
 
   globals:
     - name: "description"
@@ -118,6 +121,10 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
+
+    - name: "growableDimensions"
+      type: string
+      value: "Pixels"
 
     - name: "satelliteVariable"
       type: string
@@ -215,19 +222,16 @@ encoder:
 
     - name: "MetaData/latitude2"
       source: variables/latitude2
-      chunks: [1000000]
       longName: "Latitude (HIGH ACCURACY)"
       units: "degree"
 
     - name: "MetaData/longitude2"
       source: variables/longitude2
-      chunks: [1000000]
       longName: "Longitude (HIGH ACCURACY)"
       units: "degree"
 
     - name: "MetaData/sensorScanPosition"
       source: variables/sensorScanPosition
-      chunks: [1000000]
       longName: "Field Of View Number"
 
     - name: "MetaData/satelliteZenithAngle"

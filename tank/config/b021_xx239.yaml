@@ -216,7 +216,7 @@ encoder:
       path: "*/IASIQF"
     - name: Iasisc
       path: "*/IASISC"
-    # Variable length: appending can fail if the size changes
+    # Variable length: listed in the growableDimensions global
     - name: Iasipcs
       path: "*/IASISC/IASIPCS"
 
@@ -240,6 +240,10 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
+
+    - name: "growableDimensions"
+      type: string
+      value: "Iasipcs"
 
     - name: "satelliteVariable"
       type: string
