@@ -534,7 +534,7 @@ encoder:
 
     - name: "growableDimensions"
       type: string
-      value: BaseCloudLayer,CloudLayer,PrecipitationPeriod,SignificantCloudLayer,WaveSpectralBand,WindPeriod
+      value: BaseCloudLayer,CloudLayer,DirectionalCloudLayer,PrecipitationPeriod,SignificantCloudLayer,WaveSpectralBand,WindPeriod
 
     - name: "bufrCategory"
       type: string

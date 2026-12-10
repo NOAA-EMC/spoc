@@ -379,7 +379,7 @@ encoder:
 
     - name: "growableDimensions"
       type: string
-      value: "Amvaha,Amvcld,Amvive,Amvivr,Amvivs"
+      value: Amvaha,Amvcld,Amvive,Amvivr,Amvivs
 
     - name: "satelliteVariable"
       type: string

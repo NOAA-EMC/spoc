@@ -194,7 +194,7 @@ encoder:
 
     - name: "growableDimensions"
       type: string
-      value: "Afcld"
+      value: Afcld
 
     - name: "bufrCategory"
       type: string

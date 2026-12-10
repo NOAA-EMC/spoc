@@ -1072,11 +1072,27 @@ def _add_dimensions(text, added):
         text = text.replace("\n  dimensions:\n", "\n  dimensions:\n" + "\n".join(lines) + "\n", 1)
     else:
         text = text.replace("\nencoder:\n", "\nencoder:\n  dimensions:\n" + "\n".join(lines) + "\n\n", 1)
-    match = re.search(r'(    - name: "growableDimensions"\n      type: string\n      value: )(.*)\n', text)
+    return _list_growable(text, added)
+
+
+_GROWABLE = re.compile(r'(    - name: "growableDimensions"\n      type: string\n      value: )(.*)\n')
+
+
+def _growable(text):
+    """Return the names in a mapping's growableDimensions global."""
+    match = _GROWABLE.search(text)
+    return set(match.group(2).strip().strip("'\"").split(",")) - {""} if match else set()
+
+
+def _list_growable(text, names):
+    """Add dimension names to a mapping's growableDimensions global."""
+    if not names:
+        return text
+    match = _GROWABLE.search(text)
     if match:
-        names = sorted(set(match.group(2).strip().strip("'\"").split(",")) | set(added))
-        return text[: match.start(2)] + ",".join(names) + text[match.end(2):]
-    entry = ['    - name: "growableDimensions"', "      type: string", f"      value: {','.join(sorted(added))}", ""]
+        merged = sorted(_growable(text) | set(names))
+        return text[: match.start(2)] + ",".join(merged) + text[match.end(2):]
+    entry = ['    - name: "growableDimensions"', "      type: string", f"      value: {','.join(sorted(names))}", ""]
     return text.replace("\n  globals:\n", "\n  globals:\n" + "\n".join(entry) + "\n", 1)
 
 
@@ -1205,6 +1221,13 @@ def share_variables(texts, types):
         comment = "    # Not in this tank: read as missing so the dataset has one set of variables"
         text = "\n".join([text.rstrip("\n"), "", comment, *encoder_lines]).rstrip("\n") + "\n"
         texts[tank] = _add_dimensions(text, added)
+
+    # The store takes its growable dimensions from whichever tank creates it, so every
+    # tank lists the same ones: a fixed sequence that is a placeholder elsewhere, or that
+    # a file leaves out, must be padded too
+    growable = set().union(*(_growable(texts[tank]) for tank in tanks))
+    for tank in tanks:
+        texts[tank] = _list_growable(texts[tank], growable)
     return problems
 
 

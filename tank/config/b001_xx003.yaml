@@ -689,7 +689,7 @@ encoder:
 
     - name: "growableDimensions"
       type: string
-      value: "Ctwnds,WaveSpectralBand"
+      value: Ctwnds,WaveSpectralBand
 
     - name: "bufrCategory"
       type: string

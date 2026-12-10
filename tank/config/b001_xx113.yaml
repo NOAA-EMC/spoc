@@ -470,7 +470,7 @@ encoder:
 
     - name: "growableDimensions"
       type: string
-      value: CloudLayer,CloudLayer2,WaveSpectralBand
+      value: CloudLayer,CloudLayer2,Dphgtswv,PrecipitationPeriod,WaveSpectralBand,WindPeriod
 
     - name: "bufrCategory"
       type: string
