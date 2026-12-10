@@ -44,7 +44,7 @@ sequence sizes are read from the SPOC checkout this script is in.
 
 Example, for one tank, from the SPOC root:
 
-    python tank/generate_bufr_tank_yamls.py queries tables <geode_root>/configs/bufr/table_a_mapping.yaml tank/config b002_xx009
+    python ush/generate_bufr_tank_yamls.py queries tables <geode_root>/configs/bufr/table_a_mapping.yaml tank/config b002_xx009
 """
 
 import collections
@@ -831,7 +831,7 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
         out += ["  # One row per element of this sequence", f"  group_by_variable: {group_key}", ""]
     out.append("  variables:")
     if dropped:
-        out.append("    # Not mapped: see the sequence notes in dev/ush/generate_bufr_tank_yamls.py")
+        out.append("    # Not mapped: see the sequence notes in ush/generate_bufr_tank_yamls.py")
         out += [f"    #   {q.query}" for q in dropped]
         out.append("")
     if unparsable:

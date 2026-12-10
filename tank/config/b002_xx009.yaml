@@ -6,7 +6,7 @@ bufr:
   group_by_variable: verticalSoundingSignificance
 
   variables:
-    # Not mapped: see the sequence notes in dev/ush/generate_bufr_tank_yamls.py
+    # Not mapped: see the sequence notes in ush/generate_bufr_tank_yamls.py
     #   */RAWRPT/RRSTG
 
     # MetaData
