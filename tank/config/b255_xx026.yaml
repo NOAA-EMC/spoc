@@ -3,7 +3,7 @@ bufr:
     - NC255026
 
   variables:
-    # Not mapped: see the sequence notes in dev/ush/generate_bufr_tank_yamls.py
+    # Not mapped: see the sequence notes in ush/generate_bufr_tank_yamls.py
     #   */FILENAME/FNSTG
 
     # MetaData

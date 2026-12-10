@@ -1,5 +1,5 @@
 # Largest replication count seen for each BUFR sequence in the sample tanks.
-# Used by GEODE's dev/ush/generate_bufr_tank_yamls.py to set limits for numbered
+# Used by ush/generate_bufr_tank_yamls.py to set limits for numbered
 # variables from variable-length sequences.
 ADRBLSEQ: 30
 AFCLD: 3
