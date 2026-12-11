@@ -67,34 +67,34 @@ bufr:
       query: "*/SELV"
 
     startChannelIasiqf:
-      query: "*/IASIQF/STCH"
+      query: "*/IASIQF{1-3}/STCH"
 
     endChannelIasiqf:
-      query: "*/IASIQF/ENCH"
+      query: "*/IASIQF{1-3}/ENCH"
 
     qualityFlags:
-      query: "*/IASIQF/QGFQ"
+      query: "*/IASIQF{1-3}/QGFQ"
 
     startChannelIasil1cb:
-      query: "*/IASIL1CB/STCH"
+      query: "*/IASIL1CB{1-10}/STCH"
 
     endChannelIasil1cb:
-      query: "*/IASIL1CB/ENCH"
+      query: "*/IASIL1CB{1-10}/ENCH"
 
     channelScaleFactor:
-      query: "*/IASIL1CB/CHSF"
+      query: "*/IASIL1CB{1-10}/CHSF"
 
     sensorChannelNumberIasichn:
       query: "*/IASICHN/CHNM"
 
     startChannelIasisc:
-      query: "*/IASISC/STCH"
+      query: "*/IASISC{1-3}/STCH"
 
     endChannelIasisc:
-      query: "*/IASISC/ENCH"
+      query: "*/IASISC{1-3}/ENCH"
 
     databaseIdentification:
-      query: "*/IASISC/DBID"
+      query: "*/IASISC{1-3}/DBID"
 
     instrumentIdentifier2:
       query: "*/SIID[2]"
@@ -103,19 +103,19 @@ bufr:
       query: "*/AVHCST"
 
     yAngularPositionFromCentreOfGravity:
-      query: "*/IASIL1CS/YAPCG"
+      query: "*/IASIL1CS{1-7}/YAPCG"
 
     zAngularPositionFromCentreOfGravity:
-      query: "*/IASIL1CS/ZAPCG"
+      query: "*/IASIL1CS{1-7}/ZAPCG"
 
     sensorChannelNumberAvhrchn:
-      query: "*/IASIL1CS/AVHRCHN/CHNM"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHNM"
 
     channelScaleFactor1:
-      query: "*/IASIL1CS/AVHRCHN/CHSF[1]"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHSF[1]"
 
     channelScaleFactor2:
-      query: "*/IASIL1CS/AVHRCHN/CHSF[2]"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHSF[2]"
 
     surfaceType1:
       query: "*/RSST[1]"
@@ -149,22 +149,22 @@ bufr:
       query: "*/IASICHN/SCRA"
 
     scoreQuantizationFactor:
-      query: "*/IASISC/SQFA"
+      query: "*/IASISC{1-3}/SQFA"
 
     residualRmsInBand:
-      query: "*/IASISC/RRIB"
+      query: "*/IASISC{1-3}/RRIB"
 
     nonNormalisedPrincipalComponentScore:
-      query: "*/IASISC/IASIPCS/NNPCS"
+      query: "*/IASISC{1-3}/IASIPCS{1-240}/NNPCS"
 
     cloudFree:
-      query: "*/IASIL1CS/FCPH"
+      query: "*/IASIL1CS{1-7}/FCPH"
 
     scaledMeanAvhrrRadiance:
-      query: "*/IASIL1CS/AVHRCHN/SMRA"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/SMRA"
 
     scaledStandardDeviationAvhrrRadiance:
-      query: "*/IASIL1CS/AVHRCHN/SSDR"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/SSDR"
 
     cloudAmount:
       query: "*/CLDMNT"
@@ -206,19 +206,19 @@ encoder:
       source: variables/sensorChannelNumberIasichn
       path: "*/IASICHN"
     - name: IasiBand
-      path: "*/IASIL1CB"
+      path: "*/IASIL1CB{1-10}"
     - name: AvhrrScene
-      path: "*/IASIL1CS"
+      path: "*/IASIL1CS{1-7}"
     - name: AvhrrChannel
       source: variables/sensorChannelNumberAvhrchn
-      path: "*/IASIL1CS/AVHRCHN"
+      path: "*/IASIL1CS{1-7}/AVHRCHN"
     - name: Iasiqf
-      path: "*/IASIQF"
+      path: "*/IASIQF{1-3}"
     - name: Iasisc
-      path: "*/IASISC"
-    # Variable length: listed in the growableDimensions global
+      path: "*/IASISC{1-3}"
+    # Variable length: read as the first 240 elements
     - name: Iasipcs
-      path: "*/IASISC/IASIPCS"
+      path: "*/IASISC{1-3}/IASIPCS{1-240}"
 
   globals:
     - name: "description"
@@ -240,10 +240,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "Iasipcs"
 
     - name: "satelliteVariable"
       type: string

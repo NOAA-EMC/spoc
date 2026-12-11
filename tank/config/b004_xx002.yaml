@@ -70,16 +70,16 @@ bufr:
       query: "*/WSPD"
 
     cloudAmount:
-      query: "*/AFCLD/CLAM"
+      query: "*/AFCLD{1-6}/CLAM"
 
     cloudType:
-      query: "*/AFCLD/CLTP"
+      query: "*/AFCLD{1-6}/CLTP"
 
     heightbasecloud:
-      query: "*/AFCLD/HOCB"
+      query: "*/AFCLD{1-6}/HOCB"
 
     heightOfTopOfCloud:
-      query: "*/AFCLD/HOCT"
+      query: "*/AFCLD{1-6}/HOCT"
 
     airframeIcing:
       query: "*/AFICG{1}/AFIC"
@@ -91,22 +91,22 @@ bufr:
       query: "*/AFICG{1}/HTOI"
 
     degreeOfTurbulence:
-      query: "*/APTRB/DGOT"
+      query: "*/APTRB{1-4}/DGOT"
 
     heightOfBaseOfTurbulence:
-      query: "*/APTRB/HBOT"
+      query: "*/APTRB{1-4}/HBOT"
 
     heightOfTopOfTurbulence:
-      query: "*/APTRB/HTOT"
+      query: "*/APTRB{1-4}/HTOT"
 
     presentWeather:
-      query: "*/APPWX/PRWE"
+      query: "*/APPWX{1-4}/PRWE"
 
     heightOfBaseOfPresentWeather:
-      query: "*/APPWX/HBWX"
+      query: "*/APPWX{1-4}/HBWX"
 
     heightOfTopOfPresentWeather:
-      query: "*/APPWX/HTWX"
+      query: "*/APPWX{1-4}/HTWX"
 
     horizontalVisibility:
       query: "*/HOVI"
@@ -123,15 +123,15 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 6 elements
     - name: Afcld
-      path: "*/AFCLD"
-    # Variable length: listed in the growableDimensions global
+      path: "*/AFCLD{1-6}"
+    # Variable length: read as the first 4 elements
     - name: Appwx
-      path: "*/APPWX"
-    # Variable length: listed in the growableDimensions global
+      path: "*/APPWX{1-4}"
+    # Variable length: read as the first 4 elements
     - name: Aptrb
-      path: "*/APTRB"
+      path: "*/APTRB{1-4}"
     - name: RawReportChunk
       path: "*/RAWRPT"
 
@@ -155,10 +155,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "Afcld,Appwx,Aptrb"
 
     - name: "bufrCategory"
       type: string

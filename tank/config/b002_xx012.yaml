@@ -72,27 +72,27 @@ bufr:
       query: "*/TPSE"
 
     height:
-      query: "*/RTSEQ1/HEIT"
+      query: "*/RTSEQ1{1-38}/HEIT"
 
     noaaWindProfilerQCTestResults:
-      query: "*/RTSEQ1/NPQC"
+      query: "*/RTSEQ1{1-38}/NPQC"
 
     # ObsValue
     virtualTemperature:
-      query: "*/RTSEQ1/TMVR"
+      query: "*/RTSEQ1{1-38}/TMVR"
 
     # QualityMarker
     correctedReportIndicator:
       query: "*/CORN"
 
     airTemperature:
-      query: "*/RTSEQ1/QMAT"
+      query: "*/RTSEQ1{1-38}/QMAT"
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 38 elements
     - name: Rtseq1
-      path: "*/RTSEQ1"
+      path: "*/RTSEQ1{1-38}"
 
   globals:
     - name: "description"
@@ -114,10 +114,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "Rtseq1"
 
     - name: "bufrCategory"
       type: string

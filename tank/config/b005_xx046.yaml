@@ -82,70 +82,70 @@ bufr:
       query: "*/PRLC"
 
     dataProviderOriginQcprms1:
-      query: "*/QCPRMS[1]/OGCE"
+      query: "*/QCPRMS[1]{1-3}/OGCE"
 
     windGeneratingApplicationQcprms1:
-      query: "*/QCPRMS[1]/GNAP"
+      query: "*/QCPRMS[1]{1-3}/GNAP"
 
     qiWithoutForecastQcprms1:
-      query: "*/QCPRMS[1]/PCCF"
+      query: "*/QCPRMS[1]{1-3}/PCCF"
 
     dataProviderOriginQcprms2:
-      query: "*/QCPRMS[2]/OGCE"
+      query: "*/QCPRMS[2]{1-3}/OGCE"
 
     windGeneratingApplicationQcprms2:
-      query: "*/QCPRMS[2]/GNAP"
+      query: "*/QCPRMS[2]{1-3}/GNAP"
 
     qiWithoutForecastQcprms2:
-      query: "*/QCPRMS[2]/PCCF"
+      query: "*/QCPRMS[2]{1-3}/PCCF"
 
     dataProviderOriginQcprms3:
-      query: "*/QCPRMS[3]/OGCE"
+      query: "*/QCPRMS[3]{1-3}/OGCE"
 
     windGeneratingApplicationQcprms3:
-      query: "*/QCPRMS[3]/GNAP"
+      query: "*/QCPRMS[3]{1-3}/GNAP"
 
     qiWithoutForecastQcprms3:
-      query: "*/QCPRMS[3]/PCCF"
+      query: "*/QCPRMS[3]{1-3}/PCCF"
 
     dataProviderOriginQcprms4:
-      query: "*/QCPRMS[4]/OGCE"
+      query: "*/QCPRMS[4]{1-3}/OGCE"
 
     windGeneratingApplicationQcprms4:
-      query: "*/QCPRMS[4]/GNAP"
+      query: "*/QCPRMS[4]{1-3}/GNAP"
 
     qiWithoutForecastQcprms4:
-      query: "*/QCPRMS[4]/PCCF"
+      query: "*/QCPRMS[4]{1-3}/PCCF"
 
     timeSignificance1:
-      query: "*/RPSEQ1/TSIG[1]"
+      query: "*/RPSEQ1{1-4}/TSIG[1]"
 
     hour1:
-      query: "*/RPSEQ1/HOUR[1]"
+      query: "*/RPSEQ1{1-4}/HOUR[1]"
 
     minutes1:
-      query: "*/RPSEQ1/MINU[1]"
+      query: "*/RPSEQ1{1-4}/MINU[1]"
 
     seconds1:
-      query: "*/RPSEQ1/SECO[1]"
+      query: "*/RPSEQ1{1-4}/SECO[1]"
 
     timeSignificance2:
-      query: "*/RPSEQ1/TSIG[2]"
+      query: "*/RPSEQ1{1-4}/TSIG[2]"
 
     hour2:
-      query: "*/RPSEQ1/HOUR[2]"
+      query: "*/RPSEQ1{1-4}/HOUR[2]"
 
     minutes2:
-      query: "*/RPSEQ1/MINU[2]"
+      query: "*/RPSEQ1{1-4}/MINU[2]"
 
     seconds2:
-      query: "*/RPSEQ1/SECO[2]"
+      query: "*/RPSEQ1{1-4}/SECO[2]"
 
     heightAssignmentMethod:
-      query: "*/MDPT/HAMD"
+      query: "*/MDPT{1-10}/HAMD"
 
     pressureMdpt:
-      query: "*/MDPT/PRLC"
+      query: "*/MDPT{1-10}/PRLC"
 
     # ObsValue
     windDirection:
@@ -158,56 +158,56 @@ bufr:
       query: "*/CCST"
 
     windDirectionRpseq1:
-      query: "*/RPSEQ1/WDIR"
+      query: "*/RPSEQ1{1-4}/WDIR"
 
     windSpeedRpseq1:
-      query: "*/RPSEQ1/WSPD"
+      query: "*/RPSEQ1{1-4}/WSPD"
 
     airTemperature:
-      query: "*/MDPT/TMDBST"
+      query: "*/MDPT{1-10}/TMDBST"
 
     # QualityMarker
     correctedReportIndicator:
       query: "*/CORN"
 
     manualAutomaticQualityControlQcprms1:
-      query: "*/QCPRMS[1]/MAQC"
+      query: "*/QCPRMS[1]{1-3}/MAQC"
 
     nominalConfidenceThresholdQcprms1:
-      query: "*/QCPRMS[1]/NCTH"
+      query: "*/QCPRMS[1]{1-3}/NCTH"
 
     manualAutomaticQualityControlQcprms2:
-      query: "*/QCPRMS[2]/MAQC"
+      query: "*/QCPRMS[2]{1-3}/MAQC"
 
     nominalConfidenceThresholdQcprms2:
-      query: "*/QCPRMS[2]/NCTH"
+      query: "*/QCPRMS[2]{1-3}/NCTH"
 
     manualAutomaticQualityControlQcprms3:
-      query: "*/QCPRMS[3]/MAQC"
+      query: "*/QCPRMS[3]{1-3}/MAQC"
 
     nominalConfidenceThresholdQcprms3:
-      query: "*/QCPRMS[3]/NCTH"
+      query: "*/QCPRMS[3]{1-3}/NCTH"
 
     manualAutomaticQualityControlQcprms4:
-      query: "*/QCPRMS[4]/MAQC"
+      query: "*/QCPRMS[4]{1-3}/MAQC"
 
     nominalConfidenceThresholdQcprms4:
-      query: "*/QCPRMS[4]/NCTH"
+      query: "*/QCPRMS[4]{1-3}/NCTH"
 
 encoder:
   dimensions:
     - name: ProviderMetadata
-      path: "*/MDPT"
+      path: "*/MDPT{1-10}"
     - name: QualityControl1
-      path: "*/QCPRMS[1]"
+      path: "*/QCPRMS[1]{1-3}"
     - name: QualityControl2
-      path: "*/QCPRMS[2]"
+      path: "*/QCPRMS[2]{1-3}"
     - name: QualityControl3
-      path: "*/QCPRMS[3]"
+      path: "*/QCPRMS[3]{1-3}"
     - name: QualityControl4
-      path: "*/QCPRMS[4]"
+      path: "*/QCPRMS[4]{1-3}"
     - name: IntermediateWind
-      path: "*/RPSEQ1"
+      path: "*/RPSEQ1{1-4}"
 
   globals:
     - name: "description"

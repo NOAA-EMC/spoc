@@ -16,11 +16,12 @@ ways:
 - Channels and fixed-length sequences stay as dimensions, because their size never changes.
   In tanks with levels, fixed sequences shorter than MAX_NUMBERED_WITH_GROUP become
   numbered variables instead, because bufr-query cannot also keep them as dimensions.
-- Other variable-length sequences stay as dimensions too. Their size can change between
-  appends, so the mapping lists them in its growableDimensions global, and GEODE pads
-  or widens them. In tanks with levels they become numbered variables instead, with a
-  limit based on tank/aux/bufr_tank_sequence_sizes.yaml; anything over the limit is
-  dropped.
+- Other variable-length sequences stay as dimensions too, read with a {1-N} filter so
+  every file gives them the same size (see cap_dimensions). N is CAP_FACTOR times the
+  largest count in tank/aux/bufr_tank_sequence_sizes.yaml; anything past it is dropped.
+  Fixed-length sequences get the same filter with their own count, so a file without
+  the sequence still declares its size. In tanks with levels, variable-length sequences
+  become numbered variables instead, with a limit from the same file.
 - Raw report text stays in pieces for tanks without levels, for the ingestor to join.
   Tanks with levels do not store it, and file names are never stored.
 
@@ -344,6 +345,11 @@ VERTICAL_SEQUENCES = {"UARLV", "UARLVB", "WPLVL", "PFLEV", "OZPROFSQ", "NL2RF", 
 LONG_SEQUENCE = 20
 MAX_NUMBERED = 20
 MAX_NUMBERED_WITH_GROUP = 50
+# A variable-length sequence kept as a dimension is read with a {1-N} filter, so every file
+# gives it the same size: N is CAP_FACTOR times the largest count seen in the sample tanks
+# (tank/aux/bufr_tank_sequence_sizes.yaml), and at least MIN_CAP. Elements past N are lost.
+CAP_FACTOR = 2
+MIN_CAP = 4
 # Tanks holding several unrelated profiles, one mapping per profile: tank -> profile -> sequence
 MULTI_PROFILE_TANKS = {
     "b003_xx010": {"bending_angle": "ROSEQ1", "refractivity": "ROSEQ3", "retrieval": "ROSEQ4"},
@@ -888,6 +894,16 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
             if source is not None:
                 element_source = names_by_path[source.path.replace(f"{parent[2:]}/", f"{parent[2:]}{{{n}}}/", 1)]
             dims.append((f"{name}{n}" if count > 1 else name, written, element_source, varies))
+    # Fixed sizes for dimensions without a channel source; see cap_dimensions
+    caps = {}
+    for name, path, source, _varies in dims:
+        if source is not None or name == "RawReportChunk":
+            continue
+        kind, fixed = replications.get(sequence_of(path), ("delayed", None))
+        if kind == "fixed":
+            caps[name] = fixed
+        else:
+            caps[name] = max(MIN_CAP, CAP_FACTOR * sizes.get(sequence_of(path), 0))
     # ---- bufr section
     out = ["bufr:", "  subsets:", f"    - {subset}", ""]
     if group_key:
@@ -930,7 +946,7 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
         out.append("  dimensions:")
         for name, path, source, varies in dims:
             if varies and name != "RawReportChunk":
-                out.append("    # Variable length: listed in the growableDimensions global")
+                out.append(f"    # Variable length: read as the first {caps[name]} elements")
             out.append(f"    - name: {name}")
             if source is not None:
                 out.append(f"      source: variables/{source.name}")
@@ -950,10 +966,6 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
         globs.append(("restricted", str(entry["restricted"]).lower()))
     if tank in STACKED_TANKS:
         globs.append(("recordType", profile))
-    growable = sorted(name for name, _path, _source, varies in dims if varies and name != "RawReportChunk")
-    if growable:
-        # GEODE pads or widens these on append, because their size can change
-        globs.append(("growableDimensions", ",".join(growable)))
     if said is not None and not (entry and entry["dataset"].startswith(SINGLE_SATELLITE_PREFIXES)):
         # Split by satellite in the ingestor, named from configs/bufr/satellite_names.yaml
         globs.append(("satelliteVariable", f"{said.group}/{said.name}"))
@@ -997,7 +1009,7 @@ def build(tank, subset, dim_paths, queries, table_a, table_b, curated, mapping, 
                                    "mapped": entry is not None, "subset": subset, "dataset": dataset,
                                    "unparsable": [q.query for q in unparsable],
                                    "group": plan.group_path, "short": plan.short,
-                                   "short_dims": plan.short_dims}  # fmt: skip
+                                   "short_dims": plan.short_dims, "caps": caps}  # fmt: skip
 
 
 def _rename_variable(text, old_full, new_full):
@@ -1033,8 +1045,8 @@ def _absent_prefix(config, source_config, source_query, added):
     """Find where a placeholder must sit so its shape matches this tank's layout.
 
     A dimension this tank does not have is added to ``added`` (name -> path) on a path
-    no subset contains, and listed as growable. bufr-query leaves such a dimension out,
-    and the GEODE ingestor restores it with size 1 for GEODE to pad.
+    no subset contains. bufr-query leaves such a dimension out, and the GEODE ingestor
+    restores it at the size in its {1-N} filter (see cap_dimensions), all missing.
     """
     inside = [
         dim for dim in source_config["encoder"].get("dimensions") or []
@@ -1061,7 +1073,7 @@ def _absent_prefix(config, source_config, source_query, added):
 
 
 def _add_dimensions(text, added):
-    """Add placeholder dimensions to a mapping and list them as growable."""
+    """Add placeholder dimensions to a mapping."""
     if not added:
         return text
     lines = []
@@ -1069,31 +1081,36 @@ def _add_dimensions(text, added):
         lines += ["    # Not in this tank: other tanks in this dataset have it",
                   f"    - name: {name}", f'      path: "{path}"']  # fmt: skip
     if "\n  dimensions:\n" in text:
-        text = text.replace("\n  dimensions:\n", "\n  dimensions:\n" + "\n".join(lines) + "\n", 1)
-    else:
-        text = text.replace("\nencoder:\n", "\nencoder:\n  dimensions:\n" + "\n".join(lines) + "\n\n", 1)
-    return _list_growable(text, added)
+        return text.replace("\n  dimensions:\n", "\n  dimensions:\n" + "\n".join(lines) + "\n", 1)
+    return text.replace("\nencoder:\n", "\nencoder:\n  dimensions:\n" + "\n".join(lines) + "\n\n", 1)
 
 
-_GROWABLE = re.compile(r'(    - name: "growableDimensions"\n      type: string\n      value: )(.*)\n')
+def cap_dimensions(text, caps):
+    """Read each capped dimension of a mapping with a {1-N} filter.
 
+    bufr-query sizes a dimension to the largest count in each file, which would change
+    the stored width from file to file. A filter makes it exactly N: shorter sequences
+    are padded with missing values and longer ones are cut at N. The filter goes on the
+    dimension's path and on every query inside it. ``caps`` maps dimension names to N.
+    """
+    config = yaml.safe_load(text)
+    paths = sorted(
+        ((d["path"], caps[d["name"]]) for d in config["encoder"].get("dimensions") or []
+         if d["name"] in caps and "path" in d),
+        key=lambda item: -len(item[0]),
+    )  # fmt: skip
 
-def _growable(text):
-    """Return the names in a mapping's growableDimensions global."""
-    match = _GROWABLE.search(text)
-    return set(match.group(2).strip().strip("'\"").split(",")) - {""} if match else set()
+    def rewrite(query):
+        # Innermost first, so an outer path still matches as a plain prefix
+        for path, cap in paths:
+            if query == path or query.startswith(path + "/"):
+                query = f"{path}{{1-{cap}}}" + query[len(path):]
+        return query
 
+    def line(match):
+        return f'{match.group(1)}"{rewrite(match.group(2))}"'
 
-def _list_growable(text, names):
-    """Add dimension names to a mapping's growableDimensions global."""
-    if not names:
-        return text
-    match = _GROWABLE.search(text)
-    if match:
-        merged = sorted(_growable(text) | set(names))
-        return text[: match.start(2)] + ",".join(merged) + text[match.end(2):]
-    entry = ['    - name: "growableDimensions"', "      type: string", f"      value: {','.join(sorted(names))}", ""]
-    return text.replace("\n  globals:\n", "\n  globals:\n" + "\n".join(entry) + "\n", 1)
+    return re.sub(r'^( +(?:query|path|\w+): )"(\*/[^"]*)"$', line, text, flags=re.M)
 
 
 def _variable_dims(config):
@@ -1221,13 +1238,6 @@ def share_variables(texts, types):
         comment = "    # Not in this tank: read as missing so the dataset has one set of variables"
         text = "\n".join([text.rstrip("\n"), "", comment, *encoder_lines]).rstrip("\n") + "\n"
         texts[tank] = _add_dimensions(text, added)
-
-    # The store takes its growable dimensions from whichever tank creates it, so every
-    # tank lists the same ones: a fixed sequence that is a placeholder elsewhere, or that
-    # a file leaves out, must be padded too
-    growable = set().union(*(_growable(texts[tank]) for tank in tanks))
-    for tank in tanks:
-        texts[tank] = _list_growable(texts[tank], growable)
     return problems
 
 
@@ -1343,6 +1353,14 @@ def main():
             renames += separate_shapes(group)
             problems += share_variables(group, types)
             texts.update(group)
+        # Every tank in a dataset reads a dimension at the same size, the largest cap any
+        # of them needs; placeholders take it from the tanks that have the sequence
+        caps = {}
+        for tank in tanks:
+            for name, cap in summary[tank]["caps"].items():
+                caps[name] = max(cap, caps.get(name, 0))
+        for tank in tanks:
+            texts[tank] = cap_dimensions(texts[tank], caps)
     for tank, text in texts.items():
         text = add_chunks(text)
         yaml.safe_load(text)

@@ -120,7 +120,7 @@ bufr:
       query: "*/TSIG[2]"
 
     timePeriodMinutesBsywnd2:
-      query: "*/BSYWND2/TPMI"
+      query: "*/BSYWND2{1-4}/TPMI"
 
     timePeriodMinutes2:
       query: "*/TPMI"
@@ -138,7 +138,7 @@ bufr:
       query: "*/MLMP"
 
     timePeriodHoursBsypcp2:
-      query: "*/BSYPCP2/TPHR"
+      query: "*/BSYPCP2{1-10}/TPHR"
 
     heightOfSensorAboveGround6:
       query: "*/HSALG"
@@ -150,13 +150,13 @@ bufr:
       query: "*/VSSO"
 
     verticalSignificanceSurfaceBsyscld:
-      query: "*/BSYSCLD/VSSO"
+      query: "*/BSYSCLD{1-8}/VSSO"
 
     verticalSignificanceSurfaceBsybcld:
-      query: "*/BSYBCLD/VSSO"
+      query: "*/BSYBCLD{1-6}/VSSO"
 
     verticalSignificanceSurfaceBsydcld:
-      query: "*/DIRCLDFT/BSYDCLD/VSSO"
+      query: "*/DIRCLDFT/BSYDCLD{1-3}/VSSO"
 
     verticalSignificanceSurface2:
       query: "*/VSSO"
@@ -241,13 +241,13 @@ bufr:
       query: "*/WSPD"
 
     maximumWindGustDirection:
-      query: "*/BSYWND2/MXGD"
+      query: "*/BSYWND2{1-4}/MXGD"
 
     maximumWindGustSpeedWindPeriod:
-      query: "*/BSYWND2/MXGS"
+      query: "*/BSYWND2{1-4}/MXGS"
 
     totalPrecipitationPrecipitationPeriod:
-      query: "*/BSYPCP2/TOPC"
+      query: "*/BSYPCP2{1-10}/TOPC"
 
     cloudCoverTotal:
       query: "*/TOCC"
@@ -268,28 +268,28 @@ bufr:
       query: "*/CLTP[3]"
 
     cloudAmountBsyscld:
-      query: "*/BSYSCLD/CLAM"
+      query: "*/BSYSCLD{1-8}/CLAM"
 
     cloudTypeBsyscld:
-      query: "*/BSYSCLD/CLTP"
+      query: "*/BSYSCLD{1-8}/CLTP"
 
     heightbasecloudBsyscld:
-      query: "*/BSYSCLD/HOCB"
+      query: "*/BSYSCLD{1-8}/HOCB"
 
     cloudAmountBsybcld:
-      query: "*/BSYBCLD/CLAM"
+      query: "*/BSYBCLD{1-6}/CLAM"
 
     cloudTypeBsybcld:
-      query: "*/BSYBCLD/CLTP"
+      query: "*/BSYBCLD{1-6}/CLTP"
 
     heightOfTopOfCloudBaseCloudLayer:
-      query: "*/BSYBCLD/HOCT"
+      query: "*/BSYBCLD{1-6}/HOCT"
 
     cloudTopDescriptionBaseCloudLayer:
-      query: "*/BSYBCLD/CTDS"
+      query: "*/BSYBCLD{1-6}/CTDS"
 
     trueDirectionFromWhichCloudsAreMoving:
-      query: "*/DIRCLDFT/BSYDCLD/TDCM"
+      query: "*/DIRCLDFT/BSYDCLD{1-3}/TDCM"
 
     presentWeather:
       query: "*/PWEATHER/PRWE"
@@ -326,7 +326,7 @@ bufr:
       query: "*/QMWN"
 
     attributeOfFollowingValueBsyscld:
-      query: "*/BSYSCLD/AOFV"
+      query: "*/BSYSCLD{1-8}/AOFV"
 
     correctedReportIndicator:
       query: "*/CORN"
@@ -345,7 +345,7 @@ bufr:
       type: int
 
     verticalSignificanceSurfaceCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     rawReportString:
@@ -405,23 +405,23 @@ bufr:
       type: int
 
     cloudAmountCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     cloudType:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     heightbasecloudCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     heightOfTopOfCloud:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     cloudTopDescription:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     wavePeriod:
@@ -441,15 +441,15 @@ bufr:
       type: float
 
     swellWaveDirection:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWavePeriod:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWaveHeight:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: float
 
     depthOfFreshSnow:
@@ -492,24 +492,24 @@ encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: CloudLayer
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-14}"
     # Not in this tank: other tanks in this dataset have it
     - name: WaveSpectralBand
-      path: "*/ABSENT2"
-    # Variable length: listed in the growableDimensions global
+      path: "*/ABSENT2{1-4}"
+    # Variable length: read as the first 6 elements
     - name: BaseCloudLayer
-      path: "*/BSYBCLD"
-    # Variable length: listed in the growableDimensions global
+      path: "*/BSYBCLD{1-6}"
+    # Variable length: read as the first 10 elements
     - name: PrecipitationPeriod
-      path: "*/BSYPCP2"
-    # Variable length: listed in the growableDimensions global
+      path: "*/BSYPCP2{1-10}"
+    # Variable length: read as the first 8 elements
     - name: SignificantCloudLayer
-      path: "*/BSYSCLD"
-    # Variable length: listed in the growableDimensions global
+      path: "*/BSYSCLD{1-8}"
+    # Variable length: read as the first 4 elements
     - name: WindPeriod
-      path: "*/BSYWND2"
+      path: "*/BSYWND2{1-4}"
     - name: DirectionalCloudLayer
-      path: "*/DIRCLDFT/BSYDCLD"
+      path: "*/DIRCLDFT/BSYDCLD{1-3}"
 
   globals:
     - name: "description"
@@ -531,10 +531,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "true"
-
-    - name: "growableDimensions"
-      type: string
-      value: BaseCloudLayer,CloudLayer,DirectionalCloudLayer,PrecipitationPeriod,SignificantCloudLayer,WaveSpectralBand,WindPeriod
 
     - name: "bufrCategory"
       type: string

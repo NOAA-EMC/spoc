@@ -74,19 +74,19 @@ bufr:
       query: "*/RDTF"
 
     typeOfBand:
-      query: "*/BCFQFSQ/TOBD"
+      query: "*/BCFQFSQ{1-3}/TOBD"
 
     waveNumber1:
-      query: "*/BCFQFSQ/WVNM[1]"
+      query: "*/BCFQFSQ{1-3}/WVNM[1]"
 
     waveNumber2:
-      query: "*/BCFQFSQ/WVNM[2]"
+      query: "*/BCFQFSQ{1-3}/WVNM[2]"
 
     startChannel:
-      query: "*/BCFQFSQ/STCH"
+      query: "*/BCFQFSQ{1-3}/STCH"
 
     endChannel:
-      query: "*/BCFQFSQ/ENCH"
+      query: "*/BCFQFSQ{1-3}/ENCH"
 
     typeOfBand1:
       query: "*/TOBD[1]"
@@ -110,19 +110,19 @@ bufr:
       query: "*/SIID[2]"
 
     yAngularPositionOfCenterOfGravity:
-      query: "*/CRISCS/YAPCG"
+      query: "*/CRISCS{1-7}/YAPCG"
 
     zAngularPositionOfCenterOfGravity:
-      query: "*/CRISCS/ZAPCG"
+      query: "*/CRISCS{1-7}/ZAPCG"
 
     sensorChannelNumberViirch:
-      query: "*/CRISCS/VIIRCH/CHNM"
+      query: "*/CRISCS{1-7}/VIIRCH/CHNM"
 
     firstOrderStatistics1:
-      query: "*/CRISCS/VIIRCH/FOST[1]"
+      query: "*/CRISCS{1-7}/VIIRCH/FOST[1]"
 
     firstOrderStatistics2:
-      query: "*/CRISCS/VIIRCH/FOST[2]"
+      query: "*/CRISCS{1-7}/VIIRCH/FOST[2]"
 
     # ObsValue
     inDirOfNorthPoleDistanceFromTheEarths:
@@ -147,23 +147,23 @@ bufr:
       query: "*/GCRCHN/SRAD"
 
     cloudFree:
-      query: "*/CRISCS/FCPH"
+      query: "*/CRISCS{1-7}/FCPH"
 
     channelRadiance1:
-      query: "*/CRISCS/VIIRCH/SCHRAD[1]"
+      query: "*/CRISCS{1-7}/VIIRCH/SCHRAD[1]"
 
     channelRadiance2:
-      query: "*/CRISCS/VIIRCH/SCHRAD[2]"
+      query: "*/CRISCS{1-7}/VIIRCH/SCHRAD[2]"
 
     # QualityMarker
     scanLevelQualityFlags:
       query: "*/NSQF"
 
     calibrationQualityFlags:
-      query: "*/BCFQFSQ/NCQF"
+      query: "*/BCFQFSQ{1-3}/NCQF"
 
     fieldOfViewQualityFlags:
-      query: "*/BCFQFSQ/NFQF"
+      query: "*/BCFQFSQ{1-3}/NFQF"
 
     geolocationQuality:
       query: "*/NGQI"
@@ -174,15 +174,15 @@ bufr:
 encoder:
   dimensions:
     - name: CrisBand
-      path: "*/BCFQFSQ"
+      path: "*/BCFQFSQ{1-3}"
     - name: Channel
       source: variables/sensorChannelNumberCrchnm
       path: "*/CRCHNM"
     - name: ViirsScene
-      path: "*/CRISCS"
+      path: "*/CRISCS{1-7}"
     - name: ViirsChannel
       source: variables/sensorChannelNumberViirch
-      path: "*/CRISCS/VIIRCH"
+      path: "*/CRISCS{1-7}/VIIRCH"
     - name: Gcrchn
       source: variables/sensorChannelNumberGcrchn
       path: "*/GCRCHN"

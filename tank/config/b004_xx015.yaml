@@ -124,19 +124,19 @@ bufr:
       type: int
 
     cloudAmount:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-6}/ABSENT"
       type: int
 
     cloudType:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-6}/ABSENT"
       type: int
 
     heightbasecloud:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-6}/ABSENT"
       type: int
 
     heightOfTopOfCloud:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-6}/ABSENT"
       type: int
 
     airframeIcing:
@@ -183,15 +183,11 @@ encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: Afcld
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-6}"
     - name: RawReportChunk
       path: "*/RAWRPT"
 
   globals:
-    - name: "growableDimensions"
-      type: string
-      value: Afcld
-
     - name: "description"
       type: string
       value: "MTYP 004-015 High density recconnaissance obs (HDOB)"

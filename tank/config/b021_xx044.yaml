@@ -61,38 +61,38 @@ bufr:
       query: "*/HITE"
 
     sensorCentralFrequency:
-      query: "*/RPSEQ11/SCCF"
+      query: "*/RPSEQ11{1-12}/SCCF"
 
     sensorBandWidth:
-      query: "*/RPSEQ11/SCBW"
+      query: "*/RPSEQ11{1-12}/SCBW"
 
     satelliteInstrumentData:
-      query: "*/RPSEQ11/SIDP"
+      query: "*/RPSEQ11{1-12}/SIDP"
 
     radianceType:
-      query: "*/RPSEQ11/RDTP"
+      query: "*/RPSEQ11{1-12}/RDTP"
 
     radianceComputationalMethod:
-      query: "*/RPSEQ11/RDCM"
+      query: "*/RPSEQ11{1-12}/RDCM"
 
     receiptTimeSignificance:
       query: "*/RCTS"
 
     # ObsValue
     cloudAmount:
-      query: "*/RPSEQ11/CLDMNT"
+      query: "*/RPSEQ11{1-12}/CLDMNT"
 
     cloudFree:
-      query: "*/RPSEQ11/NCLDMNT"
+      query: "*/RPSEQ11{1-12}/NCLDMNT"
 
     cloudType:
-      query: "*/RPSEQ11/CLTP"
+      query: "*/RPSEQ11{1-12}/CLTP"
 
     brightnessTemperature:
-      query: "*/RPSEQ11/TMBRST"
+      query: "*/RPSEQ11{1-12}/TMBRST"
 
     clearSkyStandardDeviation:
-      query: "*/RPSEQ11/SDTB"
+      query: "*/RPSEQ11{1-12}/SDTB"
 
     # QualityMarker
     correctedReportIndicator:
@@ -101,7 +101,7 @@ bufr:
 encoder:
   dimensions:
     - name: Rpseq11
-      path: "*/RPSEQ11"
+      path: "*/RPSEQ11{1-12}"
 
   globals:
     - name: "description"

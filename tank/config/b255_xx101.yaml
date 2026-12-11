@@ -54,13 +54,13 @@ bufr:
       query: "*/SELV"
 
     depthBelowLandSurface:
-      query: "*/MNSOMTSQ/DBLS"
+      query: "*/MNSOMTSQ{1-4}/DBLS"
 
     timePeriodHoursMntopcsq:
-      query: "*/MNTOPCSQ/TPHR"
+      query: "*/MNTOPCSQ{1-4}/TPHR"
 
     timePeriodHoursMndofssq:
-      query: "*/MNDOFSSQ/TPHR"
+      query: "*/MNDOFSSQ{1-4}/TPHR"
 
     # ObsValue
     airTemperatureTMDB:
@@ -76,16 +76,16 @@ bufr:
       query: "*/MNWSPDSQ/WSPD"
 
     soilMoistureAvailability:
-      query: "*/MNSOMTSQ/WTNS"
+      query: "*/MNSOMTSQ{1-4}/WTNS"
 
     soilTemperature:
-      query: "*/MNSOMTSQ/STEMH"
+      query: "*/MNSOMTSQ{1-4}/STEMH"
 
     totalPrecipitation:
-      query: "*/MNTOPCSQ/TOPC"
+      query: "*/MNTOPCSQ{1-4}/TOPC"
 
     depthOfFreshSnow:
-      query: "*/MNDOFSSQ/DOFS"
+      query: "*/MNDOFSSQ{1-4}/DOFS"
 
     totalSnowDepth:
       query: "*/MNTOSDSQ/TOSD"
@@ -137,40 +137,40 @@ bufr:
       query: "*/QMWN"
 
     fslQcData1:
-      query: "*/MNSOMTSQ/QCD[1]"
+      query: "*/MNSOMTSQ{1-4}/QCD[1]"
 
     fslQcApplied1:
-      query: "*/MNSOMTSQ/QCA[1]"
+      query: "*/MNSOMTSQ{1-4}/QCA[1]"
 
     fslQcResults1:
-      query: "*/MNSOMTSQ/QCR[1]"
+      query: "*/MNSOMTSQ{1-4}/QCR[1]"
 
     fslQcData2:
-      query: "*/MNSOMTSQ/QCD[2]"
+      query: "*/MNSOMTSQ{1-4}/QCD[2]"
 
     fslQcApplied2:
-      query: "*/MNSOMTSQ/QCA[2]"
+      query: "*/MNSOMTSQ{1-4}/QCA[2]"
 
     fslQcResults2:
-      query: "*/MNSOMTSQ/QCR[2]"
+      query: "*/MNSOMTSQ{1-4}/QCR[2]"
 
     fslQcDataMntopcsq:
-      query: "*/MNTOPCSQ/QCD"
+      query: "*/MNTOPCSQ{1-4}/QCD"
 
     fslQcAppliedMntopcsq:
-      query: "*/MNTOPCSQ/QCA"
+      query: "*/MNTOPCSQ{1-4}/QCA"
 
     fslQcResultsMntopcsq:
-      query: "*/MNTOPCSQ/QCR"
+      query: "*/MNTOPCSQ{1-4}/QCR"
 
     fslQcDataMndofssq:
-      query: "*/MNDOFSSQ/QCD"
+      query: "*/MNDOFSSQ{1-4}/QCD"
 
     fslQcAppliedMndofssq:
-      query: "*/MNDOFSSQ/QCA"
+      query: "*/MNDOFSSQ{1-4}/QCA"
 
     fslQcResultsMndofssq:
-      query: "*/MNDOFSSQ/QCR"
+      query: "*/MNDOFSSQ{1-4}/QCR"
 
     fslQcDataMntosdsq:
       query: "*/MNTOSDSQ/QCD"
@@ -183,15 +183,15 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: FreshSnowPeriod
-      path: "*/MNDOFSSQ"
-    # Variable length: listed in the growableDimensions global
+      path: "*/MNDOFSSQ{1-4}"
+    # Variable length: read as the first 4 elements
     - name: SoilMoistureSensor
-      path: "*/MNSOMTSQ"
-    # Variable length: listed in the growableDimensions global
+      path: "*/MNSOMTSQ{1-4}"
+    # Variable length: read as the first 4 elements
     - name: TotalPrecipitationPeriod
-      path: "*/MNTOPCSQ"
+      path: "*/MNTOPCSQ{1-4}"
 
   globals:
     - name: "description"
@@ -213,10 +213,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "true"
-
-    - name: "growableDimensions"
-      type: string
-      value: "FreshSnowPeriod,SoilMoistureSensor,TotalPrecipitationPeriod"
 
     - name: "bufrCategory"
       type: string

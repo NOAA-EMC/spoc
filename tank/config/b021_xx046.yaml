@@ -59,10 +59,10 @@ bufr:
       query: "*/HITE"
 
     sensorCentralFrequencyClfraseq:
-      query: "*/CLFRASEQ/SCCF"
+      query: "*/CLFRASEQ{1-10}/SCCF"
 
     sensorBandWidthClfraseq:
-      query: "*/CLFRASEQ/SCBW"
+      query: "*/CLFRASEQ{1-10}/SCBW"
 
     satelliteInstrumentData1:
       query: "*/SIDP[1]"
@@ -89,22 +89,22 @@ bufr:
       query: "*/PRLC[4]"
 
     satelliteInstrumentData:
-      query: "*/CSRADSEQ/SIDP"
+      query: "*/CSRADSEQ{1-10}/SIDP"
 
     radianceType:
-      query: "*/CSRADSEQ/RDTP"
+      query: "*/CSRADSEQ{1-10}/RDTP"
 
     radianceComputationalMethod:
-      query: "*/CSRADSEQ/RDCM"
+      query: "*/CSRADSEQ{1-10}/RDCM"
 
     sensorCentralFrequencyCsradseq:
-      query: "*/CSRADSEQ/SCCF"
+      query: "*/CSRADSEQ{1-10}/SCCF"
 
     sensorBandWidthCsradseq:
-      query: "*/CSRADSEQ/SCBW"
+      query: "*/CSRADSEQ{1-10}/SCBW"
 
     dataPresentIndicator:
-      query: "*/RPSEQ3/DPRI"
+      query: "*/RPSEQ3{1-161}/DPRI"
 
     generatingCenterLong1:
       query: "*/GCLONG[1]"
@@ -113,7 +113,7 @@ bufr:
       query: "*/GNAP[1]"
 
     qiWithoutForecastRpseq41:
-      query: "*/RPSEQ4[1]/PCCF"
+      query: "*/RPSEQ4[1]{1-30}/PCCF"
 
     generatingCenterLong2:
       query: "*/GCLONG[2]"
@@ -125,7 +125,7 @@ bufr:
       query: "*/MDPC[1]"
 
     qiWithoutForecastRpseq42:
-      query: "*/RPSEQ4[2]/PCCF"
+      query: "*/RPSEQ4[2]{1-30}/PCCF"
 
     generatingCenterLong3:
       query: "*/GCLONG[3]"
@@ -137,7 +137,7 @@ bufr:
       query: "*/MDPC[2]"
 
     qiWithoutForecastRpseq43:
-      query: "*/RPSEQ4[3]/PCCF"
+      query: "*/RPSEQ4[3]{1-30}/PCCF"
 
     generatingCenterLong4:
       query: "*/GCLONG[4]"
@@ -149,7 +149,7 @@ bufr:
       query: "*/MDPC[3]"
 
     qiWithoutForecastRpseq44:
-      query: "*/RPSEQ4[4]/PCCF"
+      query: "*/RPSEQ4[4]{1-30}/PCCF"
 
     generatingCenterLong5:
       query: "*/GCLONG[5]"
@@ -161,7 +161,7 @@ bufr:
       query: "*/MDPC[4]"
 
     qiWithoutForecastRpseq45:
-      query: "*/RPSEQ4[5]/PCCF"
+      query: "*/RPSEQ4[5]{1-30}/PCCF"
 
     generatingCenterLong6:
       query: "*/GCLONG[6]"
@@ -183,13 +183,13 @@ bufr:
 
     # ObsValue
     cloudAmount:
-      query: "*/CLFRASEQ/CLDMNT"
+      query: "*/CLFRASEQ{1-10}/CLDMNT"
 
     cloudFree:
-      query: "*/CLFRASEQ/NCLDMNT"
+      query: "*/CLFRASEQ{1-10}/NCLDMNT"
 
     cloudType:
-      query: "*/CLFRASEQ/CLTP"
+      query: "*/CLFRASEQ{1-10}/CLTP"
 
     relativeHumidity1:
       query: "*/REHU[1]"
@@ -198,54 +198,54 @@ bufr:
       query: "*/REHU[2]"
 
     spectralRadianceCsradseq:
-      query: "*/CSRADSEQ/SPRD"
+      query: "*/CSRADSEQ{1-10}/SPRD"
 
     radianceCsradseq:
-      query: "*/CSRADSEQ/RDNE"
+      query: "*/CSRADSEQ{1-10}/RDNE"
 
     brightnessTemperature:
-      query: "*/CSRADSEQ/TMBRST"
+      query: "*/CSRADSEQ{1-10}/TMBRST"
 
     spectralRadianceSdradsq1:
-      query: "*/SDRADSQ[1]/SPRD"
+      query: "*/SDRADSQ[1]{1-10}/SPRD"
 
     radianceSdradsq1:
-      query: "*/SDRADSQ[1]/RDNE"
+      query: "*/SDRADSQ[1]{1-10}/RDNE"
 
     clearSkyStandardDeviationSdradsq1:
-      query: "*/SDRADSQ[1]/SDTB"
+      query: "*/SDRADSQ[1]{1-10}/SDTB"
 
     spectralRadianceSdradsq2:
-      query: "*/SDRADSQ[2]/SPRD"
+      query: "*/SDRADSQ[2]{1-10}/SPRD"
 
     radianceSdradsq2:
-      query: "*/SDRADSQ[2]/RDNE"
+      query: "*/SDRADSQ[2]{1-10}/RDNE"
 
     clearSkyStandardDeviationSdradsq2:
-      query: "*/SDRADSQ[2]/SDTB"
+      query: "*/SDRADSQ[2]{1-10}/SDTB"
 
 encoder:
   dimensions:
     - name: CloudFraction
-      path: "*/CLFRASEQ"
+      path: "*/CLFRASEQ{1-10}"
     - name: ClearSkyRadiance
-      path: "*/CSRADSEQ"
+      path: "*/CSRADSEQ{1-10}"
     - name: Rpseq3
-      path: "*/RPSEQ3"
+      path: "*/RPSEQ3{1-161}"
     - name: Rpseq41
-      path: "*/RPSEQ4[1]"
+      path: "*/RPSEQ4[1]{1-30}"
     - name: Rpseq42
-      path: "*/RPSEQ4[2]"
+      path: "*/RPSEQ4[2]{1-30}"
     - name: Rpseq43
-      path: "*/RPSEQ4[3]"
+      path: "*/RPSEQ4[3]{1-30}"
     - name: Rpseq44
-      path: "*/RPSEQ4[4]"
+      path: "*/RPSEQ4[4]{1-30}"
     - name: Rpseq45
-      path: "*/RPSEQ4[5]"
+      path: "*/RPSEQ4[5]{1-30}"
     - name: Sdradsq1
-      path: "*/SDRADSQ[1]"
+      path: "*/SDRADSQ[1]{1-10}"
     - name: Sdradsq2
-      path: "*/SDRADSQ[2]"
+      path: "*/SDRADSQ[2]{1-10}"
 
   globals:
     - name: "description"

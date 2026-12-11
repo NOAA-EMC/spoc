@@ -81,7 +81,7 @@ bufr:
       query: "*/TMPSQ2/MWBT"
 
     verticalSignificanceSurfaceCloudLayer:
-      query: "*/CLDSQ1/VSSO"
+      query: "*/CLDSQ1{1-14}/VSSO"
 
     trueDirectionOfShipDuringPast3Hours:
       query: "*/MPLSQ1/TDMP"
@@ -169,13 +169,13 @@ bufr:
       query: "*/HBLCS"
 
     cloudAmountCloudLayer:
-      query: "*/CLDSQ1/CLAM"
+      query: "*/CLDSQ1{1-14}/CLAM"
 
     cloudTypeCloudLayer:
-      query: "*/CLDSQ1/CLTP"
+      query: "*/CLDSQ1{1-14}/CLTP"
 
     heightbasecloudCloudLayer:
-      query: "*/CLDSQ1/HOCB"
+      query: "*/CLDSQ1{1-14}/HOCB"
 
     presentWeather:
       query: "*/PPWSQ1/PRWE"
@@ -199,13 +199,13 @@ bufr:
       query: "*/WAVSQ2/HOWW"
 
     swellWaveDirection:
-      query: "*/WAVSQ3/DOSW"
+      query: "*/WAVSQ3{1-4}/DOSW"
 
     swellWavePeriod:
-      query: "*/WAVSQ3/POSW"
+      query: "*/WAVSQ3{1-4}/POSW"
 
     swellWaveHeight:
-      query: "*/WAVSQ3/HOSW"
+      query: "*/WAVSQ3{1-4}/HOSW"
 
     causeOfIceAccretion:
       query: "*/ICESQ1/COIA"
@@ -307,7 +307,7 @@ bufr:
       type: int
 
     verticalSignificanceSurfaceCloudsq1:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-4}/ABSENT"
       type: int
 
     verticalSignificanceSurface2:
@@ -331,7 +331,7 @@ bufr:
       type: float
 
     timePeriodHoursBsypcp2:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-2}/ABSENT"
       type: int
 
     heightOfSensorAboveGround6:
@@ -379,7 +379,7 @@ bufr:
       type: int
 
     timePeriodMinutesBsywnd2:
-      query: "*/ABSENT3/ABSENT"
+      query: "*/ABSENT3{1-2}/ABSENT"
       type: int
 
     cloudAmount:
@@ -403,15 +403,15 @@ bufr:
       type: int
 
     cloudAmountCloudsq1:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-4}/ABSENT"
       type: int
 
     cloudType:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-4}/ABSENT"
       type: int
 
     heightbasecloudCloudsq1:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-4}/ABSENT"
       type: int
 
     seaIceConcentration:
@@ -443,51 +443,51 @@ bufr:
       type: int
 
     swellWaveDirectionDphgtswv:
-      query: "*/ABSENT4/ABSENT"
+      query: "*/ABSENT4{1-2}/ABSENT"
       type: int
 
     swellWavePeriodDphgtswv:
-      query: "*/ABSENT4/ABSENT"
+      query: "*/ABSENT4{1-2}/ABSENT"
       type: int
 
     swellWaveHeightDphgtswv:
-      query: "*/ABSENT4/ABSENT"
+      query: "*/ABSENT4{1-2}/ABSENT"
       type: float
 
     totalPrecipitationPrecipitationPeriod:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-2}/ABSENT"
       type: float
 
     maximumWindGustDirection:
-      query: "*/ABSENT3/ABSENT"
+      query: "*/ABSENT3{1-2}/ABSENT"
       type: int
 
     maximumWindGustSpeedWindPeriod:
-      query: "*/ABSENT3/ABSENT"
+      query: "*/ABSENT3{1-2}/ABSENT"
       type: float
 
 encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: CloudLayer2
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-4}"
     # Not in this tank: other tanks in this dataset have it
     - name: PrecipitationPeriod
-      path: "*/ABSENT2"
+      path: "*/ABSENT2{1-2}"
     # Not in this tank: other tanks in this dataset have it
     - name: WindPeriod
-      path: "*/ABSENT3"
+      path: "*/ABSENT3{1-2}"
     # Not in this tank: other tanks in this dataset have it
     - name: Dphgtswv
-      path: "*/ABSENT4"
-    # Variable length: listed in the growableDimensions global
+      path: "*/ABSENT4{1-2}"
+    # Variable length: read as the first 14 elements
     - name: CloudLayer
-      path: "*/CLDSQ1"
+      path: "*/CLDSQ1{1-14}"
     - name: RawReportChunk
       path: "*/RAWRPT"
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: WaveSpectralBand
-      path: "*/WAVSQ3"
+      path: "*/WAVSQ3{1-4}"
 
   globals:
     - name: "description"
@@ -509,10 +509,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: CloudLayer,CloudLayer2,Dphgtswv,PrecipitationPeriod,WaveSpectralBand,WindPeriod
 
     - name: "bufrCategory"
       type: string

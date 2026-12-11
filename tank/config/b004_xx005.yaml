@@ -76,16 +76,16 @@ bufr:
       query: "*/WSPD"
 
     cloudAmount:
-      query: "*/AFCLD/CLAM"
+      query: "*/AFCLD{1-6}/CLAM"
 
     cloudType:
-      query: "*/AFCLD/CLTP"
+      query: "*/AFCLD{1-6}/CLTP"
 
     heightbasecloud:
-      query: "*/AFCLD/HOCB"
+      query: "*/AFCLD{1-6}/HOCB"
 
     heightOfTopOfCloud:
-      query: "*/AFCLD/HOCT"
+      query: "*/AFCLD{1-6}/HOCT"
 
     airframeIcing:
       query: "*/AFICG/AFIC"
@@ -165,9 +165,9 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 6 elements
     - name: Afcld
-      path: "*/AFCLD"
+      path: "*/AFCLD{1-6}"
     - name: RawReportChunk
       path: "*/RAWRPT"
 
@@ -191,10 +191,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: Afcld
 
     - name: "bufrCategory"
       type: string

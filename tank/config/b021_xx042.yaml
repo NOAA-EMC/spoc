@@ -85,49 +85,49 @@ bufr:
       query: "*/GNAP"
 
     sensorCentralFrequency:
-      query: "*/RPSEQ10/SCCF"
+      query: "*/RPSEQ10{1-11}/SCCF"
 
     sensorBandWidth:
-      query: "*/RPSEQ10/SCBW"
+      query: "*/RPSEQ10{1-11}/SCBW"
 
     qiWithoutForecast1:
-      query: "*/RPSEQ10/PCCF[1]"
+      query: "*/RPSEQ10{1-11}/PCCF[1]"
 
     meteorologicalFeature1:
-      query: "*/RPSEQ10/METFET[1]"
+      query: "*/RPSEQ10{1-11}/METFET[1]"
 
     qiWithoutForecast2:
-      query: "*/RPSEQ10/PCCF[2]"
+      query: "*/RPSEQ10{1-11}/PCCF[2]"
 
     meteorologicalFeature2:
-      query: "*/RPSEQ10/METFET[2]"
+      query: "*/RPSEQ10{1-11}/METFET[2]"
 
     qiWithoutForecast3:
-      query: "*/RPSEQ10/PCCF[3]"
+      query: "*/RPSEQ10{1-11}/PCCF[3]"
 
     meteorologicalFeature3:
-      query: "*/RPSEQ10/METFET[3]"
+      query: "*/RPSEQ10{1-11}/METFET[3]"
 
     verticalSignificanceSatellite1Rpseq10:
-      query: "*/RPSEQ10/VSAT[1]"
+      query: "*/RPSEQ10{1-11}/VSAT[1]"
 
     qiWithoutForecast4:
-      query: "*/RPSEQ10/PCCF[4]"
+      query: "*/RPSEQ10{1-11}/PCCF[4]"
 
     verticalSignificanceSatellite2Rpseq10:
-      query: "*/RPSEQ10/VSAT[2]"
+      query: "*/RPSEQ10{1-11}/VSAT[2]"
 
     qiWithoutForecast5:
-      query: "*/RPSEQ10/PCCF[5]"
+      query: "*/RPSEQ10{1-11}/PCCF[5]"
 
     verticalSignificanceSatellite3Rpseq10:
-      query: "*/RPSEQ10/VSAT[3]"
+      query: "*/RPSEQ10{1-11}/VSAT[3]"
 
     qiWithoutForecast6:
-      query: "*/RPSEQ10/PCCF[6]"
+      query: "*/RPSEQ10{1-11}/PCCF[6]"
 
     verticalSignificanceSatellite4Rpseq10:
-      query: "*/RPSEQ10/VSAT[4]"
+      query: "*/RPSEQ10{1-11}/VSAT[4]"
 
     sequenceNumber:
       query: "*/SEQNUM"
@@ -167,45 +167,45 @@ bufr:
       query: "*/CLDMNT[4]"
 
     brightnessTemperature1:
-      query: "*/RPSEQ10/TMBRST[1]"
+      query: "*/RPSEQ10{1-11}/TMBRST[1]"
 
     clearSkyStandardDeviation1:
-      query: "*/RPSEQ10/SDTB[1]"
+      query: "*/RPSEQ10{1-11}/SDTB[1]"
 
     brightnessTemperature2:
-      query: "*/RPSEQ10/TMBRST[2]"
+      query: "*/RPSEQ10{1-11}/TMBRST[2]"
 
     clearSkyStandardDeviation2:
-      query: "*/RPSEQ10/SDTB[2]"
+      query: "*/RPSEQ10{1-11}/SDTB[2]"
 
     brightnessTemperature3:
-      query: "*/RPSEQ10/TMBRST[3]"
+      query: "*/RPSEQ10{1-11}/TMBRST[3]"
 
     clearSkyStandardDeviation3:
-      query: "*/RPSEQ10/SDTB[3]"
+      query: "*/RPSEQ10{1-11}/SDTB[3]"
 
     brightnessTemperature4:
-      query: "*/RPSEQ10/TMBRST[4]"
+      query: "*/RPSEQ10{1-11}/TMBRST[4]"
 
     clearSkyStandardDeviation4:
-      query: "*/RPSEQ10/SDTB[4]"
+      query: "*/RPSEQ10{1-11}/SDTB[4]"
 
     brightnessTemperature5:
-      query: "*/RPSEQ10/TMBRST[5]"
+      query: "*/RPSEQ10{1-11}/TMBRST[5]"
 
     clearSkyStandardDeviation5:
-      query: "*/RPSEQ10/SDTB[5]"
+      query: "*/RPSEQ10{1-11}/SDTB[5]"
 
     brightnessTemperature6:
-      query: "*/RPSEQ10/TMBRST[6]"
+      query: "*/RPSEQ10{1-11}/TMBRST[6]"
 
     clearSkyStandardDeviation6:
-      query: "*/RPSEQ10/SDTB[6]"
+      query: "*/RPSEQ10{1-11}/SDTB[6]"
 
 encoder:
   dimensions:
     - name: Rpseq10
-      path: "*/RPSEQ10"
+      path: "*/RPSEQ10{1-11}"
 
   globals:
     - name: "description"

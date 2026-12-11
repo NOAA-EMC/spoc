@@ -73,10 +73,10 @@ bufr:
       query: "*/TIDE1/MWCK"
 
     tidalElevWithRespectToChartTide2:
-      query: "*/TIDE1/TIDE2/TERC"
+      query: "*/TIDE1/TIDE2{1-12}/TERC"
 
     meteorologicalResidualTidalElevation:
-      query: "*/TIDE1/TIDE2/TIDER"
+      query: "*/TIDE1/TIDE2{1-12}/TIDER"
 
     tideStationAutomatedMeteorologicalDataCheck:
       query: "*/TIDE3/AMCK"
@@ -162,7 +162,7 @@ bufr:
       type: int
 
     timePeriodMinutesCtwnds:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: int
 
     indicInclusionOmissionOfPrec:
@@ -270,15 +270,15 @@ bufr:
       type: float
 
     swellWaveDirection:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWavePeriod:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWaveHeight:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: float
 
     peakWindDirection:
@@ -290,11 +290,11 @@ bufr:
       type: float
 
     continuousWindDirectionInDegrees:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: int
 
     continuousWindSpeedInMSec:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: float
 
     tideElevWithRespectToMeanLowerLowWater:
@@ -745,15 +745,15 @@ encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: Ctwnds
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-12}"
     # Not in this tank: other tanks in this dataset have it
     - name: WaveSpectralBand
-      path: "*/ABSENT2"
+      path: "*/ABSENT2{1-4}"
     - name: RawReportChunk
       path: "*/RAWRPT"
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 12 elements
     - name: Tide2
-      path: "*/TIDE1/TIDE2"
+      path: "*/TIDE1/TIDE2{1-12}"
 
   globals:
     - name: "description"
@@ -775,10 +775,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: Ctwnds,Tide2,WaveSpectralBand
 
     - name: "bufrCategory"
       type: string

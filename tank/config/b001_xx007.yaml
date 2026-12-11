@@ -74,7 +74,7 @@ bufr:
       query: "*/TMPSQ2/MWBT"
 
     verticalSignificanceSurface:
-      query: "*/CLDSQ1/VSSO"
+      query: "*/CLDSQ1{1-14}/VSSO"
 
     rawReportString:
       query: "*/RAWRPT/RRSTG"
@@ -138,13 +138,13 @@ bufr:
       query: "*/MXWH"
 
     cloudAmount:
-      query: "*/CLDSQ1/CLAM"
+      query: "*/CLDSQ1{1-14}/CLAM"
 
     cloudType:
-      query: "*/CLDSQ1/CLTP"
+      query: "*/CLDSQ1{1-14}/CLTP"
 
     heightbasecloud:
-      query: "*/CLDSQ1/HOCB"
+      query: "*/CLDSQ1{1-14}/HOCB"
 
     presentWeather:
       query: "*/PPWSQ1/PRWE"
@@ -168,13 +168,13 @@ bufr:
       query: "*/WAVSQ2/HOWW"
 
     swellWaveDirection:
-      query: "*/WAVSQ3/DOSW"
+      query: "*/WAVSQ3{1-4}/DOSW"
 
     swellWavePeriod:
-      query: "*/WAVSQ3/POSW"
+      query: "*/WAVSQ3{1-4}/POSW"
 
     swellWaveHeight:
-      query: "*/WAVSQ3/HOSW"
+      query: "*/WAVSQ3{1-4}/HOSW"
 
     # QualityMarker
     correctedReportIndicator:
@@ -200,14 +200,14 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 14 elements
     - name: CloudLayer
-      path: "*/CLDSQ1"
+      path: "*/CLDSQ1{1-14}"
     - name: RawReportChunk
       path: "*/RAWRPT"
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: WaveSpectralBand
-      path: "*/WAVSQ3"
+      path: "*/WAVSQ3{1-4}"
 
   globals:
     - name: "description"
@@ -229,10 +229,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "CloudLayer,WaveSpectralBand"
 
     - name: "bufrCategory"
       type: string

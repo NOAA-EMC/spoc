@@ -86,37 +86,37 @@ bufr:
       query: "*/TPHR"
 
     timeSignificance1Lgrsq1:
-      query: "*/LGRSQ1/TSIG[1]"
+      query: "*/LGRSQ1{1-4}/TSIG[1]"
 
     hour1:
-      query: "*/LGRSQ1/HOUR[1]"
+      query: "*/LGRSQ1{1-4}/HOUR[1]"
 
     minutes1:
-      query: "*/LGRSQ1/MINU[1]"
+      query: "*/LGRSQ1{1-4}/MINU[1]"
 
     seconds1:
-      query: "*/LGRSQ1/SECO[1]"
+      query: "*/LGRSQ1{1-4}/SECO[1]"
 
     timeSignificance2Lgrsq1:
-      query: "*/LGRSQ1/TSIG[2]"
+      query: "*/LGRSQ1{1-4}/TSIG[2]"
 
     hour2:
-      query: "*/LGRSQ1/HOUR[2]"
+      query: "*/LGRSQ1{1-4}/HOUR[2]"
 
     minutes2:
-      query: "*/LGRSQ1/MINU[2]"
+      query: "*/LGRSQ1{1-4}/MINU[2]"
 
     seconds2:
-      query: "*/LGRSQ1/SECO[2]"
+      query: "*/LGRSQ1{1-4}/SECO[2]"
 
     heightAssignmentMethodLgrsq2:
-      query: "*/LGRSQ2/HAMD"
+      query: "*/LGRSQ2{1-10}/HAMD"
 
     pressureLgrsq2:
-      query: "*/LGRSQ2/PRLC"
+      query: "*/LGRSQ2{1-10}/PRLC"
 
     dataPresentIndicator:
-      query: "*/LGRSQ3/DPRI"
+      query: "*/LGRSQ3{1-103}/DPRI"
 
     generatingCenterLong1:
       query: "*/GCLONG[1]"
@@ -125,7 +125,7 @@ bufr:
       query: "*/GNAP[1]"
 
     qiWithoutForecastLgrsq41:
-      query: "*/LGRSQ4[1]/PCCF"
+      query: "*/LGRSQ4[1]{1-10}/PCCF"
 
     generatingCenterLong2:
       query: "*/GCLONG[2]"
@@ -134,7 +134,7 @@ bufr:
       query: "*/GNAP[2]"
 
     qiWithoutForecastLgrsq42:
-      query: "*/LGRSQ4[2]/PCCF"
+      query: "*/LGRSQ4[2]{1-10}/PCCF"
 
     generatingCenterLong3:
       query: "*/GCLONG[3]"
@@ -143,7 +143,7 @@ bufr:
       query: "*/GNAP[3]"
 
     qiWithoutForecastLgrsq43:
-      query: "*/LGRSQ4[3]/PCCF"
+      query: "*/LGRSQ4[3]{1-10}/PCCF"
 
     # ObsValue
     windDirection:
@@ -156,28 +156,28 @@ bufr:
       query: "*/CCST"
 
     windDirectionLgrsq1:
-      query: "*/LGRSQ1/WDIR"
+      query: "*/LGRSQ1{1-4}/WDIR"
 
     windSpeedLgrsq1:
-      query: "*/LGRSQ1/WSPD"
+      query: "*/LGRSQ1{1-4}/WSPD"
 
     airTemperature:
-      query: "*/LGRSQ2/TMDBST"
+      query: "*/LGRSQ2{1-10}/TMDBST"
 
 encoder:
   dimensions:
     - name: IntermediateWind
-      path: "*/LGRSQ1"
+      path: "*/LGRSQ1{1-4}"
     - name: HeightAssignment
-      path: "*/LGRSQ2"
+      path: "*/LGRSQ2{1-10}"
     - name: Lgrsq3
-      path: "*/LGRSQ3"
+      path: "*/LGRSQ3{1-103}"
     - name: PercentConfidence1
-      path: "*/LGRSQ4[1]"
+      path: "*/LGRSQ4[1]{1-10}"
     - name: PercentConfidence2
-      path: "*/LGRSQ4[2]"
+      path: "*/LGRSQ4[2]{1-10}"
     - name: PercentConfidence3
-      path: "*/LGRSQ4[3]"
+      path: "*/LGRSQ4[3]{1-10}"
 
   globals:
     - name: "description"

@@ -86,10 +86,10 @@ bufr:
       query: "*/OSQN"
 
     windHeightAssignMethodAmvaha:
-      query: "*/AMVAHA/EHAM"
+      query: "*/AMVAHA{1-6}/EHAM"
 
     pressureAmvaha:
-      query: "*/AMVAHA/PRLC"
+      query: "*/AMVAHA{1-6}/PRLC"
 
     longTimePeriodSecondsAmviii:
       query: "*/AMVIII/LTDS"
@@ -125,25 +125,25 @@ bufr:
       query: "*/AMVIII/PRLC"
 
     longTimePeriodSeconds1:
-      query: "*/AMVIVR/LTDS[1]"
+      query: "*/AMVIVR{1-6}/LTDS[1]"
 
     longTimePeriodSeconds2:
-      query: "*/AMVIVR/LTDS[2]"
+      query: "*/AMVIVR{1-6}/LTDS[2]"
 
     latitude2:
-      query: "*/AMVIVR/CLATH"
+      query: "*/AMVIVR{1-6}/CLATH"
 
     longitude2:
-      query: "*/AMVIVR/CLONH"
+      query: "*/AMVIVR{1-6}/CLONH"
 
     coefficientOfVariation:
-      query: "*/AMVIVR/CVWD"
+      query: "*/AMVIVR{1-6}/CVWD"
 
     firstOrderStatisticsAmvivs:
-      query: "*/AMVIVR/AMVIVS/FOST"
+      query: "*/AMVIVR{1-6}/AMVIVS{1-4}/FOST"
 
     firstOrderStatisticsAmvivr:
-      query: "*/AMVIVR/FOST"
+      query: "*/AMVIVR{1-6}/FOST"
 
     dataProviderOrigin2:
       query: "*/OGCE[2]"
@@ -173,10 +173,10 @@ bufr:
       query: "*/VSNWP[2]"
 
     windGeneratingApplication:
-      query: "*/AMVQIC/GNAPS"
+      query: "*/AMVQIC{1-4}/GNAPS"
 
     qiWithoutForecast:
-      query: "*/AMVQIC/PCCF"
+      query: "*/AMVQIC{1-4}/PCCF"
 
     measurementUncertaintyExpression1:
       query: "*/MUNCEX[1]"
@@ -188,28 +188,28 @@ bufr:
       query: "*/MUNCEX[2]"
 
     firstOrderStatisticsAmvcld:
-      query: "*/AMVCLD/FOST"
+      query: "*/AMVCLD{1-4}/FOST"
 
     measurementUncertaintyExpression1Amvcld:
-      query: "*/AMVCLD/MUNCEX[1]"
+      query: "*/AMVCLD{1-4}/MUNCEX[1]"
 
     verticalSignificanceSatellite1:
-      query: "*/AMVCLD/VSAT[1]"
+      query: "*/AMVCLD{1-4}/VSAT[1]"
 
     verticalSignificanceSatellite2:
-      query: "*/AMVCLD/VSAT[2]"
+      query: "*/AMVCLD{1-4}/VSAT[2]"
 
     measurementUncertaintyExpression2Amvcld:
-      query: "*/AMVCLD/MUNCEX[2]"
+      query: "*/AMVCLD{1-4}/MUNCEX[2]"
 
     optimalEstimateCost:
-      query: "*/AMVCLD/OECS"
+      query: "*/AMVCLD{1-4}/OECS"
 
     meteorologicalFeature1:
-      query: "*/AMVCLD/METFET[1]"
+      query: "*/AMVCLD{1-4}/METFET[1]"
 
     meteorologicalFeature2:
-      query: "*/AMVCLD/METFET[2]"
+      query: "*/AMVCLD{1-4}/METFET[2]"
 
     firstOrderStatistics:
       query: "*/FOST"
@@ -234,10 +234,10 @@ bufr:
       query: "*/HOCT"
 
     airTemperatureAmvaha:
-      query: "*/AMVAHA/TMDBST"
+      query: "*/AMVAHA{1-6}/TMDBST"
 
     heightOfTopOfCloudAmvaha:
-      query: "*/AMVAHA/HOCT"
+      query: "*/AMVAHA{1-6}/HOCT"
 
     airTemperatureAmviii:
       query: "*/AMVIII/TMDBST"
@@ -246,28 +246,28 @@ bufr:
       query: "*/AMVIII/HOCT"
 
     windEastwardAmvivr:
-      query: "*/AMVIVR/UWND"
+      query: "*/AMVIVR{1-6}/UWND"
 
     windNorthwardAmvivr:
-      query: "*/AMVIVR/VWND"
+      query: "*/AMVIVR{1-6}/VWND"
 
     trackingCorrelationOfVector:
-      query: "*/AMVIVR/TCOV"
+      query: "*/AMVIVR{1-6}/TCOV"
 
     windEastwardAmvivs:
-      query: "*/AMVIVR/AMVIVS/UWND"
+      query: "*/AMVIVR{1-6}/AMVIVS{1-4}/UWND"
 
     windNorthwardAmvivs:
-      query: "*/AMVIVR/AMVIVS/VWND"
+      query: "*/AMVIVR{1-6}/AMVIVS{1-4}/VWND"
 
     xAxisErrorEllipseMajorComponent:
-      query: "*/AMVIVR/AMVIVE/XEEM"
+      query: "*/AMVIVR{1-6}/AMVIVE{1-4}/XEEM"
 
     yAxisErrorEllipseMinorComponent:
-      query: "*/AMVIVR/AMVIVE/YEEM"
+      query: "*/AMVIVR{1-6}/AMVIVE{1-4}/YEEM"
 
     angleOfXAxisInErrorEllipse:
-      query: "*/AMVIVR/AMVIVE/AXEE"
+      query: "*/AMVIVR{1-6}/AMVIVE{1-4}/AXEE"
 
     modelWindEastward1:
       query: "*/UMWV[1]"
@@ -303,31 +303,31 @@ bufr:
       query: "*/CLDP"
 
     presstopcloud1:
-      query: "*/AMVCLD/CDTP[1]"
+      query: "*/AMVCLD{1-4}/CDTP[1]"
 
     airTemperatureAmvcld:
-      query: "*/AMVCLD/TMDBST"
+      query: "*/AMVCLD{1-4}/TMDBST"
 
     presstopcloud2:
-      query: "*/AMVCLD/CDTP[2]"
+      query: "*/AMVCLD{1-4}/CDTP[2]"
 
     presstopcloud3:
-      query: "*/AMVCLD/CDTP[3]"
+      query: "*/AMVCLD{1-4}/CDTP[3]"
 
     heightOfTopOfCloudAmvcld:
-      query: "*/AMVCLD/HOCT"
+      query: "*/AMVCLD{1-4}/HOCT"
 
     cloudOpticalThickness:
-      query: "*/AMVCLD/COPT"
+      query: "*/AMVCLD{1-4}/COPT"
 
     iceLiquidWaterPath:
-      query: "*/AMVCLD/ILWP"
+      query: "*/AMVCLD{1-4}/ILWP"
 
     cloudParticleSize:
-      query: "*/AMVCLD/COTH"
+      query: "*/AMVCLD{1-4}/COTH"
 
     emissivity:
-      query: "*/AMVCLD/EMMI"
+      query: "*/AMVCLD{1-4}/EMMI"
 
     # QualityMarker
     amvQualityFlag:
@@ -335,26 +335,26 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 6 elements
     - name: Amvaha
-      path: "*/AMVAHA"
-    # Variable length: listed in the growableDimensions global
+      path: "*/AMVAHA{1-6}"
+    # Variable length: read as the first 4 elements
     - name: Amvcld
-      path: "*/AMVCLD"
+      path: "*/AMVCLD{1-4}"
     - name: Channel
       source: variables/sensorChannelNumber
       path: "*/AMVIII"
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 6 elements
     - name: Amvivr
-      path: "*/AMVIVR"
-    # Variable length: listed in the growableDimensions global
+      path: "*/AMVIVR{1-6}"
+    # Variable length: read as the first 4 elements
     - name: Amvive
-      path: "*/AMVIVR/AMVIVE"
-    # Variable length: listed in the growableDimensions global
+      path: "*/AMVIVR{1-6}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
     - name: Amvivs
-      path: "*/AMVIVR/AMVIVS"
+      path: "*/AMVIVR{1-6}/AMVIVS{1-4}"
     - name: WindQualityIndicator
-      path: "*/AMVQIC"
+      path: "*/AMVQIC{1-4}"
 
   globals:
     - name: "description"
@@ -376,10 +376,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "Amvaha,Amvcld,Amvive,Amvivr,Amvivs"
 
     - name: "satelliteVariable"
       type: string

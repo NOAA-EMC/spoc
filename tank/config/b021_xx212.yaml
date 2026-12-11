@@ -82,19 +82,19 @@ bufr:
       query: "*/RDTF"
 
     typeOfBandBcfqfsq:
-      query: "*/BCFQFSQ/TOBD"
+      query: "*/BCFQFSQ{1-3}/TOBD"
 
     waveNumber1:
-      query: "*/BCFQFSQ/WVNM[1]"
+      query: "*/BCFQFSQ{1-3}/WVNM[1]"
 
     waveNumber2:
-      query: "*/BCFQFSQ/WVNM[2]"
+      query: "*/BCFQFSQ{1-3}/WVNM[2]"
 
     startChannel:
-      query: "*/BCFQFSQ/STCH"
+      query: "*/BCFQFSQ{1-3}/STCH"
 
     endChannel:
-      query: "*/BCFQFSQ/ENCH"
+      query: "*/BCFQFSQ{1-3}/ENCH"
 
     typeOfBand:
       query: "*/TOBD"
@@ -121,19 +121,19 @@ bufr:
       query: "*/CRISN20/SIID"
 
     yAngularPositionFromCentreOfGravity:
-      query: "*/CRISN20/CRISL1C/YAPCG"
+      query: "*/CRISN20/CRISL1C{1-7}/YAPCG"
 
     zAngularPositionFromCentreOfGravity:
-      query: "*/CRISN20/CRISL1C/ZAPCG"
+      query: "*/CRISN20/CRISL1C{1-7}/ZAPCG"
 
     sensorChannelNumberCrchfs:
-      query: "*/CRISN20/CRISL1C/CRCHFS/CHNM"
+      query: "*/CRISN20/CRISL1C{1-7}/CRCHFS/CHNM"
 
     firstOrderStatistics1:
-      query: "*/CRISN20/CRISL1C/CRCHFS/FOST[1]"
+      query: "*/CRISN20/CRISL1C{1-7}/CRCHFS/FOST[1]"
 
     firstOrderStatistics2:
-      query: "*/CRISN20/CRISL1C/CRCHFS/FOST[2]"
+      query: "*/CRISN20/CRISL1C{1-7}/CRCHFS/FOST[2]"
 
     sequenceNumber:
       query: "*/SEQNUM"
@@ -179,23 +179,23 @@ bufr:
       query: "*/CRISN20/GCRCHN/SRAD"
 
     cloudFree:
-      query: "*/CRISN20/CRISL1C/FCPH"
+      query: "*/CRISN20/CRISL1C{1-7}/FCPH"
 
     channelRadiance1:
-      query: "*/CRISN20/CRISL1C/CRCHFS/SCHRAD[1]"
+      query: "*/CRISN20/CRISL1C{1-7}/CRCHFS/SCHRAD[1]"
 
     channelRadiance2:
-      query: "*/CRISN20/CRISL1C/CRCHFS/SCHRAD[2]"
+      query: "*/CRISN20/CRISL1C{1-7}/CRCHFS/SCHRAD[2]"
 
     # QualityMarker
     scanLevelQualityFlags:
       query: "*/NSQF"
 
     calibrationQualityFlags:
-      query: "*/BCFQFSQ/NCQF"
+      query: "*/BCFQFSQ{1-3}/NCQF"
 
     fieldOfViewQualityFlags:
-      query: "*/BCFQFSQ/NFQF"
+      query: "*/BCFQFSQ{1-3}/NFQF"
 
     geolocationQuality:
       query: "*/NGQI"
@@ -206,7 +206,7 @@ bufr:
 encoder:
   dimensions:
     - name: CrisBand
-      path: "*/BCFQFSQ"
+      path: "*/BCFQFSQ{1-3}"
     - name: Channel
       source: variables/sensorChannelNumberCrchn
       path: "*/CRCHN"
@@ -214,10 +214,10 @@ encoder:
       source: variables/sensorChannelNumberCrchnm
       path: "*/CRCHNM"
     - name: Crisl1c
-      path: "*/CRISN20/CRISL1C"
+      path: "*/CRISN20/CRISL1C{1-7}"
     - name: Crchfs
       source: variables/sensorChannelNumberCrchfs
-      path: "*/CRISN20/CRISL1C/CRCHFS"
+      path: "*/CRISN20/CRISL1C{1-7}/CRCHFS"
     - name: Gcrchn
       source: variables/sensorChannelNumberGcrchn
       path: "*/CRISN20/GCRCHN"

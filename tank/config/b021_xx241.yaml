@@ -62,13 +62,13 @@ bufr:
       query: "*/QGFQ"
 
     startChannel:
-      query: "*/IASIL1CB/STCH"
+      query: "*/IASIL1CB{1-10}/STCH"
 
     endChannel:
-      query: "*/IASIL1CB/ENCH"
+      query: "*/IASIL1CB{1-10}/ENCH"
 
     channelScaleFactor:
-      query: "*/IASIL1CB/CHSF"
+      query: "*/IASIL1CB{1-10}/CHSF"
 
     sensorChannelNumberIasichn:
       query: "*/IASICHN/CHNM"
@@ -80,32 +80,32 @@ bufr:
       query: "*/AVHCST"
 
     yAngularPositionOfCenterOfGravity:
-      query: "*/IASIL1CS/YAPCG"
+      query: "*/IASIL1CS{1-7}/YAPCG"
 
     zAngularPositionOfCenterOfGravity:
-      query: "*/IASIL1CS/ZAPCG"
+      query: "*/IASIL1CS{1-7}/ZAPCG"
 
     sensorChannelNumberAvhrchn:
-      query: "*/IASIL1CS/AVHRCHN/CHNM"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHNM"
 
     channelScaleFactor1:
-      query: "*/IASIL1CS/AVHRCHN/CHSF[1]"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHSF[1]"
 
     channelScaleFactor2:
-      query: "*/IASIL1CS/AVHRCHN/CHSF[2]"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHSF[2]"
 
     # ObsValue
     scaledIasiRadiance:
       query: "*/IASICHN/SCRA"
 
     cloudFree:
-      query: "*/IASIL1CS/FCPH"
+      query: "*/IASIL1CS{1-7}/FCPH"
 
     scaledMeanAvhrrRadiance:
-      query: "*/IASIL1CS/AVHRCHN/SMRA"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/SMRA"
 
     scaledStandardDeviationOfAvhrrRadiance:
-      query: "*/IASIL1CS/AVHRCHN/SSDR"
+      query: "*/IASIL1CS{1-7}/AVHRCHN/SSDR"
 
     # QualityMarker
     instrNoisePerfIndicatorSpectralRadiometric:
@@ -129,12 +129,12 @@ encoder:
       source: variables/sensorChannelNumberIasichn
       path: "*/IASICHN"
     - name: IasiBand
-      path: "*/IASIL1CB"
+      path: "*/IASIL1CB{1-10}"
     - name: AvhrrScene
-      path: "*/IASIL1CS"
+      path: "*/IASIL1CS{1-7}"
     - name: AvhrrChannel
       source: variables/sensorChannelNumberAvhrchn
-      path: "*/IASIL1CS/AVHRCHN"
+      path: "*/IASIL1CS{1-7}/AVHRCHN"
 
   globals:
     - name: "description"

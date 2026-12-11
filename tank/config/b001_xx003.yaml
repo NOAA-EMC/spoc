@@ -96,7 +96,7 @@ bufr:
       query: "*/MINU"
 
     timePeriodMinutesCtwnds:
-      query: "*/CTWNDS/TPMI"
+      query: "*/CTWNDS{1-12}/TPMI"
 
     rawReportString:
       query: "*/RAWRPT/RRSTG"
@@ -196,13 +196,13 @@ bufr:
       query: "*/WAVSQ2/HOWW"
 
     swellWaveDirection:
-      query: "*/WAVSQ3/DOSW"
+      query: "*/WAVSQ3{1-4}/DOSW"
 
     swellWavePeriod:
-      query: "*/WAVSQ3/POSW"
+      query: "*/WAVSQ3{1-4}/POSW"
 
     swellWaveHeight:
-      query: "*/WAVSQ3/HOSW"
+      query: "*/WAVSQ3{1-4}/HOSW"
 
     peakWindDirection:
       query: "*/PKWDDR"
@@ -211,10 +211,10 @@ bufr:
       query: "*/PKWDSP"
 
     continuousWindDirectionInDegrees:
-      query: "*/CTWNDS/WDRC"
+      query: "*/CTWNDS{1-12}/WDRC"
 
     continuousWindSpeedInMSec:
-      query: "*/CTWNDS/WDSC"
+      query: "*/CTWNDS{1-12}/WDSC"
 
     # QualityMarker
     correctedReportIndicator:
@@ -657,14 +657,14 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 12 elements
     - name: Ctwnds
-      path: "*/CTWNDS"
+      path: "*/CTWNDS{1-12}"
     - name: RawReportChunk
       path: "*/RAWRPT"
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: WaveSpectralBand
-      path: "*/WAVSQ3"
+      path: "*/WAVSQ3{1-4}"
 
   globals:
     - name: "description"
@@ -686,10 +686,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: Ctwnds,WaveSpectralBand
 
     - name: "bufrCategory"
       type: string

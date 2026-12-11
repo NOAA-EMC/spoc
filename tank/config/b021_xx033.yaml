@@ -94,16 +94,16 @@ bufr:
       query: "*/RAID[4]"
 
     sensorChannelNumber:
-      query: "*/ATNCHV/INCN"
+      query: "*/ATNCHV{1-15}/INCN"
 
     log10OfTemperatureRadianceCentralWavenumber:
-      query: "*/ATNCHV/LOGRCW"
+      query: "*/ATNCHV{1-15}/LOGRCW"
 
     bandwidthCorrectionCoefficient1ForAtovs:
-      query: "*/ATNCHV/BWCC1"
+      query: "*/ATNCHV{1-15}/BWCC1"
 
     bandwidthCorrectionCoefficient2ForAtovs:
-      query: "*/ATNCHV/BWCC2"
+      query: "*/ATNCHV{1-15}/BWCC2"
 
     softwareIdentification:
       query: "*/SWID"
@@ -140,7 +140,7 @@ bufr:
       query: "*/TMINST[4]"
 
     brightnessTemperature:
-      query: "*/ATNCHV/TMBRST"
+      query: "*/ATNCHV{1-15}/TMBRST"
 
     # QualityMarker
     scanLineStatusFlagsForAtovs:
@@ -153,15 +153,15 @@ bufr:
       query: "*/FOVQ"
 
     channelQualityFlagsForAtovs:
-      query: "*/ATNCHV/ACQF"
+      query: "*/ATNCHV{1-15}/ACQF"
 
     noiseEquivalentDeltaTemperatureNedtQuality:
-      query: "*/ATNCHV/NEDTQW"
+      query: "*/ATNCHV{1-15}/NEDTQW"
 
 encoder:
   dimensions:
     - name: Atnchv
-      path: "*/ATNCHV"
+      path: "*/ATNCHV{1-15}"
 
   globals:
     - name: "description"

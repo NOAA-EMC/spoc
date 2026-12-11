@@ -50,56 +50,56 @@ bufr:
       query: "*/HMSL"
 
     latitude2:
-      query: "*/PIXELS/CLATH"
+      query: "*/PIXELS{1-4}/CLATH"
 
     longitude2:
-      query: "*/PIXELS/CLONH"
+      query: "*/PIXELS{1-4}/CLONH"
 
     sensorScanPosition:
-      query: "*/PIXELS/FOVN"
+      query: "*/PIXELS{1-4}/FOVN"
 
     satelliteZenithAngle:
-      query: "*/PIXELS/GMIANG/SAZA"
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SAZA"
 
     sensorAzimuthAngle:
-      query: "*/PIXELS/GMIANG/BEARAZ"
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/BEARAZ"
 
     solarZenithAngle:
-      query: "*/PIXELS/GMIANG/SOZA"
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SOZA"
 
     solarAzimuthAngle:
-      query: "*/PIXELS/GMIANG/SOLAZI"
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SOLAZI"
 
     satelliteSunGlintAngle:
-      query: "*/PIXELS/GMIANG/SSGA"
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SSGA"
 
     sensorChannelNumberGmicht:
-      query: "*/PIXELS/GMICHT/CHNM"
+      query: "*/PIXELS{1-4}/GMICHT/CHNM"
 
     # ObsValue
     brightnessTemperature:
-      query: "*/PIXELS/GMICHT/TMBR"
+      query: "*/PIXELS{1-4}/GMICHT/TMBR"
 
     # QualityMarker
     v2BitIndicatorOfQuality:
-      query: "*/PIXELS/GMICHT/TPQC2"
+      query: "*/PIXELS{1-4}/GMICHT/TPQC2"
 
     radianceDataQualityFlags:
-      query: "*/PIXELS/GMICHT/VIIRSQ"
+      query: "*/PIXELS{1-4}/GMICHT/VIIRSQ"
 
 encoder:
   dimensions:
     - name: Channel
       source: variables/sensorChannelNumberChinfo
       path: "*/CHINFO"
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: Pixels
-      path: "*/PIXELS"
+      path: "*/PIXELS{1-4}"
     - name: Gmiang
-      path: "*/PIXELS/GMIANG"
+      path: "*/PIXELS{1-4}/GMIANG{1-2}"
     - name: Gmicht
       source: variables/sensorChannelNumberGmicht
-      path: "*/PIXELS/GMICHT"
+      path: "*/PIXELS{1-4}/GMICHT"
 
   globals:
     - name: "description"
@@ -121,10 +121,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "Pixels"
 
     - name: "satelliteVariable"
       type: string

@@ -80,31 +80,31 @@ bufr:
       query: "*/RDCM"
 
     sensorCentralFrequency:
-      query: "*/ALLSKYRC/SCCF"
+      query: "*/ALLSKYRC{1-10}/SCCF"
 
     sensorBandWidth:
-      query: "*/ALLSKYRC/SCBW"
+      query: "*/ALLSKYRC{1-10}/SCBW"
 
     meteorologicalFeature1:
-      query: "*/ALLSKYRC/METFET[1]"
+      query: "*/ALLSKYRC{1-10}/METFET[1]"
 
     meteorologicalFeature2:
-      query: "*/ALLSKYRC/METFET[2]"
+      query: "*/ALLSKYRC{1-10}/METFET[2]"
 
     meteorologicalFeature3:
-      query: "*/ALLSKYRC/METFET[3]"
+      query: "*/ALLSKYRC{1-10}/METFET[3]"
 
     verticalSignificanceSatellite1Allskyrc:
-      query: "*/ALLSKYRC/VSAT[1]"
+      query: "*/ALLSKYRC{1-10}/VSAT[1]"
 
     verticalSignificanceSatellite2Allskyrc:
-      query: "*/ALLSKYRC/VSAT[2]"
+      query: "*/ALLSKYRC{1-10}/VSAT[2]"
 
     verticalSignificanceSatellite3Allskyrc:
-      query: "*/ALLSKYRC/VSAT[3]"
+      query: "*/ALLSKYRC{1-10}/VSAT[3]"
 
     dataPresentIndicator:
-      query: "*/RPSEQ3/DPRI"
+      query: "*/RPSEQ3{1-174}/DPRI"
 
     generatingCenterLong1:
       query: "*/GCLONG[1]"
@@ -113,7 +113,7 @@ bufr:
       query: "*/GNAP[1]"
 
     qiWithoutForecast:
-      query: "*/RPSEQ4/PCCF"
+      query: "*/RPSEQ4{1-60}/PCCF"
 
     generatingCenterLong2:
       query: "*/GCLONG[2]"
@@ -144,36 +144,36 @@ bufr:
       query: "*/CLDMNT[4]"
 
     brightnessTemperature1:
-      query: "*/ALLSKYRC/TMBRST[1]"
+      query: "*/ALLSKYRC{1-10}/TMBRST[1]"
 
     brightnessTemperature2:
-      query: "*/ALLSKYRC/TMBRST[2]"
+      query: "*/ALLSKYRC{1-10}/TMBRST[2]"
 
     brightnessTemperature3:
-      query: "*/ALLSKYRC/TMBRST[3]"
+      query: "*/ALLSKYRC{1-10}/TMBRST[3]"
 
     brightnessTemperature4:
-      query: "*/ALLSKYRC/TMBRST[4]"
+      query: "*/ALLSKYRC{1-10}/TMBRST[4]"
 
     brightnessTemperature5:
-      query: "*/ALLSKYRC/TMBRST[5]"
+      query: "*/ALLSKYRC{1-10}/TMBRST[5]"
 
     brightnessTemperature6:
-      query: "*/ALLSKYRC/TMBRST[6]"
+      query: "*/ALLSKYRC{1-10}/TMBRST[6]"
 
     clearSkyStandardDeviation:
-      query: "*/RPSEQ9/SDTB"
+      query: "*/RPSEQ9{1-60}/SDTB"
 
 encoder:
   dimensions:
     - name: AllSkyRadiance
-      path: "*/ALLSKYRC"
+      path: "*/ALLSKYRC{1-10}"
     - name: Rpseq3
-      path: "*/RPSEQ3"
+      path: "*/RPSEQ3{1-174}"
     - name: Rpseq4
-      path: "*/RPSEQ4"
+      path: "*/RPSEQ4{1-60}"
     - name: Rpseq9
-      path: "*/RPSEQ9"
+      path: "*/RPSEQ9{1-60}"
 
   globals:
     - name: "description"

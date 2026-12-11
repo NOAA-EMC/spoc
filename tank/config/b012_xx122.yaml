@@ -47,13 +47,13 @@ bufr:
       query: "*/CTCN"
 
     beamIdentifier:
-      query: "*/ASCATSG0/BEAMI"
+      query: "*/ASCATSG0{1-3}/BEAMI"
 
     radarIncidenceAngle:
-      query: "*/ASCATSG0/RAIA"
+      query: "*/ASCATSG0{1-3}/RAIA"
 
     antennaAzimuthAngle:
-      query: "*/ASCATSG0/ANAZ"
+      query: "*/ASCATSG0{1-3}/ANAZ"
 
     softwareIdentification2:
       query: "*/SWID"
@@ -81,37 +81,37 @@ bufr:
       query: "*/BEAMC"
 
     backscatter:
-      query: "*/ASCATSG0/BKST"
+      query: "*/ASCATSG0{1-3}/BKST"
 
     radiometricResolutionNoiseValue:
-      query: "*/ASCATSG0/RARE"
+      query: "*/ASCATSG0{1-3}/RARE"
 
     ascatKpEstimateQuality:
-      query: "*/ASCATSG0/AKPEQ"
+      query: "*/ASCATSG0{1-3}/AKPEQ"
 
     ascatSigma0Usability:
-      query: "*/ASCATSG0/ASGU"
+      query: "*/ASCATSG0{1-3}/ASGU"
 
     ascatUseOfSyntheticData:
-      query: "*/ASCATSG0/AUSY"
+      query: "*/ASCATSG0{1-3}/AUSY"
 
     ascatSyntheticDataQuality:
-      query: "*/ASCATSG0/ASDQ"
+      query: "*/ASCATSG0{1-3}/ASDQ"
 
     ascatSatelliteOrbitAndAttitudeQuality:
-      query: "*/ASCATSG0/ASOAQ"
+      query: "*/ASCATSG0{1-3}/ASOAQ"
 
     ascatSolarArrayReflectionContamination:
-      query: "*/ASCATSG0/ASARC"
+      query: "*/ASCATSG0{1-3}/ASARC"
 
     ascatTelemetryPresenceAndQuality:
-      query: "*/ASCATSG0/ATPQ"
+      query: "*/ASCATSG0{1-3}/ATPQ"
 
     ascatExtrapolatedReferenceFunctionPresence:
-      query: "*/ASCATSG0/AERFP"
+      query: "*/ASCATSG0{1-3}/AERFP"
 
     ascatLandFraction:
-      query: "*/ASCATSG0/ALFR"
+      query: "*/ASCATSG0{1-3}/ALFR"
 
     surfaceSoilMoistureMs:
       query: "*/SSOM"
@@ -186,24 +186,24 @@ bufr:
       query: "*/ISWV"
 
     windSpeed:
-      query: "*/AMBIGWND/WS10"
+      query: "*/AMBIGWND{1-8}/WS10"
 
     windDirection:
-      query: "*/AMBIGWND/WD10"
+      query: "*/AMBIGWND{1-8}/WD10"
 
     backscatterDistance:
-      query: "*/AMBIGWND/BSCD"
+      query: "*/AMBIGWND{1-8}/BSCD"
 
     likelihoodComputedForSolution:
-      query: "*/AMBIGWND/LKCS"
+      query: "*/AMBIGWND{1-8}/LKCS"
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 8 elements
     - name: AmbiguousWind
-      path: "*/AMBIGWND"
+      path: "*/AMBIGWND{1-8}"
     - name: ScatterometerBeam
-      path: "*/ASCATSG0"
+      path: "*/ASCATSG0{1-3}"
 
   globals:
     - name: "description"
@@ -225,10 +225,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "AmbiguousWind"
 
     - name: "satelliteVariable"
       type: string

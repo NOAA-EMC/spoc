@@ -41,25 +41,25 @@ bufr:
       query: "*/SSMISCHN/CHNM"
 
     year:
-      query: "*/SATEPHEM/YEAR"
+      query: "*/SATEPHEM{1-3}/YEAR"
 
     month:
-      query: "*/SATEPHEM/MNTH"
+      query: "*/SATEPHEM{1-3}/MNTH"
 
     day:
-      query: "*/SATEPHEM/DAYS"
+      query: "*/SATEPHEM{1-3}/DAYS"
 
     timePeriodOrDisplacement:
-      query: "*/SATEPHEM/TPSE"
+      query: "*/SATEPHEM{1-3}/TPSE"
 
     latitudeCLATH:
-      query: "*/SATEPHEM/CLATH"
+      query: "*/SATEPHEM{1-3}/CLATH"
 
     longitudeCLONH:
-      query: "*/SATEPHEM/CLONH"
+      query: "*/SATEPHEM{1-3}/CLONH"
 
     stationElevation:
-      query: "*/SATEPHEM/SELV"
+      query: "*/SATEPHEM{1-3}/SELV"
 
     timeSignificance2:
       query: "*/TSIG[2]"
@@ -86,22 +86,22 @@ bufr:
       query: "*/SSID"
 
     multiplexorHousekeeping:
-      query: "*/MUHOSEQN/MUHO"
+      query: "*/MUHOSEQN{1-4}/MUHO"
 
     dimensionalSignificance:
       query: "*/DIMS"
 
     latitude2:
-      query: "*/SCLINGEO/CLAT"
+      query: "*/SCLINGEO{1-28}/CLAT"
 
     longitude2:
-      query: "*/SCLINGEO/CLON"
+      query: "*/SCLINGEO{1-28}/CLON"
 
     radarIncidenceAngle:
-      query: "*/SCLINGEO/RAIA"
+      query: "*/SCLINGEO{1-28}/RAIA"
 
     sensorAzimuthAngle:
-      query: "*/SCLINGEO/BEARAZ"
+      query: "*/SCLINGEO{1-28}/BEARAZ"
 
     # ObsValue
     brightnessTemperature:
@@ -114,21 +114,21 @@ bufr:
       query: "*/SSMISCHN/CTCA"
 
     warmLoadTemperature:
-      query: "*/WLTMSEQN/WLTM"
+      query: "*/WLTMSEQN{1-3}/WLTM"
 
 encoder:
   dimensions:
     - name: Muhoseqn
-      path: "*/MUHOSEQN"
+      path: "*/MUHOSEQN{1-4}"
     - name: Ephemeris
-      path: "*/SATEPHEM"
+      path: "*/SATEPHEM{1-3}"
     - name: Sclingeo
-      path: "*/SCLINGEO"
+      path: "*/SCLINGEO{1-28}"
     - name: Channel
       source: variables/sensorChannelNumber
       path: "*/SSMISCHN"
     - name: WarmLoadSensor
-      path: "*/WLTMSEQN"
+      path: "*/WLTMSEQN{1-3}"
 
   globals:
     - name: "description"

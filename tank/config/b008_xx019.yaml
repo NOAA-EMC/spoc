@@ -53,67 +53,67 @@ bufr:
       query: "*/SOLAZI"
 
     heightOfStation:
-      query: "*/OLPDTSQ/HMSL"
+      query: "*/OLPDTSQ{1-81}/HMSL"
 
     ozoneProfileComputationMethodOzdsq:
-      query: "*/OLPDTSQ/OZDSQ/OPCM"
+      query: "*/OLPDTSQ{1-81}/OZDSQ{1-2}/OPCM"
 
     ozoneProfileComputationMethodOlpdtsq:
-      query: "*/OLPDTSQ/OPCM"
+      query: "*/OLPDTSQ{1-81}/OPCM"
 
     decimalScaleOfFollowingValues1:
-      query: "*/OLPDTSQ/DSFTV[1]"
+      query: "*/OLPDTSQ{1-81}/DSFTV[1]"
 
     decimalScaleOfFollowingValues2:
-      query: "*/OLPDTSQ/DSFTV[2]"
+      query: "*/OLPDTSQ{1-81}/DSFTV[2]"
 
     qualityInfoForLog10OfNumberDensityOfOzone1:
-      query: "*/QMRKHSQ/QMLTNDO[1]"
+      query: "*/QMRKHSQ{1-81}/QMLTNDO[1]"
 
     qualityInfoForLog10OfNumberDensityOfOzone2:
-      query: "*/QMRKHSQ/QMLTNDO[2]"
+      query: "*/QMRKHSQ{1-81}/QMLTNDO[2]"
 
     qualityInfoForVolumetricMixingRatioSignficand:
-      query: "*/QMRKHSQ/QMMIXRV"
+      query: "*/QMRKHSQ{1-81}/QMMIXRV"
 
     firstOrderStatistics:
       query: "*/FOST"
 
     standardDeviationOfLog10OfNumberDensityOfOzone1:
-      query: "*/LPSDVALS/LTNDOSD[1]"
+      query: "*/LPSDVALS{1-81}/LTNDOSD[1]"
 
     standardDeviationOfLog10OfNumberDensityOfOzone2:
-      query: "*/LPSDVALS/LTNDOSD[2]"
+      query: "*/LPSDVALS{1-81}/LTNDOSD[2]"
 
     standardDeviationOfVolumetricMixingRatio:
-      query: "*/LPSDVALS/MIXRVSD"
+      query: "*/LPSDVALS{1-81}/MIXRVSD"
 
     # ObsValue
     airPressure:
-      query: "*/OLPDTSQ/PRES"
+      query: "*/OLPDTSQ{1-81}/PRES"
 
     log10OfNumberDensityOfAtmosphere:
-      query: "*/OLPDTSQ/LTNDA"
+      query: "*/OLPDTSQ{1-81}/LTNDA"
 
     airTemperature:
-      query: "*/OLPDTSQ/TMDBST"
+      query: "*/OLPDTSQ{1-81}/TMDBST"
 
     log10OfNumberDensityOfOzone:
-      query: "*/OLPDTSQ/OZDSQ/LTNDO"
+      query: "*/OLPDTSQ{1-81}/OZDSQ{1-2}/LTNDO"
 
     scaledSignificandOfVolumetricMixingRatio:
-      query: "*/OLPDTSQ/MIXRV"
+      query: "*/OLPDTSQ{1-81}/MIXRV"
 
 encoder:
   dimensions:
     - name: Lpsdvals
-      path: "*/LPSDVALS"
+      path: "*/LPSDVALS{1-81}"
     - name: Olpdtsq
-      path: "*/OLPDTSQ"
+      path: "*/OLPDTSQ{1-81}"
     - name: Ozdsq
-      path: "*/OLPDTSQ/OZDSQ"
+      path: "*/OLPDTSQ{1-81}/OZDSQ{1-2}"
     - name: Qmrkhsq
-      path: "*/QMRKHSQ"
+      path: "*/QMRKHSQ{1-81}"
 
   globals:
     - name: "description"

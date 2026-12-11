@@ -35,19 +35,19 @@ bufr:
       query: "*/CLAVR"
 
     sensorChannelNumber:
-      query: "*/AVCSEQ/INCN"
+      query: "*/AVCSEQ{1-5}/INCN"
 
     albedo:
-      query: "*/AVCSEQ/ALBD"
+      query: "*/AVCSEQ{1-5}/ALBD"
 
     # ObsValue
     brightnessTemperature:
-      query: "*/AVCSEQ/TMBR"
+      query: "*/AVCSEQ{1-5}/TMBR"
 
 encoder:
   dimensions:
     - name: AvhrrChannel
-      path: "*/AVCSEQ"
+      path: "*/AVCSEQ{1-5}"
 
   globals:
     - name: "description"

@@ -71,43 +71,43 @@ bufr:
       query: "*/VSAT[4]"
 
     pressure1:
-      query: "*/OZOPQLSQ/PRLC[1]"
+      query: "*/OZOPQLSQ{1-21}/PRLC[1]"
 
     pressure2:
-      query: "*/OZOPQLSQ/PRLC[2]"
+      query: "*/OZOPQLSQ{1-21}/PRLC[2]"
 
     timeSignificance1Ozopqlsq:
-      query: "*/OZOPQLSQ/TSIG[1]"
+      query: "*/OZOPQLSQ{1-21}/TSIG[1]"
 
     timeSignificance2Ozopqlsq:
-      query: "*/OZOPQLSQ/TSIG[2]"
+      query: "*/OZOPQLSQ{1-21}/TSIG[2]"
 
     qiWithoutForecastOzopqlsq:
-      query: "*/OZOPQLSQ/PCCF"
+      query: "*/OZOPQLSQ{1-21}/PCCF"
 
     matrixSignificance1:
-      query: "*/OZOPQLSQ/MTXSIG[1]"
+      query: "*/OZOPQLSQ{1-21}/MTXSIG[1]"
 
     linearCoefficient:
-      query: "*/OZOPQLSQ/LINCOFSQ/LINCOF"
+      query: "*/OZOPQLSQ{1-21}/LINCOFSQ{1-20}/LINCOF"
 
     matrixSignificance2:
-      query: "*/OZOPQLSQ/MTXSIG[2]"
+      query: "*/OZOPQLSQ{1-21}/MTXSIG[2]"
 
     atmosphericChemicalOrPhysicalConstituentType1:
       query: "*/ATCT[1]"
 
     pressureMixrvqsq:
-      query: "*/MIXRVQSQ/PRLC"
+      query: "*/MIXRVQSQ{1-15}/PRLC"
 
     decimalScaleOfFollowingValues1:
-      query: "*/MIXRVQSQ/DSFTV[1]"
+      query: "*/MIXRVQSQ{1-15}/DSFTV[1]"
 
     decimalScaleOfFollowingValues2:
-      query: "*/MIXRVQSQ/DSFTV[2]"
+      query: "*/MIXRVQSQ{1-15}/DSFTV[2]"
 
     qiWithoutForecastMixrvqsq:
-      query: "*/MIXRVQSQ/PCCF"
+      query: "*/MIXRVQSQ{1-15}/PCCF"
 
     atmosphericChemicalOrPhysicalConstituentType2:
       query: "*/ATCT[2]"
@@ -116,7 +116,7 @@ bufr:
       query: "*/SBUVPOQ"
 
     spectrographicWavelength:
-      query: "*/WAVCLDSQ/WAVL"
+      query: "*/WAVCLDSQ{1-8}/WAVL"
 
     # ObsValue
     airPressure:
@@ -135,16 +135,16 @@ bufr:
       query: "*/OZON[2]"
 
     ozoneLayer1:
-      query: "*/OZOPQLSQ/OZOP[1]"
+      query: "*/OZOPQLSQ{1-21}/OZOP[1]"
 
     ozoneLayer2:
-      query: "*/OZOPQLSQ/OZOP[2]"
+      query: "*/OZOPQLSQ{1-21}/OZOP[2]"
 
     scaledSignificandOfVolumetricMixingRatio:
-      query: "*/MIXRVQSQ/MIXRV"
+      query: "*/MIXRVQSQ{1-15}/MIXRV"
 
     cloudAmountWavcldsq:
-      query: "*/WAVCLDSQ/CLDMNT"
+      query: "*/WAVCLDSQ{1-8}/CLDMNT"
 
     # QualityMarker
     typeOfLimitRepresentedByFollowingValue:
@@ -153,13 +153,13 @@ bufr:
 encoder:
   dimensions:
     - name: Mixrvqsq
-      path: "*/MIXRVQSQ"
+      path: "*/MIXRVQSQ{1-15}"
     - name: Ozopqlsq
-      path: "*/OZOPQLSQ"
+      path: "*/OZOPQLSQ{1-21}"
     - name: Lincofsq
-      path: "*/OZOPQLSQ/LINCOFSQ"
+      path: "*/OZOPQLSQ{1-21}/LINCOFSQ{1-20}"
     - name: Wavcldsq
-      path: "*/WAVCLDSQ"
+      path: "*/WAVCLDSQ{1-8}"
 
   globals:
     - name: "description"

@@ -91,7 +91,7 @@ bufr:
       query: "*/DSST"
 
     sensorCentralFrequency:
-      query: "*/S3L2SEQ1/SCCF"
+      query: "*/S3L2SEQ1{1-2}/SCCF"
 
     heightOfStation1:
       query: "*/HMSL[1]"
@@ -193,49 +193,49 @@ bufr:
       query: "*/NOBS"
 
     year:
-      query: "*/S3L2SEQ2/YEAR"
+      query: "*/S3L2SEQ2{1-21}/YEAR"
 
     month:
-      query: "*/S3L2SEQ2/MNTH"
+      query: "*/S3L2SEQ2{1-21}/MNTH"
 
     day:
-      query: "*/S3L2SEQ2/DAYS"
+      query: "*/S3L2SEQ2{1-21}/DAYS"
 
     hour:
-      query: "*/S3L2SEQ2/HOUR"
+      query: "*/S3L2SEQ2{1-21}/HOUR"
 
     minute:
-      query: "*/S3L2SEQ2/MINU"
+      query: "*/S3L2SEQ2{1-21}/MINU"
 
     second:
-      query: "*/S3L2SEQ2/SECO"
+      query: "*/S3L2SEQ2{1-21}/SECO"
 
     secondWithinAMinuteMicrosecondAccuracyS3l2seq2:
-      query: "*/S3L2SEQ2/SECW"
+      query: "*/S3L2SEQ2{1-21}/SECW"
 
     latitude2:
-      query: "*/S3L2SEQ2/CLATH"
+      query: "*/S3L2SEQ2{1-21}/CLATH"
 
     longitude2:
-      query: "*/S3L2SEQ2/CLONH"
+      query: "*/S3L2SEQ2{1-21}/CLONH"
 
     remotelySensedSurfaceTypeS3l2seq2:
-      query: "*/S3L2SEQ2/RSST"
+      query: "*/S3L2SEQ2{1-21}/RSST"
 
     distanceToGateCenterS3l2seq2:
-      query: "*/S3L2SEQ2/DIST"
+      query: "*/S3L2SEQ2{1-21}/DIST"
 
     altimeterTrackingModeS3l2seq2:
-      query: "*/S3L2SEQ2/ATRM"
+      query: "*/S3L2SEQ2{1-21}/ATRM"
 
     ionosphericCorrectionFromModelOnSpecificBand:
-      query: "*/S3L2SEQ2/ICMSB"
+      query: "*/S3L2SEQ2{1-21}/ICMSB"
 
     specificBandNetInstrumentalCorrection:
-      query: "*/S3L2SEQ2/SBNIC"
+      query: "*/S3L2SEQ2{1-21}/SBNIC"
 
     bandSpecificAltimeterDataQualityFlag:
-      query: "*/S3L2SEQ2/BSADQF"
+      query: "*/S3L2SEQ2{1-21}/BSADQF"
 
     sequenceNumber:
       query: "*/SEQNUM"
@@ -269,13 +269,13 @@ bufr:
       query: "*/RDQF"
 
     brightnessTemperature:
-      query: "*/S3L2SEQ1/TMBRST"
+      query: "*/S3L2SEQ1{1-2}/TMBRST"
 
     clearSkyStandardDeviation:
-      query: "*/S3L2SEQ1/SDTB"
+      query: "*/S3L2SEQ1{1-2}/SDTB"
 
     radiometerBrightnessTemperatureInterpretationFlag:
-      query: "*/S3L2SEQ1/RBIF"
+      query: "*/S3L2SEQ1{1-2}/RBIF"
 
     windSpeedFromRadiometer:
       query: "*/WSPR"
@@ -506,55 +506,55 @@ bufr:
       query: "*/WCFR[2]"
 
     altitudeOfCogAboveReferenceEllipsoidS3l2seq2:
-      query: "*/S3L2SEQ2/ALRE"
+      query: "*/S3L2SEQ2{1-21}/ALRE"
 
     instantaneousAltitudeRateS3l2seq2:
-      query: "*/S3L2SEQ2/IALR"
+      query: "*/S3L2SEQ2{1-21}/IALR"
 
     peakiness:
-      query: "*/S3L2SEQ2/PEAK"
+      query: "*/S3L2SEQ2{1-21}/PEAK"
 
     meanSeaSurfaceHeightS3l2seq2:
-      query: "*/S3L2SEQ2/MSSH"
+      query: "*/S3L2SEQ2{1-21}/MSSH"
 
     interpolationFlagS3l2seq2:
-      query: "*/S3L2SEQ2/INTF"
+      query: "*/S3L2SEQ2{1-21}/INTF"
 
     seaSurfaceHeightAnomoly:
-      query: "*/S3L2SEQ2/SSHA"
+      query: "*/S3L2SEQ2{1-21}/SSHA"
 
     specificBandOceanRange:
-      query: "*/S3L2SEQ2/SBOCR"
+      query: "*/S3L2SEQ2{1-21}/SBOCR"
 
     ocogRange:
-      query: "*/S3L2SEQ2/GRAN"
+      query: "*/S3L2SEQ2{1-21}/GRAN"
 
     specificBandCorrectedOceanBackscatterCoefficient:
-      query: "*/S3L2SEQ2/COBC"
+      query: "*/S3L2SEQ2{1-21}/COBC"
 
     specificBandSignificantWaveHeight:
-      query: "*/S3L2SEQ2/SBSWH"
+      query: "*/S3L2SEQ2{1-21}/SBSWH"
 
     specificBandNetInstrumentCorrectionForSignficant:
-      query: "*/S3L2SEQ2/NISWH"
+      query: "*/S3L2SEQ2{1-21}/NISWH"
 
     correctedOcogBackscatterCoefficient:
-      query: "*/S3L2SEQ2/CGBC"
+      query: "*/S3L2SEQ2{1-21}/CGBC"
 
     specificBandNetInstrumentalCorrectionForAgc:
-      query: "*/S3L2SEQ2/NIAGC"
+      query: "*/S3L2SEQ2{1-21}/NIAGC"
 
     seaIceFreeboard:
-      query: "*/S3L2SEQ2/SIFB"
+      query: "*/S3L2SEQ2{1-21}/SIFB"
 
     seaIceFraction:
-      query: "*/S3L2SEQ2/SIFR"
+      query: "*/S3L2SEQ2{1-21}/SIFR"
 
     snowDensityLiquidWaterContent:
-      query: "*/S3L2SEQ2/SDEN"
+      query: "*/S3L2SEQ2{1-21}/SDEN"
 
     totalSnowDepth:
-      query: "*/S3L2SEQ2/TOSD"
+      query: "*/S3L2SEQ2{1-21}/TOSD"
 
     # QualityMarker
     bandSpecificOceanQualityFlag1:
@@ -567,7 +567,7 @@ bufr:
       query: "*/BSOQ[3]"
 
     bandSpecificOceanQualityFlag:
-      query: "*/S3L2SEQ2/BSOQ"
+      query: "*/S3L2SEQ2{1-21}/BSOQ"
 
     correctedReportIndicator:
       query: "*/CORN"
@@ -575,9 +575,9 @@ bufr:
 encoder:
   dimensions:
     - name: S3l2seq1
-      path: "*/S3L2SEQ1"
+      path: "*/S3L2SEQ1{1-2}"
     - name: S3l2seq2
-      path: "*/S3L2SEQ2"
+      path: "*/S3L2SEQ2{1-21}"
 
   globals:
     - name: "description"

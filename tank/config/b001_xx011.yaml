@@ -466,7 +466,7 @@ bufr:
       type: int
 
     timePeriodMinutesCtwnds:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: int
 
     rawReportString:
@@ -542,23 +542,23 @@ bufr:
       type: float
 
     swellWaveDirection:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWavePeriod:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWaveHeight:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: float
 
     continuousWindDirectionInDegrees:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: int
 
     continuousWindSpeedInMSec:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: float
 
     correctedReportIndicator:
@@ -593,16 +593,12 @@ encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: Ctwnds
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-12}"
     # Not in this tank: other tanks in this dataset have it
     - name: WaveSpectralBand
-      path: "*/ABSENT2"
+      path: "*/ABSENT2{1-4}"
 
   globals:
-    - name: "growableDimensions"
-      type: string
-      value: Ctwnds,WaveSpectralBand
-
     - name: "description"
       type: string
       value: "Message Type 001-011 Surface Marine Buoy (SHEF)"

@@ -54,13 +54,13 @@ bufr:
       query: "*/SELV"
 
     timePeriodHours:
-      query: "*/CNTOPCSQ/TPHR"
+      query: "*/CNTOPCSQ{1-4}/TPHR"
 
     timePeriodMinutes:
-      query: "*/CNTOPCSQ/TPMI"
+      query: "*/CNTOPCSQ{1-4}/TPMI"
 
     depthBelowLandSurface:
-      query: "*/MNSOMTSQ/DBLS"
+      query: "*/MNSOMTSQ{1-4}/DBLS"
 
     # ObsValue
     airTemperatureTMDB:
@@ -88,13 +88,13 @@ bufr:
       query: "*/MNREQVSQ/REQV"
 
     totalPrecipitation:
-      query: "*/CNTOPCSQ/TOPC"
+      query: "*/CNTOPCSQ{1-4}/TOPC"
 
     soilMoistureAvailability:
-      query: "*/MNSOMTSQ/WTNS"
+      query: "*/MNSOMTSQ{1-4}/WTNS"
 
     soilTemperature:
-      query: "*/MNSOMTSQ/STEMH"
+      query: "*/MNSOMTSQ{1-4}/STEMH"
 
     # QualityMarker
     fslQcDataMntmdbsq:
@@ -161,40 +161,40 @@ bufr:
       query: "*/MNREQVSQ/QCR"
 
     fslQcDataCntopcsq:
-      query: "*/CNTOPCSQ/QCD"
+      query: "*/CNTOPCSQ{1-4}/QCD"
 
     fslQcAppliedCntopcsq:
-      query: "*/CNTOPCSQ/QCA"
+      query: "*/CNTOPCSQ{1-4}/QCA"
 
     fslQcResultsCntopcsq:
-      query: "*/CNTOPCSQ/QCR"
+      query: "*/CNTOPCSQ{1-4}/QCR"
 
     fslQcData1:
-      query: "*/MNSOMTSQ/QCD[1]"
+      query: "*/MNSOMTSQ{1-4}/QCD[1]"
 
     fslQcApplied1:
-      query: "*/MNSOMTSQ/QCA[1]"
+      query: "*/MNSOMTSQ{1-4}/QCA[1]"
 
     fslQcResults1:
-      query: "*/MNSOMTSQ/QCR[1]"
+      query: "*/MNSOMTSQ{1-4}/QCR[1]"
 
     fslQcData2:
-      query: "*/MNSOMTSQ/QCD[2]"
+      query: "*/MNSOMTSQ{1-4}/QCD[2]"
 
     fslQcApplied2:
-      query: "*/MNSOMTSQ/QCA[2]"
+      query: "*/MNSOMTSQ{1-4}/QCA[2]"
 
     fslQcResults2:
-      query: "*/MNSOMTSQ/QCR[2]"
+      query: "*/MNSOMTSQ{1-4}/QCR[2]"
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: ContinuousPrecipitationPeriod
-      path: "*/CNTOPCSQ"
-    # Variable length: listed in the growableDimensions global
+      path: "*/CNTOPCSQ{1-4}"
+    # Variable length: read as the first 4 elements
     - name: SoilMoistureSensor
-      path: "*/MNSOMTSQ"
+      path: "*/MNSOMTSQ{1-4}"
 
   globals:
     - name: "description"
@@ -216,10 +216,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "true"
-
-    - name: "growableDimensions"
-      type: string
-      value: "ContinuousPrecipitationPeriod,SoilMoistureSensor"
 
     - name: "bufrCategory"
       type: string

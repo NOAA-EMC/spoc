@@ -456,11 +456,11 @@ bufr:
       type: int
 
     tidalElevWithRespectToChartTide2:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: float
 
     meteorologicalResidualTidalElevation:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: float
 
     tideStationAutomatedMeteorologicalDataCheck:
@@ -544,7 +544,7 @@ bufr:
       type: int
 
     timePeriodMinutesCtwnds:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-12}/ABSENT"
       type: int
 
     indicInclusionOmissionOfPrec:
@@ -608,23 +608,23 @@ bufr:
       type: float
 
     swellWaveDirection:
-      query: "*/ABSENT3/ABSENT"
+      query: "*/ABSENT3{1-4}/ABSENT"
       type: int
 
     swellWavePeriod:
-      query: "*/ABSENT3/ABSENT"
+      query: "*/ABSENT3{1-4}/ABSENT"
       type: int
 
     swellWaveHeight:
-      query: "*/ABSENT3/ABSENT"
+      query: "*/ABSENT3{1-4}/ABSENT"
       type: float
 
     continuousWindDirectionInDegrees:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-12}/ABSENT"
       type: int
 
     continuousWindSpeedInMSec:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-12}/ABSENT"
       type: float
 
     moisture:
@@ -639,19 +639,15 @@ encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: Tide2
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-12}"
     # Not in this tank: other tanks in this dataset have it
     - name: Ctwnds
-      path: "*/ABSENT2"
+      path: "*/ABSENT2{1-12}"
     # Not in this tank: other tanks in this dataset have it
     - name: WaveSpectralBand
-      path: "*/ABSENT3"
+      path: "*/ABSENT3{1-4}"
 
   globals:
-    - name: "growableDimensions"
-      type: string
-      value: Ctwnds,Tide2,WaveSpectralBand
-
     - name: "description"
       type: string
       value: "Message Type 001-012 Surface Tide Gauge Data (SHEF)"

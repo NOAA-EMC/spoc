@@ -74,10 +74,10 @@ bufr:
       query: "*/MTWSHF/WSHFTM"
 
     runwayIdentifier:
-      query: "*/MTRWVR/RWID"
+      query: "*/MTRWVR{1-8}/RWID"
 
     verticalSignificanceSurface:
-      query: "*/MTRCLD/VSSO"
+      query: "*/MTRCLD{1-14}/VSSO"
 
     rawReportString:
       query: "*/RAWRPT/RRSTG"
@@ -120,10 +120,10 @@ bufr:
       query: "*/TMDP"
 
     maximumTemperature:
-      query: "*/MTTPSQ/MXTM"
+      query: "*/MTTPSQ{1-4}/MXTM"
 
     minimumTemperature:
-      query: "*/MTTPSQ/MITM"
+      query: "*/MTTPSQ{1-4}/MITM"
 
     cityTemperature:
       query: "*/MTTPCT/CTTP"
@@ -153,25 +153,25 @@ bufr:
       query: "*/VTVI"
 
     firstRunwayVisualRange:
-      query: "*/MTRWVR/V1RIM"
+      query: "*/MTRWVR{1-8}/V1RIM"
 
     secondRunwayVisualRange:
-      query: "*/MTRWVR/V2RIM"
+      query: "*/MTRWVR{1-8}/V2RIM"
 
     runwayVisualRangeTendency:
-      query: "*/MTRWVR/RWYT"
+      query: "*/MTRWVR{1-8}/RWYT"
 
     presentWeather:
-      query: "*/MTRPRW/PRWE"
+      query: "*/MTRPRW{1-6}/PRWE"
 
     cloudAmount:
-      query: "*/MTRCLD/CLAM"
+      query: "*/MTRCLD{1-14}/CLAM"
 
     cloudType:
-      query: "*/MTRCLD/CLTP"
+      query: "*/MTRCLD{1-14}/CLTP"
 
     heightbasecloud:
-      query: "*/MTRCLD/HOCB"
+      query: "*/MTRCLD{1-14}/HOCB"
 
     totalPrecipitationPast1Hour:
       query: "*/TP01"
@@ -227,18 +227,18 @@ bufr:
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 14 elements
     - name: Mtrcld
-      path: "*/MTRCLD"
-    # Variable length: listed in the growableDimensions global
+      path: "*/MTRCLD{1-14}"
+    # Variable length: read as the first 6 elements
     - name: Mtrprw
-      path: "*/MTRPRW"
-    # Variable length: listed in the growableDimensions global
+      path: "*/MTRPRW{1-6}"
+    # Variable length: read as the first 8 elements
     - name: Mtrwvr
-      path: "*/MTRWVR"
-    # Variable length: listed in the growableDimensions global
+      path: "*/MTRWVR{1-8}"
+    # Variable length: read as the first 4 elements
     - name: Mttpsq
-      path: "*/MTTPSQ"
+      path: "*/MTTPSQ{1-4}"
     - name: RawReportChunk
       path: "*/RAWRPT"
 
@@ -262,10 +262,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: "Mtrcld,Mtrprw,Mtrwvr,Mttpsq"
 
     - name: "bufrCategory"
       type: string

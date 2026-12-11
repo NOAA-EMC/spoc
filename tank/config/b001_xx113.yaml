@@ -87,7 +87,7 @@ bufr:
       query: "*/VSSO"
 
     verticalSignificanceSurfaceCloudsq1:
-      query: "*/CLOUDSQ1/VSSO"
+      query: "*/CLOUDSQ1{1-4}/VSSO"
 
     verticalSignificanceSurface2:
       query: "*/VSSO"
@@ -108,7 +108,7 @@ bufr:
       query: "*/HSALG"
 
     timePeriodHoursBsypcp2:
-      query: "*/BSYPCP2/TPHR"
+      query: "*/BSYPCP2{1-2}/TPHR"
 
     heightOfSensorAboveGround6:
       query: "*/HSALG"
@@ -147,7 +147,7 @@ bufr:
       query: "*/TSIG[2]"
 
     timePeriodMinutesBsywnd2:
-      query: "*/BSYWND2/TPMI"
+      query: "*/BSYWND2{1-2}/TPMI"
 
     sequenceNumber:
       query: "*/SEQNUM"
@@ -217,13 +217,13 @@ bufr:
       query: "*/CLTP[3]"
 
     cloudAmountCloudsq1:
-      query: "*/CLOUDSQ1/CLAM"
+      query: "*/CLOUDSQ1{1-4}/CLAM"
 
     cloudType:
-      query: "*/CLOUDSQ1/CLTP"
+      query: "*/CLOUDSQ1{1-4}/CLTP"
 
     heightbasecloudCloudsq1:
-      query: "*/CLOUDSQ1/HOCB"
+      query: "*/CLOUDSQ1{1-4}/HOCB"
 
     iceDepositThickness:
       query: "*/IDTH"
@@ -271,13 +271,13 @@ bufr:
       query: "*/HOWW"
 
     swellWaveDirectionDphgtswv:
-      query: "*/DPHGTSWV/DOSW"
+      query: "*/DPHGTSWV{1-2}/DOSW"
 
     swellWavePeriodDphgtswv:
-      query: "*/DPHGTSWV/POSW"
+      query: "*/DPHGTSWV{1-2}/POSW"
 
     swellWaveHeightDphgtswv:
-      query: "*/DPHGTSWV/HOSW"
+      query: "*/DPHGTSWV{1-2}/HOSW"
 
     presentWeather:
       query: "*/PRWE"
@@ -289,7 +289,7 @@ bufr:
       query: "*/PSW2"
 
     totalPrecipitationPrecipitationPeriod:
-      query: "*/BSYPCP2/TOPC"
+      query: "*/BSYPCP2{1-2}/TOPC"
 
     maximumTemperature:
       query: "*/MXTM"
@@ -304,10 +304,10 @@ bufr:
       query: "*/WSPD"
 
     maximumWindGustDirection:
-      query: "*/BSYWND2/MXGD"
+      query: "*/BSYWND2{1-2}/MXGD"
 
     maximumWindGustSpeedWindPeriod:
-      query: "*/BSYWND2/MXGS"
+      query: "*/BSYWND2{1-2}/MXGS"
 
     # QualityMarker
     pressure:
@@ -346,7 +346,7 @@ bufr:
       type: int
 
     verticalSignificanceSurfaceCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     trueDirectionOfShipDuringPast3Hours:
@@ -398,27 +398,27 @@ bufr:
       type: int
 
     cloudAmountCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     cloudTypeCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     heightbasecloudCloudLayer:
-      query: "*/ABSENT1/ABSENT"
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     swellWaveDirection:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWavePeriod:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
     swellWaveHeight:
-      query: "*/ABSENT2/ABSENT"
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: float
 
     verticalVisibility:
@@ -433,19 +433,19 @@ encoder:
   dimensions:
     # Not in this tank: other tanks in this dataset have it
     - name: CloudLayer
-      path: "*/ABSENT1"
+      path: "*/ABSENT1{1-14}"
     # Not in this tank: other tanks in this dataset have it
     - name: WaveSpectralBand
-      path: "*/ABSENT2"
+      path: "*/ABSENT2{1-4}"
     - name: PrecipitationPeriod
-      path: "*/BSYPCP2"
+      path: "*/BSYPCP2{1-2}"
     - name: WindPeriod
-      path: "*/BSYWND2"
-    # Variable length: listed in the growableDimensions global
+      path: "*/BSYWND2{1-2}"
+    # Variable length: read as the first 4 elements
     - name: CloudLayer2
-      path: "*/CLOUDSQ1"
+      path: "*/CLOUDSQ1{1-4}"
     - name: Dphgtswv
-      path: "*/DPHGTSWV"
+      path: "*/DPHGTSWV{1-2}"
 
   globals:
     - name: "description"
@@ -467,10 +467,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "false"
-
-    - name: "growableDimensions"
-      type: string
-      value: CloudLayer,CloudLayer2,Dphgtswv,PrecipitationPeriod,WaveSpectralBand,WindPeriod
 
     - name: "bufrCategory"
       type: string

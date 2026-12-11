@@ -45,10 +45,10 @@ bufr:
       query: "*/SELV"
 
     timePeriodHoursSnswemsq:
-      query: "*/SNSWEMSQ/TPHR"
+      query: "*/SNSWEMSQ{1-4}/TPHR"
 
     timePeriodHoursMndofssq:
-      query: "*/MNDOFSSQ/TPHR"
+      query: "*/MNDOFSSQ{1-4}/TPHR"
 
     # ObsValue
     snowReportRemarks:
@@ -58,10 +58,10 @@ bufr:
       query: "*/MNTOSDSQ/TOSD"
 
     snowWaterEquivalent:
-      query: "*/SNSWEMSQ/SWEM"
+      query: "*/SNSWEMSQ{1-4}/SWEM"
 
     depthOfFreshSnow:
-      query: "*/MNDOFSSQ/DOFS"
+      query: "*/MNDOFSSQ{1-4}/DOFS"
 
     # QualityMarker
     fslQcDataMntosdsq:
@@ -74,31 +74,31 @@ bufr:
       query: "*/MNTOSDSQ/QCR"
 
     fslQcDataSnswemsq:
-      query: "*/SNSWEMSQ/QCD"
+      query: "*/SNSWEMSQ{1-4}/QCD"
 
     fslQcAppliedSnswemsq:
-      query: "*/SNSWEMSQ/QCA"
+      query: "*/SNSWEMSQ{1-4}/QCA"
 
     fslQcResultsSnswemsq:
-      query: "*/SNSWEMSQ/QCR"
+      query: "*/SNSWEMSQ{1-4}/QCR"
 
     fslQcDataMndofssq:
-      query: "*/MNDOFSSQ/QCD"
+      query: "*/MNDOFSSQ{1-4}/QCD"
 
     fslQcAppliedMndofssq:
-      query: "*/MNDOFSSQ/QCA"
+      query: "*/MNDOFSSQ{1-4}/QCA"
 
     fslQcResultsMndofssq:
-      query: "*/MNDOFSSQ/QCR"
+      query: "*/MNDOFSSQ{1-4}/QCR"
 
 encoder:
   dimensions:
-    # Variable length: listed in the growableDimensions global
+    # Variable length: read as the first 4 elements
     - name: FreshSnowPeriod
-      path: "*/MNDOFSSQ"
-    # Variable length: listed in the growableDimensions global
+      path: "*/MNDOFSSQ{1-4}"
+    # Variable length: read as the first 4 elements
     - name: Snswemsq
-      path: "*/SNSWEMSQ"
+      path: "*/SNSWEMSQ{1-4}"
 
   globals:
     - name: "description"
@@ -120,10 +120,6 @@ encoder:
     - name: "restricted"
       type: string
       value: "true"
-
-    - name: "growableDimensions"
-      type: string
-      value: "FreshSnowPeriod,Snswemsq"
 
     - name: "bufrCategory"
       type: string
