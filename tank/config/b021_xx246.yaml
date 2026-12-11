@@ -50,66 +50,56 @@ bufr:
       query: "*/HMSL"
 
     latitude2:
-      query: "*/PIXELS{1}/CLATH"
+      query: "*/PIXELS{1-4}/CLATH"
 
     longitude2:
-      query: "*/PIXELS{1}/CLONH"
+      query: "*/PIXELS{1-4}/CLONH"
 
     sensorScanPosition:
-      query: "*/PIXELS{1}/FOVN"
+      query: "*/PIXELS{1-4}/FOVN"
 
-    satelliteZenithAngle1:
-      query: "*/PIXELS{1}/GMIANG{1}/SAZA"
+    satelliteZenithAngle:
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SAZA"
 
-    satelliteZenithAngle2:
-      query: "*/PIXELS{1}/GMIANG{2}/SAZA"
+    sensorAzimuthAngle:
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/BEARAZ"
 
-    sensorAzimuthAngle1:
-      query: "*/PIXELS{1}/GMIANG{1}/BEARAZ"
+    solarZenithAngle:
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SOZA"
 
-    sensorAzimuthAngle2:
-      query: "*/PIXELS{1}/GMIANG{2}/BEARAZ"
+    solarAzimuthAngle:
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SOLAZI"
 
-    solarZenithAngle1:
-      query: "*/PIXELS{1}/GMIANG{1}/SOZA"
-
-    solarZenithAngle2:
-      query: "*/PIXELS{1}/GMIANG{2}/SOZA"
-
-    solarAzimuthAngle1:
-      query: "*/PIXELS{1}/GMIANG{1}/SOLAZI"
-
-    solarAzimuthAngle2:
-      query: "*/PIXELS{1}/GMIANG{2}/SOLAZI"
-
-    satelliteSunGlintAngle1:
-      query: "*/PIXELS{1}/GMIANG{1}/SSGA"
-
-    satelliteSunGlintAngle2:
-      query: "*/PIXELS{1}/GMIANG{2}/SSGA"
+    satelliteSunGlintAngle:
+      query: "*/PIXELS{1-4}/GMIANG{1-2}/SSGA"
 
     sensorChannelNumberGmicht:
-      query: "*/PIXELS{1}/GMICHT/CHNM"
+      query: "*/PIXELS{1-4}/GMICHT/CHNM"
 
     # ObsValue
     brightnessTemperature:
-      query: "*/PIXELS{1}/GMICHT/TMBR"
+      query: "*/PIXELS{1-4}/GMICHT/TMBR"
 
     # QualityMarker
     v2BitIndicatorOfQuality:
-      query: "*/PIXELS{1}/GMICHT/TPQC2"
+      query: "*/PIXELS{1-4}/GMICHT/TPQC2"
 
     radianceDataQualityFlags:
-      query: "*/PIXELS{1}/GMICHT/VIIRSQ"
+      query: "*/PIXELS{1-4}/GMICHT/VIIRSQ"
 
 encoder:
   dimensions:
     - name: Channel
       source: variables/sensorChannelNumberChinfo
       path: "*/CHINFO"
+    # Variable length: read as the first 4 elements
+    - name: Pixels
+      path: "*/PIXELS{1-4}"
+    - name: Gmiang
+      path: "*/PIXELS{1-4}/GMIANG{1-2}"
     - name: Gmicht
       source: variables/sensorChannelNumberGmicht
-      path: "*/PIXELS{1}/GMICHT"
+      path: "*/PIXELS{1-4}/GMICHT"
 
   globals:
     - name: "description"
@@ -228,79 +218,41 @@ encoder:
 
     - name: "MetaData/latitude2"
       source: variables/latitude2
-      chunks: [1000000]
       longName: "Latitude (HIGH ACCURACY)"
       units: "degree"
 
     - name: "MetaData/longitude2"
       source: variables/longitude2
-      chunks: [1000000]
       longName: "Longitude (HIGH ACCURACY)"
       units: "degree"
 
     - name: "MetaData/sensorScanPosition"
       source: variables/sensorScanPosition
-      chunks: [1000000]
       longName: "Field Of View Number"
 
-    - name: "MetaData/satelliteZenithAngle1"
-      source: variables/satelliteZenithAngle1
-      chunks: [1000000]
-      longName: "Satellite Zenith Angle (1)"
+    - name: "MetaData/satelliteZenithAngle"
+      source: variables/satelliteZenithAngle
+      longName: "Satellite Zenith Angle"
       units: "degree"
 
-    - name: "MetaData/satelliteZenithAngle2"
-      source: variables/satelliteZenithAngle2
-      chunks: [1000000]
-      longName: "Satellite Zenith Angle (2)"
+    - name: "MetaData/sensorAzimuthAngle"
+      source: variables/sensorAzimuthAngle
+      longName: "Bearing Or Azimuth"
       units: "degree"
 
-    - name: "MetaData/sensorAzimuthAngle1"
-      source: variables/sensorAzimuthAngle1
-      chunks: [1000000]
-      longName: "Bearing Or Azimuth (1)"
+    - name: "MetaData/solarZenithAngle"
+      source: variables/solarZenithAngle
+      longName: "Solar Zenith Angle"
       units: "degree"
 
-    - name: "MetaData/sensorAzimuthAngle2"
-      source: variables/sensorAzimuthAngle2
-      chunks: [1000000]
-      longName: "Bearing Or Azimuth (2)"
+    - name: "MetaData/solarAzimuthAngle"
+      source: variables/solarAzimuthAngle
+      longName: "Solar Azimuth"
       units: "degree"
 
-    - name: "MetaData/solarZenithAngle1"
-      source: variables/solarZenithAngle1
-      chunks: [1000000]
-      longName: "Solar Zenith Angle (1)"
-      units: "degree"
-
-    - name: "MetaData/solarZenithAngle2"
-      source: variables/solarZenithAngle2
-      chunks: [1000000]
-      longName: "Solar Zenith Angle (2)"
-      units: "degree"
-
-    - name: "MetaData/solarAzimuthAngle1"
-      source: variables/solarAzimuthAngle1
-      chunks: [1000000]
-      longName: "Solar Azimuth (1)"
-      units: "degree"
-
-    - name: "MetaData/solarAzimuthAngle2"
-      source: variables/solarAzimuthAngle2
-      chunks: [1000000]
-      longName: "Solar Azimuth (2)"
-      units: "degree"
-
-    - name: "MetaData/satelliteSunGlintAngle1"
-      source: variables/satelliteSunGlintAngle1
-      chunks: [1000000]
-      longName: "SATELLITE-SUN Glint Angle (1)"
-      units: "degree"
-
-    - name: "MetaData/satelliteSunGlintAngle2"
-      source: variables/satelliteSunGlintAngle2
-      chunks: [1000000]
-      longName: "SATELLITE-SUN Glint Angle (2)"
+    - name: "MetaData/satelliteSunGlintAngle"
+      source: variables/satelliteSunGlintAngle
+      longName: "SATELLITE-SUN Glint Angle"
       units: "degree"
 
     - name: "MetaData/sensorChannelNumberGmicht"

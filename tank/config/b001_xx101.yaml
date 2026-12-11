@@ -86,11 +86,8 @@ bufr:
     verticalSignificanceSurface:
       query: "*/VSSO"
 
-    verticalSignificanceSurfaceCloudsq11:
-      query: "*/CLOUDSQ1{1}/VSSO"
-
-    verticalSignificanceSurfaceCloudsq12:
-      query: "*/CLOUDSQ1{2}/VSSO"
+    verticalSignificanceSurfaceCloudsq1:
+      query: "*/CLOUDSQ1{1-4}/VSSO"
 
     verticalSignificanceSurface2:
       query: "*/VSSO"
@@ -110,11 +107,8 @@ bufr:
     heightOfSensorAboveGround5:
       query: "*/HSALG"
 
-    timePeriodHoursBsypcp21:
-      query: "*/BSYPCP2{1}/TPHR"
-
-    timePeriodHoursBsypcp22:
-      query: "*/BSYPCP2{2}/TPHR"
+    timePeriodHoursBsypcp2:
+      query: "*/BSYPCP2{1-2}/TPHR"
 
     heightOfSensorAboveGround6:
       query: "*/HSALG"
@@ -152,11 +146,8 @@ bufr:
     timeSignificance2:
       query: "*/TSIG[2]"
 
-    timePeriodMinutesBsywnd21:
-      query: "*/BSYWND2{1}/TPMI"
-
-    timePeriodMinutesBsywnd22:
-      query: "*/BSYWND2{2}/TPMI"
+    timePeriodMinutesBsywnd2:
+      query: "*/BSYWND2{1-2}/TPMI"
 
     sequenceNumber:
       query: "*/SEQNUM"
@@ -231,23 +222,14 @@ bufr:
     cloudType3:
       query: "*/CLTP[3]"
 
-    cloudAmountCloudsq11:
-      query: "*/CLOUDSQ1{1}/CLAM"
+    cloudAmountCloudsq1:
+      query: "*/CLOUDSQ1{1-4}/CLAM"
 
-    cloudAmountCloudsq12:
-      query: "*/CLOUDSQ1{2}/CLAM"
+    cloudType:
+      query: "*/CLOUDSQ1{1-4}/CLTP"
 
-    cloudType1_2:
-      query: "*/CLOUDSQ1{1}/CLTP"
-
-    cloudType2_2:
-      query: "*/CLOUDSQ1{2}/CLTP"
-
-    heightbasecloudCloudsq11:
-      query: "*/CLOUDSQ1{1}/HOCB"
-
-    heightbasecloudCloudsq12:
-      query: "*/CLOUDSQ1{2}/HOCB"
+    heightbasecloudCloudsq1:
+      query: "*/CLOUDSQ1{1-4}/HOCB"
 
     iceDepositThickness:
       query: "*/IDTH"
@@ -294,23 +276,14 @@ bufr:
     windWaveHeight:
       query: "*/HOWW"
 
-    swellWaveDirection1:
-      query: "*/DPHGTSWV{1}/DOSW"
+    swellWaveDirectionDphgtswv:
+      query: "*/DPHGTSWV{1-2}/DOSW"
 
-    swellWaveDirection2:
-      query: "*/DPHGTSWV{2}/DOSW"
+    swellWavePeriodDphgtswv:
+      query: "*/DPHGTSWV{1-2}/POSW"
 
-    swellWavePeriod1:
-      query: "*/DPHGTSWV{1}/POSW"
-
-    swellWavePeriod2:
-      query: "*/DPHGTSWV{2}/POSW"
-
-    swellWaveHeight1:
-      query: "*/DPHGTSWV{1}/HOSW"
-
-    swellWaveHeight2:
-      query: "*/DPHGTSWV{2}/HOSW"
+    swellWaveHeightDphgtswv:
+      query: "*/DPHGTSWV{1-2}/HOSW"
 
     presentWeather:
       query: "*/PRWE"
@@ -321,11 +294,8 @@ bufr:
     pastWeather2:
       query: "*/PSW2"
 
-    totalPrecipitation1:
-      query: "*/BSYPCP2{1}/TOPC"
-
-    totalPrecipitation2:
-      query: "*/BSYPCP2{2}/TOPC"
+    totalPrecipitationPrecipitationPeriod:
+      query: "*/BSYPCP2{1-2}/TOPC"
 
     maximumTemperature:
       query: "*/MXTM"
@@ -339,17 +309,11 @@ bufr:
     windSpeed:
       query: "*/WSPD"
 
-    maximumWindGustDirection1:
-      query: "*/BSYWND2{1}/MXGD"
+    maximumWindGustDirection:
+      query: "*/BSYWND2{1-2}/MXGD"
 
-    maximumWindGustDirection2:
-      query: "*/BSYWND2{2}/MXGD"
-
-    maximumWindGustSpeed1:
-      query: "*/BSYWND2{1}/MXGS"
-
-    maximumWindGustSpeed2:
-      query: "*/BSYWND2{2}/MXGS"
+    maximumWindGustSpeedWindPeriod:
+      query: "*/BSYWND2{1-2}/MXGS"
 
     # QualityMarker
     pressure:
@@ -387,56 +351,8 @@ bufr:
       query: "*/ABSENT"
       type: int
 
-    verticalSignificanceSurface1:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface3:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface4:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface5:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface6:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface7:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface8:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface9:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface10:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface11:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface12:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface13:
-      query: "*/ABSENT"
-      type: int
-
-    verticalSignificanceSurface14:
-      query: "*/ABSENT"
+    verticalSignificanceSurfaceCloudLayer:
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
     trueDirectionOfShipDuringPast3Hours:
@@ -487,184 +403,28 @@ bufr:
       query: "*/ABSENT"
       type: int
 
-    cloudAmount1:
-      query: "*/ABSENT"
+    cloudAmountCloudLayer:
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
-    cloudAmount2:
-      query: "*/ABSENT"
+    cloudTypeCloudLayer:
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
-    cloudAmount3:
-      query: "*/ABSENT"
+    heightbasecloudCloudLayer:
+      query: "*/ABSENT1{1-14}/ABSENT"
       type: int
 
-    cloudAmount4:
-      query: "*/ABSENT"
+    swellWaveDirection:
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
-    cloudAmount5:
-      query: "*/ABSENT"
+    swellWavePeriod:
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: int
 
-    cloudAmount6:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount7:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount8:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount9:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount10:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount11:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount12:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount13:
-      query: "*/ABSENT"
-      type: int
-
-    cloudAmount14:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType4:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType5:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType6:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType7:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType8:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType9:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType10:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType11:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType12:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType13:
-      query: "*/ABSENT"
-      type: int
-
-    cloudType14:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud1:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud2:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud3:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud4:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud5:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud6:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud7:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud8:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud9:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud10:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud11:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud12:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud13:
-      query: "*/ABSENT"
-      type: int
-
-    heightbasecloud14:
-      query: "*/ABSENT"
-      type: int
-
-    swellWaveDirection3:
-      query: "*/ABSENT"
-      type: int
-
-    swellWaveDirection4:
-      query: "*/ABSENT"
-      type: int
-
-    swellWavePeriod3:
-      query: "*/ABSENT"
-      type: int
-
-    swellWavePeriod4:
-      query: "*/ABSENT"
-      type: int
-
-    swellWaveHeight3:
-      query: "*/ABSENT"
-      type: float
-
-    swellWaveHeight4:
-      query: "*/ABSENT"
+    swellWaveHeight:
+      query: "*/ABSENT2{1-4}/ABSENT"
       type: float
 
     verticalVisibility:
@@ -676,6 +436,23 @@ bufr:
       type: int
 
 encoder:
+  dimensions:
+    # Not in this tank: other tanks in this dataset have it
+    - name: CloudLayer
+      path: "*/ABSENT1{1-14}"
+    # Not in this tank: other tanks in this dataset have it
+    - name: WaveSpectralBand
+      path: "*/ABSENT2{1-4}"
+    - name: PrecipitationPeriod
+      path: "*/BSYPCP2{1-2}"
+    - name: WindPeriod
+      path: "*/BSYWND2{1-2}"
+    # Variable length: read as the first 4 elements
+    - name: CloudLayer2
+      path: "*/CLOUDSQ1{1-4}"
+    - name: Dphgtswv
+      path: "*/DPHGTSWV{1-2}"
+
   globals:
     - name: "description"
       type: string
@@ -855,15 +632,9 @@ encoder:
       chunks: [1000000]
       longName: "Vertical Significance (SFC OBSERVATION)"
 
-    - name: "MetaData/verticalSignificanceSurfaceCloudsq11"
-      source: variables/verticalSignificanceSurfaceCloudsq11
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (1)"
-
-    - name: "MetaData/verticalSignificanceSurfaceCloudsq12"
-      source: variables/verticalSignificanceSurfaceCloudsq12
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (2)"
+    - name: "MetaData/verticalSignificanceSurfaceCloudsq1"
+      source: variables/verticalSignificanceSurfaceCloudsq1
+      longName: "Vertical Significance (SFC OBSERVATION)"
 
     - name: "MetaData/verticalSignificanceSurface2"
       source: variables/verticalSignificanceSurface2
@@ -899,16 +670,9 @@ encoder:
       longName: "Height of sensor above local ground (or deck of marine"
       units: "m"
 
-    - name: "MetaData/timePeriodHoursBsypcp21"
-      source: variables/timePeriodHoursBsypcp21
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
-      units: "h"
-
-    - name: "MetaData/timePeriodHoursBsypcp22"
-      source: variables/timePeriodHoursBsypcp22
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
+    - name: "MetaData/timePeriodHoursBsypcp2"
+      source: variables/timePeriodHoursBsypcp2
+      longName: "Time Period Or Displacement"
       units: "h"
 
     - name: "MetaData/heightOfSensorAboveGround6"
@@ -980,16 +744,9 @@ encoder:
       chunks: [1000000]
       longName: "Time Significance"
 
-    - name: "MetaData/timePeriodMinutesBsywnd21"
-      source: variables/timePeriodMinutesBsywnd21
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutesBsywnd22"
-      source: variables/timePeriodMinutesBsywnd22
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
+    - name: "MetaData/timePeriodMinutesBsywnd2"
+      source: variables/timePeriodMinutesBsywnd2
+      longName: "Time Period Or Displacement"
       units: "min"
 
     - name: "MetaData/sequenceNumber"
@@ -1125,36 +882,17 @@ encoder:
       chunks: [1000000]
       longName: "Cloud Type"
 
-    - name: "ObsValue/cloudAmountCloudsq11"
-      source: variables/cloudAmountCloudsq11
-      chunks: [1000000]
-      longName: "Cloud Amount (1)"
+    - name: "ObsValue/cloudAmountCloudsq1"
+      source: variables/cloudAmountCloudsq1
+      longName: "Cloud Amount"
 
-    - name: "ObsValue/cloudAmountCloudsq12"
-      source: variables/cloudAmountCloudsq12
-      chunks: [1000000]
-      longName: "Cloud Amount (2)"
+    - name: "ObsValue/cloudType"
+      source: variables/cloudType
+      longName: "Cloud Type"
 
-    - name: "ObsValue/cloudType1_2"
-      source: variables/cloudType1_2
-      chunks: [1000000]
-      longName: "Cloud Type (1)"
-
-    - name: "ObsValue/cloudType2_2"
-      source: variables/cloudType2_2
-      chunks: [1000000]
-      longName: "Cloud Type (2)"
-
-    - name: "ObsValue/heightbasecloudCloudsq11"
-      source: variables/heightbasecloudCloudsq11
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (1)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloudCloudsq12"
-      source: variables/heightbasecloudCloudsq12
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (2)"
+    - name: "ObsValue/heightbasecloudCloudsq1"
+      source: variables/heightbasecloudCloudsq1
+      longName: "Height Of Base Of Cloud"
       units: "m"
 
     - name: "ObsValue/iceDepositThickness"
@@ -1241,40 +979,19 @@ encoder:
       longName: "Height Of Wind Waves"
       units: "m"
 
-    - name: "ObsValue/swellWaveDirection1"
-      source: variables/swellWaveDirection1
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (1)"
+    - name: "ObsValue/swellWaveDirectionDphgtswv"
+      source: variables/swellWaveDirectionDphgtswv
+      longName: "Direction Of Swell Waves"
       units: "degree"
 
-    - name: "ObsValue/swellWaveDirection2"
-      source: variables/swellWaveDirection2
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (2)"
-      units: "degree"
-
-    - name: "ObsValue/swellWavePeriod1"
-      source: variables/swellWavePeriod1
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (1)"
+    - name: "ObsValue/swellWavePeriodDphgtswv"
+      source: variables/swellWavePeriodDphgtswv
+      longName: "Period Of Swell Waves"
       units: "s"
 
-    - name: "ObsValue/swellWavePeriod2"
-      source: variables/swellWavePeriod2
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (2)"
-      units: "s"
-
-    - name: "ObsValue/swellWaveHeight1"
-      source: variables/swellWaveHeight1
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (1)"
-      units: "m"
-
-    - name: "ObsValue/swellWaveHeight2"
-      source: variables/swellWaveHeight2
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (2)"
+    - name: "ObsValue/swellWaveHeightDphgtswv"
+      source: variables/swellWaveHeightDphgtswv
+      longName: "Height Of Swell Waves"
       units: "m"
 
     - name: "ObsValue/presentWeather"
@@ -1292,16 +1009,9 @@ encoder:
       chunks: [1000000]
       longName: "Past Weather (2)"
 
-    - name: "ObsValue/totalPrecipitation1"
-      source: variables/totalPrecipitation1
-      chunks: [1000000]
-      longName: "Total PRECIPITATION/TOTAL Water Equivalent (1)"
-      units: "kg m-2"
-
-    - name: "ObsValue/totalPrecipitation2"
-      source: variables/totalPrecipitation2
-      chunks: [1000000]
-      longName: "Total PRECIPITATION/TOTAL Water Equivalent (2)"
+    - name: "ObsValue/totalPrecipitationPrecipitationPeriod"
+      source: variables/totalPrecipitationPrecipitationPeriod
+      longName: "Total PRECIPITATION/TOTAL Water Equivalent"
       units: "kg m-2"
 
     - name: "ObsValue/maximumTemperature"
@@ -1328,28 +1038,14 @@ encoder:
       longName: "Wind Speed"
       units: "m s-1"
 
-    - name: "ObsValue/maximumWindGustDirection1"
-      source: variables/maximumWindGustDirection1
-      chunks: [1000000]
-      longName: "Maximum wind gust direction (1)"
+    - name: "ObsValue/maximumWindGustDirection"
+      source: variables/maximumWindGustDirection
+      longName: "Maximum wind gust direction"
       units: "degree"
 
-    - name: "ObsValue/maximumWindGustDirection2"
-      source: variables/maximumWindGustDirection2
-      chunks: [1000000]
-      longName: "Maximum wind gust direction (2)"
-      units: "degree"
-
-    - name: "ObsValue/maximumWindGustSpeed1"
-      source: variables/maximumWindGustSpeed1
-      chunks: [1000000]
-      longName: "Maximum Wind Speed (GUSTS) (1)"
-      units: "m s-1"
-
-    - name: "ObsValue/maximumWindGustSpeed2"
-      source: variables/maximumWindGustSpeed2
-      chunks: [1000000]
-      longName: "Maximum Wind Speed (GUSTS) (2)"
+    - name: "ObsValue/maximumWindGustSpeedWindPeriod"
+      source: variables/maximumWindGustSpeedWindPeriod
+      longName: "Maximum Wind Speed (GUSTS)"
       units: "m s-1"
 
     # QualityMarker
@@ -1404,70 +1100,9 @@ encoder:
       chunks: [1000000]
       longName: "Ind Type Of Station Operation PAST/PRESENT Weather"
 
-    - name: "MetaData/verticalSignificanceSurface1"
-      source: variables/verticalSignificanceSurface1
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (1)"
-
-    - name: "MetaData/verticalSignificanceSurface3"
-      source: variables/verticalSignificanceSurface3
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (3)"
-
-    - name: "MetaData/verticalSignificanceSurface4"
-      source: variables/verticalSignificanceSurface4
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (4)"
-
-    - name: "MetaData/verticalSignificanceSurface5"
-      source: variables/verticalSignificanceSurface5
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (5)"
-
-    - name: "MetaData/verticalSignificanceSurface6"
-      source: variables/verticalSignificanceSurface6
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (6)"
-
-    - name: "MetaData/verticalSignificanceSurface7"
-      source: variables/verticalSignificanceSurface7
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (7)"
-
-    - name: "MetaData/verticalSignificanceSurface8"
-      source: variables/verticalSignificanceSurface8
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (8)"
-
-    - name: "MetaData/verticalSignificanceSurface9"
-      source: variables/verticalSignificanceSurface9
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (9)"
-
-    - name: "MetaData/verticalSignificanceSurface10"
-      source: variables/verticalSignificanceSurface10
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (10)"
-
-    - name: "MetaData/verticalSignificanceSurface11"
-      source: variables/verticalSignificanceSurface11
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (11)"
-
-    - name: "MetaData/verticalSignificanceSurface12"
-      source: variables/verticalSignificanceSurface12
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (12)"
-
-    - name: "MetaData/verticalSignificanceSurface13"
-      source: variables/verticalSignificanceSurface13
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (13)"
-
-    - name: "MetaData/verticalSignificanceSurface14"
-      source: variables/verticalSignificanceSurface14
-      chunks: [1000000]
-      longName: "Vertical Significance (SFC OBSERVATION) (14)"
+    - name: "MetaData/verticalSignificanceSurfaceCloudLayer"
+      source: variables/verticalSignificanceSurfaceCloudLayer
+      longName: "Vertical Significance (SFC OBSERVATION)"
 
     - name: "MetaData/trueDirectionOfShipDuringPast3Hours"
       source: variables/trueDirectionOfShipDuringPast3Hours
@@ -1536,249 +1171,32 @@ encoder:
       chunks: [1000000]
       longName: "Height Above Surface Of Base Of Lowest Cloud Seen"
 
-    - name: "ObsValue/cloudAmount1"
-      source: variables/cloudAmount1
-      chunks: [1000000]
-      longName: "Cloud Amount (1)"
+    - name: "ObsValue/cloudAmountCloudLayer"
+      source: variables/cloudAmountCloudLayer
+      longName: "Cloud Amount"
 
-    - name: "ObsValue/cloudAmount2"
-      source: variables/cloudAmount2
-      chunks: [1000000]
-      longName: "Cloud Amount (2)"
+    - name: "ObsValue/cloudTypeCloudLayer"
+      source: variables/cloudTypeCloudLayer
+      longName: "Cloud Type"
 
-    - name: "ObsValue/cloudAmount3"
-      source: variables/cloudAmount3
-      chunks: [1000000]
-      longName: "Cloud Amount (3)"
-
-    - name: "ObsValue/cloudAmount4"
-      source: variables/cloudAmount4
-      chunks: [1000000]
-      longName: "Cloud Amount (4)"
-
-    - name: "ObsValue/cloudAmount5"
-      source: variables/cloudAmount5
-      chunks: [1000000]
-      longName: "Cloud Amount (5)"
-
-    - name: "ObsValue/cloudAmount6"
-      source: variables/cloudAmount6
-      chunks: [1000000]
-      longName: "Cloud Amount (6)"
-
-    - name: "ObsValue/cloudAmount7"
-      source: variables/cloudAmount7
-      chunks: [1000000]
-      longName: "Cloud Amount (7)"
-
-    - name: "ObsValue/cloudAmount8"
-      source: variables/cloudAmount8
-      chunks: [1000000]
-      longName: "Cloud Amount (8)"
-
-    - name: "ObsValue/cloudAmount9"
-      source: variables/cloudAmount9
-      chunks: [1000000]
-      longName: "Cloud Amount (9)"
-
-    - name: "ObsValue/cloudAmount10"
-      source: variables/cloudAmount10
-      chunks: [1000000]
-      longName: "Cloud Amount (10)"
-
-    - name: "ObsValue/cloudAmount11"
-      source: variables/cloudAmount11
-      chunks: [1000000]
-      longName: "Cloud Amount (11)"
-
-    - name: "ObsValue/cloudAmount12"
-      source: variables/cloudAmount12
-      chunks: [1000000]
-      longName: "Cloud Amount (12)"
-
-    - name: "ObsValue/cloudAmount13"
-      source: variables/cloudAmount13
-      chunks: [1000000]
-      longName: "Cloud Amount (13)"
-
-    - name: "ObsValue/cloudAmount14"
-      source: variables/cloudAmount14
-      chunks: [1000000]
-      longName: "Cloud Amount (14)"
-
-    - name: "ObsValue/cloudType4"
-      source: variables/cloudType4
-      chunks: [1000000]
-      longName: "Cloud Type (4)"
-
-    - name: "ObsValue/cloudType5"
-      source: variables/cloudType5
-      chunks: [1000000]
-      longName: "Cloud Type (5)"
-
-    - name: "ObsValue/cloudType6"
-      source: variables/cloudType6
-      chunks: [1000000]
-      longName: "Cloud Type (6)"
-
-    - name: "ObsValue/cloudType7"
-      source: variables/cloudType7
-      chunks: [1000000]
-      longName: "Cloud Type (7)"
-
-    - name: "ObsValue/cloudType8"
-      source: variables/cloudType8
-      chunks: [1000000]
-      longName: "Cloud Type (8)"
-
-    - name: "ObsValue/cloudType9"
-      source: variables/cloudType9
-      chunks: [1000000]
-      longName: "Cloud Type (9)"
-
-    - name: "ObsValue/cloudType10"
-      source: variables/cloudType10
-      chunks: [1000000]
-      longName: "Cloud Type (10)"
-
-    - name: "ObsValue/cloudType11"
-      source: variables/cloudType11
-      chunks: [1000000]
-      longName: "Cloud Type (11)"
-
-    - name: "ObsValue/cloudType12"
-      source: variables/cloudType12
-      chunks: [1000000]
-      longName: "Cloud Type (12)"
-
-    - name: "ObsValue/cloudType13"
-      source: variables/cloudType13
-      chunks: [1000000]
-      longName: "Cloud Type (13)"
-
-    - name: "ObsValue/cloudType14"
-      source: variables/cloudType14
-      chunks: [1000000]
-      longName: "Cloud Type (14)"
-
-    - name: "ObsValue/heightbasecloud1"
-      source: variables/heightbasecloud1
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (1)"
+    - name: "ObsValue/heightbasecloudCloudLayer"
+      source: variables/heightbasecloudCloudLayer
+      longName: "Height Of Base Of Cloud"
       units: "m"
 
-    - name: "ObsValue/heightbasecloud2"
-      source: variables/heightbasecloud2
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (2)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud3"
-      source: variables/heightbasecloud3
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (3)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud4"
-      source: variables/heightbasecloud4
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (4)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud5"
-      source: variables/heightbasecloud5
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (5)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud6"
-      source: variables/heightbasecloud6
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (6)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud7"
-      source: variables/heightbasecloud7
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (7)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud8"
-      source: variables/heightbasecloud8
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (8)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud9"
-      source: variables/heightbasecloud9
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (9)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud10"
-      source: variables/heightbasecloud10
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (10)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud11"
-      source: variables/heightbasecloud11
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (11)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud12"
-      source: variables/heightbasecloud12
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (12)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud13"
-      source: variables/heightbasecloud13
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (13)"
-      units: "m"
-
-    - name: "ObsValue/heightbasecloud14"
-      source: variables/heightbasecloud14
-      chunks: [1000000]
-      longName: "Height Of Base Of Cloud (14)"
-      units: "m"
-
-    - name: "ObsValue/swellWaveDirection3"
-      source: variables/swellWaveDirection3
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (3)"
+    - name: "ObsValue/swellWaveDirection"
+      source: variables/swellWaveDirection
+      longName: "Direction Of Swell Waves"
       units: "degree"
 
-    - name: "ObsValue/swellWaveDirection4"
-      source: variables/swellWaveDirection4
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (4)"
-      units: "degree"
-
-    - name: "ObsValue/swellWavePeriod3"
-      source: variables/swellWavePeriod3
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (3)"
+    - name: "ObsValue/swellWavePeriod"
+      source: variables/swellWavePeriod
+      longName: "Period Of Swell Waves"
       units: "s"
 
-    - name: "ObsValue/swellWavePeriod4"
-      source: variables/swellWavePeriod4
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (4)"
-      units: "s"
-
-    - name: "ObsValue/swellWaveHeight3"
-      source: variables/swellWaveHeight3
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (3)"
-      units: "m"
-
-    - name: "ObsValue/swellWaveHeight4"
-      source: variables/swellWaveHeight4
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (4)"
+    - name: "ObsValue/swellWaveHeight"
+      source: variables/swellWaveHeight
+      longName: "Height Of Swell Waves"
       units: "m"
 
     - name: "ObsValue/verticalVisibility"

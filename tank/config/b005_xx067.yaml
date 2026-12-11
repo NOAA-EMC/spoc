@@ -93,41 +93,11 @@ bufr:
     observationSequenceNumber:
       query: "*/OSQN"
 
-    windHeightAssignMethodAmvaha1:
-      query: "*/AMVAHA{1}/EHAM"
+    windHeightAssignMethodAmvaha:
+      query: "*/AMVAHA{1-6}/EHAM"
 
-    windHeightAssignMethodAmvaha2:
-      query: "*/AMVAHA{2}/EHAM"
-
-    windHeightAssignMethodAmvaha3:
-      query: "*/AMVAHA{3}/EHAM"
-
-    windHeightAssignMethodAmvaha4:
-      query: "*/AMVAHA{4}/EHAM"
-
-    windHeightAssignMethodAmvaha5:
-      query: "*/AMVAHA{5}/EHAM"
-
-    windHeightAssignMethodAmvaha6:
-      query: "*/AMVAHA{6}/EHAM"
-
-    pressureAmvaha1:
-      query: "*/AMVAHA{1}/PRLC"
-
-    pressureAmvaha2:
-      query: "*/AMVAHA{2}/PRLC"
-
-    pressureAmvaha3:
-      query: "*/AMVAHA{3}/PRLC"
-
-    pressureAmvaha4:
-      query: "*/AMVAHA{4}/PRLC"
-
-    pressureAmvaha5:
-      query: "*/AMVAHA{5}/PRLC"
-
-    pressureAmvaha6:
-      query: "*/AMVAHA{6}/PRLC"
+    pressureAmvaha:
+      query: "*/AMVAHA{1-6}/PRLC"
 
     longTimePeriodSecondsAmviii:
       query: "*/AMVIII/LTDS"
@@ -252,41 +222,23 @@ bufr:
     coefficientOfVariation6:
       query: "*/AMVIVR{6}/CVWD"
 
-    firstOrderStatisticsAmvivs1_1:
-      query: "*/AMVIVR{1}/AMVIVS{1}/FOST"
+    firstOrderStatisticsAmvivs1:
+      query: "*/AMVIVR{1}/AMVIVS{1-4}/FOST"
 
-    firstOrderStatisticsAmvivs1_2:
-      query: "*/AMVIVR{1}/AMVIVS{2}/FOST"
+    firstOrderStatisticsAmvivs2:
+      query: "*/AMVIVR{2}/AMVIVS{1-4}/FOST"
 
-    firstOrderStatisticsAmvivs2_1:
-      query: "*/AMVIVR{2}/AMVIVS{1}/FOST"
+    firstOrderStatisticsAmvivs3:
+      query: "*/AMVIVR{3}/AMVIVS{1-4}/FOST"
 
-    firstOrderStatisticsAmvivs2_2:
-      query: "*/AMVIVR{2}/AMVIVS{2}/FOST"
+    firstOrderStatisticsAmvivs4:
+      query: "*/AMVIVR{4}/AMVIVS{1-4}/FOST"
 
-    firstOrderStatisticsAmvivs3_1:
-      query: "*/AMVIVR{3}/AMVIVS{1}/FOST"
+    firstOrderStatisticsAmvivs5:
+      query: "*/AMVIVR{5}/AMVIVS{1-4}/FOST"
 
-    firstOrderStatisticsAmvivs3_2:
-      query: "*/AMVIVR{3}/AMVIVS{2}/FOST"
-
-    firstOrderStatisticsAmvivs4_1:
-      query: "*/AMVIVR{4}/AMVIVS{1}/FOST"
-
-    firstOrderStatisticsAmvivs4_2:
-      query: "*/AMVIVR{4}/AMVIVS{2}/FOST"
-
-    firstOrderStatisticsAmvivs5_1:
-      query: "*/AMVIVR{5}/AMVIVS{1}/FOST"
-
-    firstOrderStatisticsAmvivs5_2:
-      query: "*/AMVIVR{5}/AMVIVS{2}/FOST"
-
-    firstOrderStatisticsAmvivs6_1:
-      query: "*/AMVIVR{6}/AMVIVS{1}/FOST"
-
-    firstOrderStatisticsAmvivs6_2:
-      query: "*/AMVIVR{6}/AMVIVS{2}/FOST"
+    firstOrderStatisticsAmvivs6:
+      query: "*/AMVIVR{6}/AMVIVS{1-4}/FOST"
 
     firstOrderStatisticsAmvivr1:
       query: "*/AMVIVR{1}/FOST"
@@ -333,29 +285,11 @@ bufr:
     verticalSignificanceNwp2:
       query: "*/VSNWP[2]"
 
-    windGeneratingApplication1:
-      query: "*/AMVQIC{1}/GNAPS"
+    windGeneratingApplication:
+      query: "*/AMVQIC{1-4}/GNAPS"
 
-    windGeneratingApplication2:
-      query: "*/AMVQIC{2}/GNAPS"
-
-    windGeneratingApplication3:
-      query: "*/AMVQIC{3}/GNAPS"
-
-    windGeneratingApplication4:
-      query: "*/AMVQIC{4}/GNAPS"
-
-    qiWithoutForecast1:
-      query: "*/AMVQIC{1}/PCCF"
-
-    qiWithoutForecast2:
-      query: "*/AMVQIC{2}/PCCF"
-
-    qiWithoutForecast3:
-      query: "*/AMVQIC{3}/PCCF"
-
-    qiWithoutForecast4:
-      query: "*/AMVQIC{4}/PCCF"
+    qiWithoutForecast:
+      query: "*/AMVQIC{1-4}/PCCF"
 
     measurementUncertaintyExpression1:
       query: "*/MUNCEX[1]"
@@ -366,101 +300,29 @@ bufr:
     measurementUncertaintyExpression2:
       query: "*/MUNCEX[2]"
 
-    firstOrderStatisticsAmvcld1:
-      query: "*/AMVCLD{1}/FOST"
+    firstOrderStatisticsAmvcld:
+      query: "*/AMVCLD{1-4}/FOST"
 
-    firstOrderStatisticsAmvcld2:
-      query: "*/AMVCLD{2}/FOST"
+    measurementUncertaintyExpression1Amvcld:
+      query: "*/AMVCLD{1-4}/MUNCEX[1]"
 
-    firstOrderStatisticsAmvcld3:
-      query: "*/AMVCLD{3}/FOST"
+    verticalSignificanceSatellite1:
+      query: "*/AMVCLD{1-4}/VSAT[1]"
 
-    firstOrderStatisticsAmvcld4:
-      query: "*/AMVCLD{4}/FOST"
+    verticalSignificanceSatellite2:
+      query: "*/AMVCLD{1-4}/VSAT[2]"
 
-    measurementUncertaintyExpression1Amvcld1:
-      query: "*/AMVCLD{1}/MUNCEX[1]"
+    measurementUncertaintyExpression2Amvcld:
+      query: "*/AMVCLD{1-4}/MUNCEX[2]"
 
-    measurementUncertaintyExpression1Amvcld2:
-      query: "*/AMVCLD{2}/MUNCEX[1]"
+    optimalEstimateCost:
+      query: "*/AMVCLD{1-4}/OECS"
 
-    measurementUncertaintyExpression1Amvcld3:
-      query: "*/AMVCLD{3}/MUNCEX[1]"
+    meteorologicalFeature1:
+      query: "*/AMVCLD{1-4}/METFET[1]"
 
-    measurementUncertaintyExpression1Amvcld4:
-      query: "*/AMVCLD{4}/MUNCEX[1]"
-
-    verticalSignificanceSatellite11:
-      query: "*/AMVCLD{1}/VSAT[1]"
-
-    verticalSignificanceSatellite12:
-      query: "*/AMVCLD{2}/VSAT[1]"
-
-    verticalSignificanceSatellite13:
-      query: "*/AMVCLD{3}/VSAT[1]"
-
-    verticalSignificanceSatellite14:
-      query: "*/AMVCLD{4}/VSAT[1]"
-
-    verticalSignificanceSatellite21:
-      query: "*/AMVCLD{1}/VSAT[2]"
-
-    verticalSignificanceSatellite22:
-      query: "*/AMVCLD{2}/VSAT[2]"
-
-    verticalSignificanceSatellite23:
-      query: "*/AMVCLD{3}/VSAT[2]"
-
-    verticalSignificanceSatellite24:
-      query: "*/AMVCLD{4}/VSAT[2]"
-
-    measurementUncertaintyExpression2Amvcld1:
-      query: "*/AMVCLD{1}/MUNCEX[2]"
-
-    measurementUncertaintyExpression2Amvcld2:
-      query: "*/AMVCLD{2}/MUNCEX[2]"
-
-    measurementUncertaintyExpression2Amvcld3:
-      query: "*/AMVCLD{3}/MUNCEX[2]"
-
-    measurementUncertaintyExpression2Amvcld4:
-      query: "*/AMVCLD{4}/MUNCEX[2]"
-
-    optimalEstimateCost1:
-      query: "*/AMVCLD{1}/OECS"
-
-    optimalEstimateCost2:
-      query: "*/AMVCLD{2}/OECS"
-
-    optimalEstimateCost3:
-      query: "*/AMVCLD{3}/OECS"
-
-    optimalEstimateCost4:
-      query: "*/AMVCLD{4}/OECS"
-
-    meteorologicalFeature11:
-      query: "*/AMVCLD{1}/METFET[1]"
-
-    meteorologicalFeature12:
-      query: "*/AMVCLD{2}/METFET[1]"
-
-    meteorologicalFeature13:
-      query: "*/AMVCLD{3}/METFET[1]"
-
-    meteorologicalFeature14:
-      query: "*/AMVCLD{4}/METFET[1]"
-
-    meteorologicalFeature21:
-      query: "*/AMVCLD{1}/METFET[2]"
-
-    meteorologicalFeature22:
-      query: "*/AMVCLD{2}/METFET[2]"
-
-    meteorologicalFeature23:
-      query: "*/AMVCLD{3}/METFET[2]"
-
-    meteorologicalFeature24:
-      query: "*/AMVCLD{4}/METFET[2]"
+    meteorologicalFeature2:
+      query: "*/AMVCLD{1-4}/METFET[2]"
 
     firstOrderStatistics:
       query: "*/FOST"
@@ -505,41 +367,11 @@ bufr:
     heightOfTopOfCloud:
       query: "*/HOCT"
 
-    airTemperatureAmvaha1:
-      query: "*/AMVAHA{1}/TMDBST"
+    airTemperatureAmvaha:
+      query: "*/AMVAHA{1-6}/TMDBST"
 
-    airTemperatureAmvaha2:
-      query: "*/AMVAHA{2}/TMDBST"
-
-    airTemperatureAmvaha3:
-      query: "*/AMVAHA{3}/TMDBST"
-
-    airTemperatureAmvaha4:
-      query: "*/AMVAHA{4}/TMDBST"
-
-    airTemperatureAmvaha5:
-      query: "*/AMVAHA{5}/TMDBST"
-
-    airTemperatureAmvaha6:
-      query: "*/AMVAHA{6}/TMDBST"
-
-    heightOfTopOfCloudAmvaha1:
-      query: "*/AMVAHA{1}/HOCT"
-
-    heightOfTopOfCloudAmvaha2:
-      query: "*/AMVAHA{2}/HOCT"
-
-    heightOfTopOfCloudAmvaha3:
-      query: "*/AMVAHA{3}/HOCT"
-
-    heightOfTopOfCloudAmvaha4:
-      query: "*/AMVAHA{4}/HOCT"
-
-    heightOfTopOfCloudAmvaha5:
-      query: "*/AMVAHA{5}/HOCT"
-
-    heightOfTopOfCloudAmvaha6:
-      query: "*/AMVAHA{6}/HOCT"
+    heightOfTopOfCloudAmvaha:
+      query: "*/AMVAHA{1-6}/HOCT"
 
     airTemperatureAmviii:
       query: "*/AMVIII/TMDBST"
@@ -601,185 +433,95 @@ bufr:
     trackingCorrelationOfVector6:
       query: "*/AMVIVR{6}/TCOV"
 
-    windEastwardAmvivs1_1:
-      query: "*/AMVIVR{1}/AMVIVS{1}/UWND"
+    windEastwardAmvivs1:
+      query: "*/AMVIVR{1}/AMVIVS{1-4}/UWND"
 
-    windEastwardAmvivs1_2:
-      query: "*/AMVIVR{1}/AMVIVS{2}/UWND"
+    windEastwardAmvivs2:
+      query: "*/AMVIVR{2}/AMVIVS{1-4}/UWND"
 
-    windEastwardAmvivs2_1:
-      query: "*/AMVIVR{2}/AMVIVS{1}/UWND"
+    windEastwardAmvivs3:
+      query: "*/AMVIVR{3}/AMVIVS{1-4}/UWND"
 
-    windEastwardAmvivs2_2:
-      query: "*/AMVIVR{2}/AMVIVS{2}/UWND"
+    windEastwardAmvivs4:
+      query: "*/AMVIVR{4}/AMVIVS{1-4}/UWND"
 
-    windEastwardAmvivs3_1:
-      query: "*/AMVIVR{3}/AMVIVS{1}/UWND"
+    windEastwardAmvivs5:
+      query: "*/AMVIVR{5}/AMVIVS{1-4}/UWND"
 
-    windEastwardAmvivs3_2:
-      query: "*/AMVIVR{3}/AMVIVS{2}/UWND"
+    windEastwardAmvivs6:
+      query: "*/AMVIVR{6}/AMVIVS{1-4}/UWND"
 
-    windEastwardAmvivs4_1:
-      query: "*/AMVIVR{4}/AMVIVS{1}/UWND"
+    windNorthwardAmvivs1:
+      query: "*/AMVIVR{1}/AMVIVS{1-4}/VWND"
 
-    windEastwardAmvivs4_2:
-      query: "*/AMVIVR{4}/AMVIVS{2}/UWND"
+    windNorthwardAmvivs2:
+      query: "*/AMVIVR{2}/AMVIVS{1-4}/VWND"
 
-    windEastwardAmvivs5_1:
-      query: "*/AMVIVR{5}/AMVIVS{1}/UWND"
+    windNorthwardAmvivs3:
+      query: "*/AMVIVR{3}/AMVIVS{1-4}/VWND"
 
-    windEastwardAmvivs5_2:
-      query: "*/AMVIVR{5}/AMVIVS{2}/UWND"
+    windNorthwardAmvivs4:
+      query: "*/AMVIVR{4}/AMVIVS{1-4}/VWND"
 
-    windEastwardAmvivs6_1:
-      query: "*/AMVIVR{6}/AMVIVS{1}/UWND"
+    windNorthwardAmvivs5:
+      query: "*/AMVIVR{5}/AMVIVS{1-4}/VWND"
 
-    windEastwardAmvivs6_2:
-      query: "*/AMVIVR{6}/AMVIVS{2}/UWND"
+    windNorthwardAmvivs6:
+      query: "*/AMVIVR{6}/AMVIVS{1-4}/VWND"
 
-    windNorthwardAmvivs1_1:
-      query: "*/AMVIVR{1}/AMVIVS{1}/VWND"
+    xAxisErrorEllipseMajorComponent1:
+      query: "*/AMVIVR{1}/AMVIVE{1-4}/XEEM"
 
-    windNorthwardAmvivs1_2:
-      query: "*/AMVIVR{1}/AMVIVS{2}/VWND"
+    xAxisErrorEllipseMajorComponent2:
+      query: "*/AMVIVR{2}/AMVIVE{1-4}/XEEM"
 
-    windNorthwardAmvivs2_1:
-      query: "*/AMVIVR{2}/AMVIVS{1}/VWND"
+    xAxisErrorEllipseMajorComponent3:
+      query: "*/AMVIVR{3}/AMVIVE{1-4}/XEEM"
 
-    windNorthwardAmvivs2_2:
-      query: "*/AMVIVR{2}/AMVIVS{2}/VWND"
+    xAxisErrorEllipseMajorComponent4:
+      query: "*/AMVIVR{4}/AMVIVE{1-4}/XEEM"
 
-    windNorthwardAmvivs3_1:
-      query: "*/AMVIVR{3}/AMVIVS{1}/VWND"
+    xAxisErrorEllipseMajorComponent5:
+      query: "*/AMVIVR{5}/AMVIVE{1-4}/XEEM"
 
-    windNorthwardAmvivs3_2:
-      query: "*/AMVIVR{3}/AMVIVS{2}/VWND"
+    xAxisErrorEllipseMajorComponent6:
+      query: "*/AMVIVR{6}/AMVIVE{1-4}/XEEM"
 
-    windNorthwardAmvivs4_1:
-      query: "*/AMVIVR{4}/AMVIVS{1}/VWND"
+    yAxisErrorEllipseMinorComponent1:
+      query: "*/AMVIVR{1}/AMVIVE{1-4}/YEEM"
 
-    windNorthwardAmvivs4_2:
-      query: "*/AMVIVR{4}/AMVIVS{2}/VWND"
+    yAxisErrorEllipseMinorComponent2:
+      query: "*/AMVIVR{2}/AMVIVE{1-4}/YEEM"
 
-    windNorthwardAmvivs5_1:
-      query: "*/AMVIVR{5}/AMVIVS{1}/VWND"
+    yAxisErrorEllipseMinorComponent3:
+      query: "*/AMVIVR{3}/AMVIVE{1-4}/YEEM"
 
-    windNorthwardAmvivs5_2:
-      query: "*/AMVIVR{5}/AMVIVS{2}/VWND"
+    yAxisErrorEllipseMinorComponent4:
+      query: "*/AMVIVR{4}/AMVIVE{1-4}/YEEM"
 
-    windNorthwardAmvivs6_1:
-      query: "*/AMVIVR{6}/AMVIVS{1}/VWND"
+    yAxisErrorEllipseMinorComponent5:
+      query: "*/AMVIVR{5}/AMVIVE{1-4}/YEEM"
 
-    windNorthwardAmvivs6_2:
-      query: "*/AMVIVR{6}/AMVIVS{2}/VWND"
+    yAxisErrorEllipseMinorComponent6:
+      query: "*/AMVIVR{6}/AMVIVE{1-4}/YEEM"
 
-    xAxisErrorEllipseMajorComponent1_1:
-      query: "*/AMVIVR{1}/AMVIVE{1}/XEEM"
+    angleOfXAxisInErrorEllipse1:
+      query: "*/AMVIVR{1}/AMVIVE{1-4}/AXEE"
 
-    xAxisErrorEllipseMajorComponent1_2:
-      query: "*/AMVIVR{1}/AMVIVE{2}/XEEM"
+    angleOfXAxisInErrorEllipse2:
+      query: "*/AMVIVR{2}/AMVIVE{1-4}/AXEE"
 
-    xAxisErrorEllipseMajorComponent2_1:
-      query: "*/AMVIVR{2}/AMVIVE{1}/XEEM"
+    angleOfXAxisInErrorEllipse3:
+      query: "*/AMVIVR{3}/AMVIVE{1-4}/AXEE"
 
-    xAxisErrorEllipseMajorComponent2_2:
-      query: "*/AMVIVR{2}/AMVIVE{2}/XEEM"
+    angleOfXAxisInErrorEllipse4:
+      query: "*/AMVIVR{4}/AMVIVE{1-4}/AXEE"
 
-    xAxisErrorEllipseMajorComponent3_1:
-      query: "*/AMVIVR{3}/AMVIVE{1}/XEEM"
+    angleOfXAxisInErrorEllipse5:
+      query: "*/AMVIVR{5}/AMVIVE{1-4}/AXEE"
 
-    xAxisErrorEllipseMajorComponent3_2:
-      query: "*/AMVIVR{3}/AMVIVE{2}/XEEM"
-
-    xAxisErrorEllipseMajorComponent4_1:
-      query: "*/AMVIVR{4}/AMVIVE{1}/XEEM"
-
-    xAxisErrorEllipseMajorComponent4_2:
-      query: "*/AMVIVR{4}/AMVIVE{2}/XEEM"
-
-    xAxisErrorEllipseMajorComponent5_1:
-      query: "*/AMVIVR{5}/AMVIVE{1}/XEEM"
-
-    xAxisErrorEllipseMajorComponent5_2:
-      query: "*/AMVIVR{5}/AMVIVE{2}/XEEM"
-
-    xAxisErrorEllipseMajorComponent6_1:
-      query: "*/AMVIVR{6}/AMVIVE{1}/XEEM"
-
-    xAxisErrorEllipseMajorComponent6_2:
-      query: "*/AMVIVR{6}/AMVIVE{2}/XEEM"
-
-    yAxisErrorEllipseMinorComponent1_1:
-      query: "*/AMVIVR{1}/AMVIVE{1}/YEEM"
-
-    yAxisErrorEllipseMinorComponent1_2:
-      query: "*/AMVIVR{1}/AMVIVE{2}/YEEM"
-
-    yAxisErrorEllipseMinorComponent2_1:
-      query: "*/AMVIVR{2}/AMVIVE{1}/YEEM"
-
-    yAxisErrorEllipseMinorComponent2_2:
-      query: "*/AMVIVR{2}/AMVIVE{2}/YEEM"
-
-    yAxisErrorEllipseMinorComponent3_1:
-      query: "*/AMVIVR{3}/AMVIVE{1}/YEEM"
-
-    yAxisErrorEllipseMinorComponent3_2:
-      query: "*/AMVIVR{3}/AMVIVE{2}/YEEM"
-
-    yAxisErrorEllipseMinorComponent4_1:
-      query: "*/AMVIVR{4}/AMVIVE{1}/YEEM"
-
-    yAxisErrorEllipseMinorComponent4_2:
-      query: "*/AMVIVR{4}/AMVIVE{2}/YEEM"
-
-    yAxisErrorEllipseMinorComponent5_1:
-      query: "*/AMVIVR{5}/AMVIVE{1}/YEEM"
-
-    yAxisErrorEllipseMinorComponent5_2:
-      query: "*/AMVIVR{5}/AMVIVE{2}/YEEM"
-
-    yAxisErrorEllipseMinorComponent6_1:
-      query: "*/AMVIVR{6}/AMVIVE{1}/YEEM"
-
-    yAxisErrorEllipseMinorComponent6_2:
-      query: "*/AMVIVR{6}/AMVIVE{2}/YEEM"
-
-    angleOfXAxisInErrorEllipse1_1:
-      query: "*/AMVIVR{1}/AMVIVE{1}/AXEE"
-
-    angleOfXAxisInErrorEllipse1_2:
-      query: "*/AMVIVR{1}/AMVIVE{2}/AXEE"
-
-    angleOfXAxisInErrorEllipse2_1:
-      query: "*/AMVIVR{2}/AMVIVE{1}/AXEE"
-
-    angleOfXAxisInErrorEllipse2_2:
-      query: "*/AMVIVR{2}/AMVIVE{2}/AXEE"
-
-    angleOfXAxisInErrorEllipse3_1:
-      query: "*/AMVIVR{3}/AMVIVE{1}/AXEE"
-
-    angleOfXAxisInErrorEllipse3_2:
-      query: "*/AMVIVR{3}/AMVIVE{2}/AXEE"
-
-    angleOfXAxisInErrorEllipse4_1:
-      query: "*/AMVIVR{4}/AMVIVE{1}/AXEE"
-
-    angleOfXAxisInErrorEllipse4_2:
-      query: "*/AMVIVR{4}/AMVIVE{2}/AXEE"
-
-    angleOfXAxisInErrorEllipse5_1:
-      query: "*/AMVIVR{5}/AMVIVE{1}/AXEE"
-
-    angleOfXAxisInErrorEllipse5_2:
-      query: "*/AMVIVR{5}/AMVIVE{2}/AXEE"
-
-    angleOfXAxisInErrorEllipse6_1:
-      query: "*/AMVIVR{6}/AMVIVE{1}/AXEE"
-
-    angleOfXAxisInErrorEllipse6_2:
-      query: "*/AMVIVR{6}/AMVIVE{2}/AXEE"
+    angleOfXAxisInErrorEllipse6:
+      query: "*/AMVIVR{6}/AMVIVE{1-4}/AXEE"
 
     modelWindEastward1:
       query: "*/UMWV[1]"
@@ -814,113 +556,32 @@ bufr:
     cloudphase:
       query: "*/CLDP"
 
-    presstopcloud11:
-      query: "*/AMVCLD{1}/CDTP[1]"
+    presstopcloud1:
+      query: "*/AMVCLD{1-4}/CDTP[1]"
 
-    presstopcloud12:
-      query: "*/AMVCLD{2}/CDTP[1]"
+    airTemperatureAmvcld:
+      query: "*/AMVCLD{1-4}/TMDBST"
 
-    presstopcloud13:
-      query: "*/AMVCLD{3}/CDTP[1]"
+    presstopcloud2:
+      query: "*/AMVCLD{1-4}/CDTP[2]"
 
-    presstopcloud14:
-      query: "*/AMVCLD{4}/CDTP[1]"
+    presstopcloud3:
+      query: "*/AMVCLD{1-4}/CDTP[3]"
 
-    airTemperatureAmvcld1:
-      query: "*/AMVCLD{1}/TMDBST"
+    heightOfTopOfCloudAmvcld:
+      query: "*/AMVCLD{1-4}/HOCT"
 
-    airTemperatureAmvcld2:
-      query: "*/AMVCLD{2}/TMDBST"
+    cloudOpticalThickness:
+      query: "*/AMVCLD{1-4}/COPT"
 
-    airTemperatureAmvcld3:
-      query: "*/AMVCLD{3}/TMDBST"
+    iceLiquidWaterPath:
+      query: "*/AMVCLD{1-4}/ILWP"
 
-    airTemperatureAmvcld4:
-      query: "*/AMVCLD{4}/TMDBST"
+    cloudParticleSize:
+      query: "*/AMVCLD{1-4}/COTH"
 
-    presstopcloud21:
-      query: "*/AMVCLD{1}/CDTP[2]"
-
-    presstopcloud22:
-      query: "*/AMVCLD{2}/CDTP[2]"
-
-    presstopcloud23:
-      query: "*/AMVCLD{3}/CDTP[2]"
-
-    presstopcloud24:
-      query: "*/AMVCLD{4}/CDTP[2]"
-
-    presstopcloud31:
-      query: "*/AMVCLD{1}/CDTP[3]"
-
-    presstopcloud32:
-      query: "*/AMVCLD{2}/CDTP[3]"
-
-    presstopcloud33:
-      query: "*/AMVCLD{3}/CDTP[3]"
-
-    presstopcloud34:
-      query: "*/AMVCLD{4}/CDTP[3]"
-
-    heightOfTopOfCloudAmvcld1:
-      query: "*/AMVCLD{1}/HOCT"
-
-    heightOfTopOfCloudAmvcld2:
-      query: "*/AMVCLD{2}/HOCT"
-
-    heightOfTopOfCloudAmvcld3:
-      query: "*/AMVCLD{3}/HOCT"
-
-    heightOfTopOfCloudAmvcld4:
-      query: "*/AMVCLD{4}/HOCT"
-
-    cloudOpticalThickness1:
-      query: "*/AMVCLD{1}/COPT"
-
-    cloudOpticalThickness2:
-      query: "*/AMVCLD{2}/COPT"
-
-    cloudOpticalThickness3:
-      query: "*/AMVCLD{3}/COPT"
-
-    cloudOpticalThickness4:
-      query: "*/AMVCLD{4}/COPT"
-
-    iceLiquidWaterPath1:
-      query: "*/AMVCLD{1}/ILWP"
-
-    iceLiquidWaterPath2:
-      query: "*/AMVCLD{2}/ILWP"
-
-    iceLiquidWaterPath3:
-      query: "*/AMVCLD{3}/ILWP"
-
-    iceLiquidWaterPath4:
-      query: "*/AMVCLD{4}/ILWP"
-
-    cloudParticleSize1:
-      query: "*/AMVCLD{1}/COTH"
-
-    cloudParticleSize2:
-      query: "*/AMVCLD{2}/COTH"
-
-    cloudParticleSize3:
-      query: "*/AMVCLD{3}/COTH"
-
-    cloudParticleSize4:
-      query: "*/AMVCLD{4}/COTH"
-
-    emissivity1:
-      query: "*/AMVCLD{1}/EMMI"
-
-    emissivity2:
-      query: "*/AMVCLD{2}/EMMI"
-
-    emissivity3:
-      query: "*/AMVCLD{3}/EMMI"
-
-    emissivity4:
-      query: "*/AMVCLD{4}/EMMI"
+    emissivity:
+      query: "*/AMVCLD{1-4}/EMMI"
 
     # QualityMarker
     amvQualityFlag:
@@ -931,9 +592,53 @@ bufr:
 
 encoder:
   dimensions:
+    # Variable length: read as the first 6 elements
+    - name: Amvaha
+      path: "*/AMVAHA{1-6}"
+    # Variable length: read as the first 4 elements
+    - name: Amvcld
+      path: "*/AMVCLD{1-4}"
     - name: Channel
       source: variables/sensorChannelNumber
       path: "*/AMVIII"
+    # Variable length: read as the first 4 elements
+    - name: Amvive1
+      path: "*/AMVIVR{1}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvive2
+      path: "*/AMVIVR{2}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvive3
+      path: "*/AMVIVR{3}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvive4
+      path: "*/AMVIVR{4}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvive5
+      path: "*/AMVIVR{5}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvive6
+      path: "*/AMVIVR{6}/AMVIVE{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvivs1
+      path: "*/AMVIVR{1}/AMVIVS{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvivs2
+      path: "*/AMVIVR{2}/AMVIVS{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvivs3
+      path: "*/AMVIVR{3}/AMVIVS{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvivs4
+      path: "*/AMVIVR{4}/AMVIVS{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvivs5
+      path: "*/AMVIVR{5}/AMVIVS{1-4}"
+    # Variable length: read as the first 4 elements
+    - name: Amvivs6
+      path: "*/AMVIVR{6}/AMVIVS{1-4}"
+    - name: WindQualityIndicator
+      path: "*/AMVQIC{1-4}"
 
   globals:
     - name: "description"
@@ -1126,70 +831,13 @@ encoder:
       chunks: [1000000]
       longName: "Observation Sequence Number"
 
-    - name: "MetaData/windHeightAssignMethodAmvaha1"
-      source: variables/windHeightAssignMethodAmvaha1
-      chunks: [1000000]
-      longName: "Extended Height Assignment Method (1)"
+    - name: "MetaData/windHeightAssignMethodAmvaha"
+      source: variables/windHeightAssignMethodAmvaha
+      longName: "Extended Height Assignment Method"
 
-    - name: "MetaData/windHeightAssignMethodAmvaha2"
-      source: variables/windHeightAssignMethodAmvaha2
-      chunks: [1000000]
-      longName: "Extended Height Assignment Method (2)"
-
-    - name: "MetaData/windHeightAssignMethodAmvaha3"
-      source: variables/windHeightAssignMethodAmvaha3
-      chunks: [1000000]
-      longName: "Extended Height Assignment Method (3)"
-
-    - name: "MetaData/windHeightAssignMethodAmvaha4"
-      source: variables/windHeightAssignMethodAmvaha4
-      chunks: [1000000]
-      longName: "Extended Height Assignment Method (4)"
-
-    - name: "MetaData/windHeightAssignMethodAmvaha5"
-      source: variables/windHeightAssignMethodAmvaha5
-      chunks: [1000000]
-      longName: "Extended Height Assignment Method (5)"
-
-    - name: "MetaData/windHeightAssignMethodAmvaha6"
-      source: variables/windHeightAssignMethodAmvaha6
-      chunks: [1000000]
-      longName: "Extended Height Assignment Method (6)"
-
-    - name: "MetaData/pressureAmvaha1"
-      source: variables/pressureAmvaha1
-      chunks: [1000000]
-      longName: "Pressure (1)"
-      units: "Pa"
-
-    - name: "MetaData/pressureAmvaha2"
-      source: variables/pressureAmvaha2
-      chunks: [1000000]
-      longName: "Pressure (2)"
-      units: "Pa"
-
-    - name: "MetaData/pressureAmvaha3"
-      source: variables/pressureAmvaha3
-      chunks: [1000000]
-      longName: "Pressure (3)"
-      units: "Pa"
-
-    - name: "MetaData/pressureAmvaha4"
-      source: variables/pressureAmvaha4
-      chunks: [1000000]
-      longName: "Pressure (4)"
-      units: "Pa"
-
-    - name: "MetaData/pressureAmvaha5"
-      source: variables/pressureAmvaha5
-      chunks: [1000000]
-      longName: "Pressure (5)"
-      units: "Pa"
-
-    - name: "MetaData/pressureAmvaha6"
-      source: variables/pressureAmvaha6
-      chunks: [1000000]
-      longName: "Pressure (6)"
+    - name: "MetaData/pressureAmvaha"
+      source: variables/pressureAmvaha
+      longName: "Pressure"
       units: "Pa"
 
     - name: "MetaData/longTimePeriodSecondsAmviii"
@@ -1415,65 +1063,29 @@ encoder:
       chunks: [1000000]
       longName: "Coefficient Of Variation (6)"
 
-    - name: "MetaData/firstOrderStatisticsAmvivs1_1"
-      source: variables/firstOrderStatisticsAmvivs1_1
-      chunks: [1000000]
-      longName: "First Order Statistics (1, 1)"
+    - name: "MetaData/firstOrderStatisticsAmvivs1"
+      source: variables/firstOrderStatisticsAmvivs1
+      longName: "First Order Statistics (1)"
 
-    - name: "MetaData/firstOrderStatisticsAmvivs1_2"
-      source: variables/firstOrderStatisticsAmvivs1_2
-      chunks: [1000000]
-      longName: "First Order Statistics (1, 2)"
+    - name: "MetaData/firstOrderStatisticsAmvivs2"
+      source: variables/firstOrderStatisticsAmvivs2
+      longName: "First Order Statistics (2)"
 
-    - name: "MetaData/firstOrderStatisticsAmvivs2_1"
-      source: variables/firstOrderStatisticsAmvivs2_1
-      chunks: [1000000]
-      longName: "First Order Statistics (2, 1)"
+    - name: "MetaData/firstOrderStatisticsAmvivs3"
+      source: variables/firstOrderStatisticsAmvivs3
+      longName: "First Order Statistics (3)"
 
-    - name: "MetaData/firstOrderStatisticsAmvivs2_2"
-      source: variables/firstOrderStatisticsAmvivs2_2
-      chunks: [1000000]
-      longName: "First Order Statistics (2, 2)"
+    - name: "MetaData/firstOrderStatisticsAmvivs4"
+      source: variables/firstOrderStatisticsAmvivs4
+      longName: "First Order Statistics (4)"
 
-    - name: "MetaData/firstOrderStatisticsAmvivs3_1"
-      source: variables/firstOrderStatisticsAmvivs3_1
-      chunks: [1000000]
-      longName: "First Order Statistics (3, 1)"
+    - name: "MetaData/firstOrderStatisticsAmvivs5"
+      source: variables/firstOrderStatisticsAmvivs5
+      longName: "First Order Statistics (5)"
 
-    - name: "MetaData/firstOrderStatisticsAmvivs3_2"
-      source: variables/firstOrderStatisticsAmvivs3_2
-      chunks: [1000000]
-      longName: "First Order Statistics (3, 2)"
-
-    - name: "MetaData/firstOrderStatisticsAmvivs4_1"
-      source: variables/firstOrderStatisticsAmvivs4_1
-      chunks: [1000000]
-      longName: "First Order Statistics (4, 1)"
-
-    - name: "MetaData/firstOrderStatisticsAmvivs4_2"
-      source: variables/firstOrderStatisticsAmvivs4_2
-      chunks: [1000000]
-      longName: "First Order Statistics (4, 2)"
-
-    - name: "MetaData/firstOrderStatisticsAmvivs5_1"
-      source: variables/firstOrderStatisticsAmvivs5_1
-      chunks: [1000000]
-      longName: "First Order Statistics (5, 1)"
-
-    - name: "MetaData/firstOrderStatisticsAmvivs5_2"
-      source: variables/firstOrderStatisticsAmvivs5_2
-      chunks: [1000000]
-      longName: "First Order Statistics (5, 2)"
-
-    - name: "MetaData/firstOrderStatisticsAmvivs6_1"
-      source: variables/firstOrderStatisticsAmvivs6_1
-      chunks: [1000000]
-      longName: "First Order Statistics (6, 1)"
-
-    - name: "MetaData/firstOrderStatisticsAmvivs6_2"
-      source: variables/firstOrderStatisticsAmvivs6_2
-      chunks: [1000000]
-      longName: "First Order Statistics (6, 2)"
+    - name: "MetaData/firstOrderStatisticsAmvivs6"
+      source: variables/firstOrderStatisticsAmvivs6
+      longName: "First Order Statistics (6)"
 
     - name: "MetaData/firstOrderStatisticsAmvivr1"
       source: variables/firstOrderStatisticsAmvivr1
@@ -1553,48 +1165,13 @@ encoder:
       chunks: [1000000]
       longName: "Vertical Significance For Nwp"
 
-    - name: "MetaData/windGeneratingApplication1"
-      source: variables/windGeneratingApplication1
-      chunks: [1000000]
-      longName: "Standard generating application (1)"
+    - name: "MetaData/windGeneratingApplication"
+      source: variables/windGeneratingApplication
+      longName: "Standard generating application"
 
-    - name: "MetaData/windGeneratingApplication2"
-      source: variables/windGeneratingApplication2
-      chunks: [1000000]
-      longName: "Standard generating application (2)"
-
-    - name: "MetaData/windGeneratingApplication3"
-      source: variables/windGeneratingApplication3
-      chunks: [1000000]
-      longName: "Standard generating application (3)"
-
-    - name: "MetaData/windGeneratingApplication4"
-      source: variables/windGeneratingApplication4
-      chunks: [1000000]
-      longName: "Standard generating application (4)"
-
-    - name: "MetaData/qiWithoutForecast1"
-      source: variables/qiWithoutForecast1
-      chunks: [1000000]
-      longName: "Percent Confidence (1)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecast2"
-      source: variables/qiWithoutForecast2
-      chunks: [1000000]
-      longName: "Percent Confidence (2)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecast3"
-      source: variables/qiWithoutForecast3
-      chunks: [1000000]
-      longName: "Percent Confidence (3)"
-      units: "%"
-
-    - name: "MetaData/qiWithoutForecast4"
-      source: variables/qiWithoutForecast4
-      chunks: [1000000]
-      longName: "Percent Confidence (4)"
+    - name: "MetaData/qiWithoutForecast"
+      source: variables/qiWithoutForecast
+      longName: "Percent Confidence"
       units: "%"
 
     - name: "MetaData/measurementUncertaintyExpression1"
@@ -1613,165 +1190,37 @@ encoder:
       chunks: [1000000]
       longName: "Measurement uncertainty expression"
 
-    - name: "MetaData/firstOrderStatisticsAmvcld1"
-      source: variables/firstOrderStatisticsAmvcld1
-      chunks: [1000000]
-      longName: "First Order Statistics (1)"
+    - name: "MetaData/firstOrderStatisticsAmvcld"
+      source: variables/firstOrderStatisticsAmvcld
+      longName: "First Order Statistics"
 
-    - name: "MetaData/firstOrderStatisticsAmvcld2"
-      source: variables/firstOrderStatisticsAmvcld2
-      chunks: [1000000]
-      longName: "First Order Statistics (2)"
+    - name: "MetaData/measurementUncertaintyExpression1Amvcld"
+      source: variables/measurementUncertaintyExpression1Amvcld
+      longName: "Measurement uncertainty expression"
 
-    - name: "MetaData/firstOrderStatisticsAmvcld3"
-      source: variables/firstOrderStatisticsAmvcld3
-      chunks: [1000000]
-      longName: "First Order Statistics (3)"
+    - name: "MetaData/verticalSignificanceSatellite1"
+      source: variables/verticalSignificanceSatellite1
+      longName: "Vertical Significance (SATELLITE OBSERVATIONS)"
 
-    - name: "MetaData/firstOrderStatisticsAmvcld4"
-      source: variables/firstOrderStatisticsAmvcld4
-      chunks: [1000000]
-      longName: "First Order Statistics (4)"
+    - name: "MetaData/verticalSignificanceSatellite2"
+      source: variables/verticalSignificanceSatellite2
+      longName: "Vertical Significance (SATELLITE OBSERVATIONS)"
 
-    - name: "MetaData/measurementUncertaintyExpression1Amvcld1"
-      source: variables/measurementUncertaintyExpression1Amvcld1
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (1)"
+    - name: "MetaData/measurementUncertaintyExpression2Amvcld"
+      source: variables/measurementUncertaintyExpression2Amvcld
+      longName: "Measurement uncertainty expression"
 
-    - name: "MetaData/measurementUncertaintyExpression1Amvcld2"
-      source: variables/measurementUncertaintyExpression1Amvcld2
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (2)"
+    - name: "MetaData/optimalEstimateCost"
+      source: variables/optimalEstimateCost
+      longName: "Optimal Estimate Cost"
 
-    - name: "MetaData/measurementUncertaintyExpression1Amvcld3"
-      source: variables/measurementUncertaintyExpression1Amvcld3
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (3)"
+    - name: "MetaData/meteorologicalFeature1"
+      source: variables/meteorologicalFeature1
+      longName: "Meteorological Feature"
 
-    - name: "MetaData/measurementUncertaintyExpression1Amvcld4"
-      source: variables/measurementUncertaintyExpression1Amvcld4
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (4)"
-
-    - name: "MetaData/verticalSignificanceSatellite11"
-      source: variables/verticalSignificanceSatellite11
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (1)"
-
-    - name: "MetaData/verticalSignificanceSatellite12"
-      source: variables/verticalSignificanceSatellite12
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (2)"
-
-    - name: "MetaData/verticalSignificanceSatellite13"
-      source: variables/verticalSignificanceSatellite13
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (3)"
-
-    - name: "MetaData/verticalSignificanceSatellite14"
-      source: variables/verticalSignificanceSatellite14
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (4)"
-
-    - name: "MetaData/verticalSignificanceSatellite21"
-      source: variables/verticalSignificanceSatellite21
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (1)"
-
-    - name: "MetaData/verticalSignificanceSatellite22"
-      source: variables/verticalSignificanceSatellite22
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (2)"
-
-    - name: "MetaData/verticalSignificanceSatellite23"
-      source: variables/verticalSignificanceSatellite23
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (3)"
-
-    - name: "MetaData/verticalSignificanceSatellite24"
-      source: variables/verticalSignificanceSatellite24
-      chunks: [1000000]
-      longName: "Vertical Significance (SATELLITE OBSERVATIONS) (4)"
-
-    - name: "MetaData/measurementUncertaintyExpression2Amvcld1"
-      source: variables/measurementUncertaintyExpression2Amvcld1
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (1)"
-
-    - name: "MetaData/measurementUncertaintyExpression2Amvcld2"
-      source: variables/measurementUncertaintyExpression2Amvcld2
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (2)"
-
-    - name: "MetaData/measurementUncertaintyExpression2Amvcld3"
-      source: variables/measurementUncertaintyExpression2Amvcld3
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (3)"
-
-    - name: "MetaData/measurementUncertaintyExpression2Amvcld4"
-      source: variables/measurementUncertaintyExpression2Amvcld4
-      chunks: [1000000]
-      longName: "Measurement uncertainty expression (4)"
-
-    - name: "MetaData/optimalEstimateCost1"
-      source: variables/optimalEstimateCost1
-      chunks: [1000000]
-      longName: "Optimal Estimate Cost (1)"
-
-    - name: "MetaData/optimalEstimateCost2"
-      source: variables/optimalEstimateCost2
-      chunks: [1000000]
-      longName: "Optimal Estimate Cost (2)"
-
-    - name: "MetaData/optimalEstimateCost3"
-      source: variables/optimalEstimateCost3
-      chunks: [1000000]
-      longName: "Optimal Estimate Cost (3)"
-
-    - name: "MetaData/optimalEstimateCost4"
-      source: variables/optimalEstimateCost4
-      chunks: [1000000]
-      longName: "Optimal Estimate Cost (4)"
-
-    - name: "MetaData/meteorologicalFeature11"
-      source: variables/meteorologicalFeature11
-      chunks: [1000000]
-      longName: "Meteorological Feature (1)"
-
-    - name: "MetaData/meteorologicalFeature12"
-      source: variables/meteorologicalFeature12
-      chunks: [1000000]
-      longName: "Meteorological Feature (2)"
-
-    - name: "MetaData/meteorologicalFeature13"
-      source: variables/meteorologicalFeature13
-      chunks: [1000000]
-      longName: "Meteorological Feature (3)"
-
-    - name: "MetaData/meteorologicalFeature14"
-      source: variables/meteorologicalFeature14
-      chunks: [1000000]
-      longName: "Meteorological Feature (4)"
-
-    - name: "MetaData/meteorologicalFeature21"
-      source: variables/meteorologicalFeature21
-      chunks: [1000000]
-      longName: "Meteorological Feature (1)"
-
-    - name: "MetaData/meteorologicalFeature22"
-      source: variables/meteorologicalFeature22
-      chunks: [1000000]
-      longName: "Meteorological Feature (2)"
-
-    - name: "MetaData/meteorologicalFeature23"
-      source: variables/meteorologicalFeature23
-      chunks: [1000000]
-      longName: "Meteorological Feature (3)"
-
-    - name: "MetaData/meteorologicalFeature24"
-      source: variables/meteorologicalFeature24
-      chunks: [1000000]
-      longName: "Meteorological Feature (4)"
+    - name: "MetaData/meteorologicalFeature2"
+      source: variables/meteorologicalFeature2
+      longName: "Meteorological Feature"
 
     - name: "MetaData/firstOrderStatistics"
       source: variables/firstOrderStatistics
@@ -1850,76 +1299,14 @@ encoder:
       longName: "Height Of Top Of Cloud"
       units: "m"
 
-    - name: "ObsValue/airTemperatureAmvaha1"
-      source: variables/airTemperatureAmvaha1
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (1)"
+    - name: "ObsValue/airTemperatureAmvaha"
+      source: variables/airTemperatureAmvaha
+      longName: "TEMPERATURE/DRY Bulb Temperature"
       units: "K"
 
-    - name: "ObsValue/airTemperatureAmvaha2"
-      source: variables/airTemperatureAmvaha2
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (2)"
-      units: "K"
-
-    - name: "ObsValue/airTemperatureAmvaha3"
-      source: variables/airTemperatureAmvaha3
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (3)"
-      units: "K"
-
-    - name: "ObsValue/airTemperatureAmvaha4"
-      source: variables/airTemperatureAmvaha4
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (4)"
-      units: "K"
-
-    - name: "ObsValue/airTemperatureAmvaha5"
-      source: variables/airTemperatureAmvaha5
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (5)"
-      units: "K"
-
-    - name: "ObsValue/airTemperatureAmvaha6"
-      source: variables/airTemperatureAmvaha6
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (6)"
-      units: "K"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvaha1"
-      source: variables/heightOfTopOfCloudAmvaha1
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (1)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvaha2"
-      source: variables/heightOfTopOfCloudAmvaha2
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (2)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvaha3"
-      source: variables/heightOfTopOfCloudAmvaha3
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (3)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvaha4"
-      source: variables/heightOfTopOfCloudAmvaha4
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (4)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvaha5"
-      source: variables/heightOfTopOfCloudAmvaha5
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (5)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvaha6"
-      source: variables/heightOfTopOfCloudAmvaha6
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (6)"
+    - name: "ObsValue/heightOfTopOfCloudAmvaha"
+      source: variables/heightOfTopOfCloudAmvaha
+      longName: "Height Of Top Of Cloud"
       units: "m"
 
     - name: "ObsValue/airTemperatureAmviii"
@@ -2034,364 +1421,154 @@ encoder:
       chunks: [1000000]
       longName: "Tracking Correlation Of Vector (6)"
 
-    - name: "ObsValue/windEastwardAmvivs1_1"
-      source: variables/windEastwardAmvivs1_1
-      chunks: [1000000]
-      longName: "U-COMPONENT (1, 1)"
+    - name: "ObsValue/windEastwardAmvivs1"
+      source: variables/windEastwardAmvivs1
+      longName: "U-COMPONENT (1)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs1_2"
-      source: variables/windEastwardAmvivs1_2
-      chunks: [1000000]
-      longName: "U-COMPONENT (1, 2)"
+    - name: "ObsValue/windEastwardAmvivs2"
+      source: variables/windEastwardAmvivs2
+      longName: "U-COMPONENT (2)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs2_1"
-      source: variables/windEastwardAmvivs2_1
-      chunks: [1000000]
-      longName: "U-COMPONENT (2, 1)"
+    - name: "ObsValue/windEastwardAmvivs3"
+      source: variables/windEastwardAmvivs3
+      longName: "U-COMPONENT (3)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs2_2"
-      source: variables/windEastwardAmvivs2_2
-      chunks: [1000000]
-      longName: "U-COMPONENT (2, 2)"
+    - name: "ObsValue/windEastwardAmvivs4"
+      source: variables/windEastwardAmvivs4
+      longName: "U-COMPONENT (4)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs3_1"
-      source: variables/windEastwardAmvivs3_1
-      chunks: [1000000]
-      longName: "U-COMPONENT (3, 1)"
+    - name: "ObsValue/windEastwardAmvivs5"
+      source: variables/windEastwardAmvivs5
+      longName: "U-COMPONENT (5)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs3_2"
-      source: variables/windEastwardAmvivs3_2
-      chunks: [1000000]
-      longName: "U-COMPONENT (3, 2)"
+    - name: "ObsValue/windEastwardAmvivs6"
+      source: variables/windEastwardAmvivs6
+      longName: "U-COMPONENT (6)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs4_1"
-      source: variables/windEastwardAmvivs4_1
-      chunks: [1000000]
-      longName: "U-COMPONENT (4, 1)"
+    - name: "ObsValue/windNorthwardAmvivs1"
+      source: variables/windNorthwardAmvivs1
+      longName: "V-COMPONENT (1)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs4_2"
-      source: variables/windEastwardAmvivs4_2
-      chunks: [1000000]
-      longName: "U-COMPONENT (4, 2)"
+    - name: "ObsValue/windNorthwardAmvivs2"
+      source: variables/windNorthwardAmvivs2
+      longName: "V-COMPONENT (2)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs5_1"
-      source: variables/windEastwardAmvivs5_1
-      chunks: [1000000]
-      longName: "U-COMPONENT (5, 1)"
+    - name: "ObsValue/windNorthwardAmvivs3"
+      source: variables/windNorthwardAmvivs3
+      longName: "V-COMPONENT (3)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs5_2"
-      source: variables/windEastwardAmvivs5_2
-      chunks: [1000000]
-      longName: "U-COMPONENT (5, 2)"
+    - name: "ObsValue/windNorthwardAmvivs4"
+      source: variables/windNorthwardAmvivs4
+      longName: "V-COMPONENT (4)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs6_1"
-      source: variables/windEastwardAmvivs6_1
-      chunks: [1000000]
-      longName: "U-COMPONENT (6, 1)"
+    - name: "ObsValue/windNorthwardAmvivs5"
+      source: variables/windNorthwardAmvivs5
+      longName: "V-COMPONENT (5)"
       units: "m s-1"
 
-    - name: "ObsValue/windEastwardAmvivs6_2"
-      source: variables/windEastwardAmvivs6_2
-      chunks: [1000000]
-      longName: "U-COMPONENT (6, 2)"
+    - name: "ObsValue/windNorthwardAmvivs6"
+      source: variables/windNorthwardAmvivs6
+      longName: "V-COMPONENT (6)"
       units: "m s-1"
 
-    - name: "ObsValue/windNorthwardAmvivs1_1"
-      source: variables/windNorthwardAmvivs1_1
-      chunks: [1000000]
-      longName: "V-COMPONENT (1, 1)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs1_2"
-      source: variables/windNorthwardAmvivs1_2
-      chunks: [1000000]
-      longName: "V-COMPONENT (1, 2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs2_1"
-      source: variables/windNorthwardAmvivs2_1
-      chunks: [1000000]
-      longName: "V-COMPONENT (2, 1)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs2_2"
-      source: variables/windNorthwardAmvivs2_2
-      chunks: [1000000]
-      longName: "V-COMPONENT (2, 2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs3_1"
-      source: variables/windNorthwardAmvivs3_1
-      chunks: [1000000]
-      longName: "V-COMPONENT (3, 1)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs3_2"
-      source: variables/windNorthwardAmvivs3_2
-      chunks: [1000000]
-      longName: "V-COMPONENT (3, 2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs4_1"
-      source: variables/windNorthwardAmvivs4_1
-      chunks: [1000000]
-      longName: "V-COMPONENT (4, 1)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs4_2"
-      source: variables/windNorthwardAmvivs4_2
-      chunks: [1000000]
-      longName: "V-COMPONENT (4, 2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs5_1"
-      source: variables/windNorthwardAmvivs5_1
-      chunks: [1000000]
-      longName: "V-COMPONENT (5, 1)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs5_2"
-      source: variables/windNorthwardAmvivs5_2
-      chunks: [1000000]
-      longName: "V-COMPONENT (5, 2)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs6_1"
-      source: variables/windNorthwardAmvivs6_1
-      chunks: [1000000]
-      longName: "V-COMPONENT (6, 1)"
-      units: "m s-1"
-
-    - name: "ObsValue/windNorthwardAmvivs6_2"
-      source: variables/windNorthwardAmvivs6_2
-      chunks: [1000000]
-      longName: "V-COMPONENT (6, 2)"
-      units: "m s-1"
-
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent1_1"
-      source: variables/xAxisErrorEllipseMajorComponent1_1
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (1, 1)"
+    - name: "ObsValue/xAxisErrorEllipseMajorComponent1"
+      source: variables/xAxisErrorEllipseMajorComponent1
+      longName: "X-AXIS Error Ellipse Major Component (1)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent1_2"
-      source: variables/xAxisErrorEllipseMajorComponent1_2
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (1, 2)"
+    - name: "ObsValue/xAxisErrorEllipseMajorComponent2"
+      source: variables/xAxisErrorEllipseMajorComponent2
+      longName: "X-AXIS Error Ellipse Major Component (2)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent2_1"
-      source: variables/xAxisErrorEllipseMajorComponent2_1
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (2, 1)"
+    - name: "ObsValue/xAxisErrorEllipseMajorComponent3"
+      source: variables/xAxisErrorEllipseMajorComponent3
+      longName: "X-AXIS Error Ellipse Major Component (3)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent2_2"
-      source: variables/xAxisErrorEllipseMajorComponent2_2
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (2, 2)"
+    - name: "ObsValue/xAxisErrorEllipseMajorComponent4"
+      source: variables/xAxisErrorEllipseMajorComponent4
+      longName: "X-AXIS Error Ellipse Major Component (4)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent3_1"
-      source: variables/xAxisErrorEllipseMajorComponent3_1
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (3, 1)"
+    - name: "ObsValue/xAxisErrorEllipseMajorComponent5"
+      source: variables/xAxisErrorEllipseMajorComponent5
+      longName: "X-AXIS Error Ellipse Major Component (5)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent3_2"
-      source: variables/xAxisErrorEllipseMajorComponent3_2
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (3, 2)"
+    - name: "ObsValue/xAxisErrorEllipseMajorComponent6"
+      source: variables/xAxisErrorEllipseMajorComponent6
+      longName: "X-AXIS Error Ellipse Major Component (6)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent4_1"
-      source: variables/xAxisErrorEllipseMajorComponent4_1
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (4, 1)"
+    - name: "ObsValue/yAxisErrorEllipseMinorComponent1"
+      source: variables/yAxisErrorEllipseMinorComponent1
+      longName: "Y-AXIS Error Ellipse Minor Component (1)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent4_2"
-      source: variables/xAxisErrorEllipseMajorComponent4_2
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (4, 2)"
+    - name: "ObsValue/yAxisErrorEllipseMinorComponent2"
+      source: variables/yAxisErrorEllipseMinorComponent2
+      longName: "Y-AXIS Error Ellipse Minor Component (2)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent5_1"
-      source: variables/xAxisErrorEllipseMajorComponent5_1
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (5, 1)"
+    - name: "ObsValue/yAxisErrorEllipseMinorComponent3"
+      source: variables/yAxisErrorEllipseMinorComponent3
+      longName: "Y-AXIS Error Ellipse Minor Component (3)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent5_2"
-      source: variables/xAxisErrorEllipseMajorComponent5_2
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (5, 2)"
+    - name: "ObsValue/yAxisErrorEllipseMinorComponent4"
+      source: variables/yAxisErrorEllipseMinorComponent4
+      longName: "Y-AXIS Error Ellipse Minor Component (4)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent6_1"
-      source: variables/xAxisErrorEllipseMajorComponent6_1
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (6, 1)"
+    - name: "ObsValue/yAxisErrorEllipseMinorComponent5"
+      source: variables/yAxisErrorEllipseMinorComponent5
+      longName: "Y-AXIS Error Ellipse Minor Component (5)"
       units: "m"
 
-    - name: "ObsValue/xAxisErrorEllipseMajorComponent6_2"
-      source: variables/xAxisErrorEllipseMajorComponent6_2
-      chunks: [1000000]
-      longName: "X-AXIS Error Ellipse Major Component (6, 2)"
+    - name: "ObsValue/yAxisErrorEllipseMinorComponent6"
+      source: variables/yAxisErrorEllipseMinorComponent6
+      longName: "Y-AXIS Error Ellipse Minor Component (6)"
       units: "m"
 
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent1_1"
-      source: variables/yAxisErrorEllipseMinorComponent1_1
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (1, 1)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent1_2"
-      source: variables/yAxisErrorEllipseMinorComponent1_2
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (1, 2)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent2_1"
-      source: variables/yAxisErrorEllipseMinorComponent2_1
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (2, 1)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent2_2"
-      source: variables/yAxisErrorEllipseMinorComponent2_2
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (2, 2)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent3_1"
-      source: variables/yAxisErrorEllipseMinorComponent3_1
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (3, 1)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent3_2"
-      source: variables/yAxisErrorEllipseMinorComponent3_2
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (3, 2)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent4_1"
-      source: variables/yAxisErrorEllipseMinorComponent4_1
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (4, 1)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent4_2"
-      source: variables/yAxisErrorEllipseMinorComponent4_2
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (4, 2)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent5_1"
-      source: variables/yAxisErrorEllipseMinorComponent5_1
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (5, 1)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent5_2"
-      source: variables/yAxisErrorEllipseMinorComponent5_2
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (5, 2)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent6_1"
-      source: variables/yAxisErrorEllipseMinorComponent6_1
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (6, 1)"
-      units: "m"
-
-    - name: "ObsValue/yAxisErrorEllipseMinorComponent6_2"
-      source: variables/yAxisErrorEllipseMinorComponent6_2
-      chunks: [1000000]
-      longName: "Y-AXIS Error Ellipse Minor Component (6, 2)"
-      units: "m"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse1_1"
-      source: variables/angleOfXAxisInErrorEllipse1_1
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (1, 1)"
+    - name: "ObsValue/angleOfXAxisInErrorEllipse1"
+      source: variables/angleOfXAxisInErrorEllipse1
+      longName: "Angle Of X-AXIS In Error Ellipse (1)"
       units: "degree"
 
-    - name: "ObsValue/angleOfXAxisInErrorEllipse1_2"
-      source: variables/angleOfXAxisInErrorEllipse1_2
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (1, 2)"
+    - name: "ObsValue/angleOfXAxisInErrorEllipse2"
+      source: variables/angleOfXAxisInErrorEllipse2
+      longName: "Angle Of X-AXIS In Error Ellipse (2)"
       units: "degree"
 
-    - name: "ObsValue/angleOfXAxisInErrorEllipse2_1"
-      source: variables/angleOfXAxisInErrorEllipse2_1
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (2, 1)"
+    - name: "ObsValue/angleOfXAxisInErrorEllipse3"
+      source: variables/angleOfXAxisInErrorEllipse3
+      longName: "Angle Of X-AXIS In Error Ellipse (3)"
       units: "degree"
 
-    - name: "ObsValue/angleOfXAxisInErrorEllipse2_2"
-      source: variables/angleOfXAxisInErrorEllipse2_2
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (2, 2)"
+    - name: "ObsValue/angleOfXAxisInErrorEllipse4"
+      source: variables/angleOfXAxisInErrorEllipse4
+      longName: "Angle Of X-AXIS In Error Ellipse (4)"
       units: "degree"
 
-    - name: "ObsValue/angleOfXAxisInErrorEllipse3_1"
-      source: variables/angleOfXAxisInErrorEllipse3_1
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (3, 1)"
+    - name: "ObsValue/angleOfXAxisInErrorEllipse5"
+      source: variables/angleOfXAxisInErrorEllipse5
+      longName: "Angle Of X-AXIS In Error Ellipse (5)"
       units: "degree"
 
-    - name: "ObsValue/angleOfXAxisInErrorEllipse3_2"
-      source: variables/angleOfXAxisInErrorEllipse3_2
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (3, 2)"
-      units: "degree"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse4_1"
-      source: variables/angleOfXAxisInErrorEllipse4_1
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (4, 1)"
-      units: "degree"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse4_2"
-      source: variables/angleOfXAxisInErrorEllipse4_2
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (4, 2)"
-      units: "degree"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse5_1"
-      source: variables/angleOfXAxisInErrorEllipse5_1
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (5, 1)"
-      units: "degree"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse5_2"
-      source: variables/angleOfXAxisInErrorEllipse5_2
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (5, 2)"
-      units: "degree"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse6_1"
-      source: variables/angleOfXAxisInErrorEllipse6_1
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (6, 1)"
-      units: "degree"
-
-    - name: "ObsValue/angleOfXAxisInErrorEllipse6_2"
-      source: variables/angleOfXAxisInErrorEllipse6_2
-      chunks: [1000000]
-      longName: "Angle Of X-AXIS In Error Ellipse (6, 2)"
+    - name: "ObsValue/angleOfXAxisInErrorEllipse6"
+      source: variables/angleOfXAxisInErrorEllipse6
+      longName: "Angle Of X-AXIS In Error Ellipse (6)"
       units: "degree"
 
     - name: "ObsValue/modelWindEastward1"
@@ -2458,216 +1635,48 @@ encoder:
       chunks: [1000000]
       longName: "Cloud Phase"
 
-    - name: "ObsValue/presstopcloud11"
-      source: variables/presstopcloud11
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (1)"
+    - name: "ObsValue/presstopcloud1"
+      source: variables/presstopcloud1
+      longName: "Pressure At The Top Of Cloud"
       units: "Pa"
 
-    - name: "ObsValue/presstopcloud12"
-      source: variables/presstopcloud12
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (2)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud13"
-      source: variables/presstopcloud13
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (3)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud14"
-      source: variables/presstopcloud14
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (4)"
-      units: "Pa"
-
-    - name: "ObsValue/airTemperatureAmvcld1"
-      source: variables/airTemperatureAmvcld1
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (1)"
+    - name: "ObsValue/airTemperatureAmvcld"
+      source: variables/airTemperatureAmvcld
+      longName: "TEMPERATURE/DRY Bulb Temperature"
       units: "K"
 
-    - name: "ObsValue/airTemperatureAmvcld2"
-      source: variables/airTemperatureAmvcld2
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (2)"
-      units: "K"
-
-    - name: "ObsValue/airTemperatureAmvcld3"
-      source: variables/airTemperatureAmvcld3
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (3)"
-      units: "K"
-
-    - name: "ObsValue/airTemperatureAmvcld4"
-      source: variables/airTemperatureAmvcld4
-      chunks: [1000000]
-      longName: "TEMPERATURE/DRY Bulb Temperature (4)"
-      units: "K"
-
-    - name: "ObsValue/presstopcloud21"
-      source: variables/presstopcloud21
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (1)"
+    - name: "ObsValue/presstopcloud2"
+      source: variables/presstopcloud2
+      longName: "Pressure At The Top Of Cloud"
       units: "Pa"
 
-    - name: "ObsValue/presstopcloud22"
-      source: variables/presstopcloud22
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (2)"
+    - name: "ObsValue/presstopcloud3"
+      source: variables/presstopcloud3
+      longName: "Pressure At The Top Of Cloud"
       units: "Pa"
 
-    - name: "ObsValue/presstopcloud23"
-      source: variables/presstopcloud23
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (3)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud24"
-      source: variables/presstopcloud24
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (4)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud31"
-      source: variables/presstopcloud31
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (1)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud32"
-      source: variables/presstopcloud32
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (2)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud33"
-      source: variables/presstopcloud33
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (3)"
-      units: "Pa"
-
-    - name: "ObsValue/presstopcloud34"
-      source: variables/presstopcloud34
-      chunks: [1000000]
-      longName: "Pressure At The Top Of Cloud (4)"
-      units: "Pa"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvcld1"
-      source: variables/heightOfTopOfCloudAmvcld1
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (1)"
+    - name: "ObsValue/heightOfTopOfCloudAmvcld"
+      source: variables/heightOfTopOfCloudAmvcld
+      longName: "Height Of Top Of Cloud"
       units: "m"
 
-    - name: "ObsValue/heightOfTopOfCloudAmvcld2"
-      source: variables/heightOfTopOfCloudAmvcld2
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (2)"
-      units: "m"
+    - name: "ObsValue/cloudOpticalThickness"
+      source: variables/cloudOpticalThickness
+      longName: "Cloud Optical Thickness"
 
-    - name: "ObsValue/heightOfTopOfCloudAmvcld3"
-      source: variables/heightOfTopOfCloudAmvcld3
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (3)"
-      units: "m"
-
-    - name: "ObsValue/heightOfTopOfCloudAmvcld4"
-      source: variables/heightOfTopOfCloudAmvcld4
-      chunks: [1000000]
-      longName: "Height Of Top Of Cloud (4)"
-      units: "m"
-
-    - name: "ObsValue/cloudOpticalThickness1"
-      source: variables/cloudOpticalThickness1
-      chunks: [1000000]
-      longName: "Cloud Optical Thickness (1)"
-
-    - name: "ObsValue/cloudOpticalThickness2"
-      source: variables/cloudOpticalThickness2
-      chunks: [1000000]
-      longName: "Cloud Optical Thickness (2)"
-
-    - name: "ObsValue/cloudOpticalThickness3"
-      source: variables/cloudOpticalThickness3
-      chunks: [1000000]
-      longName: "Cloud Optical Thickness (3)"
-
-    - name: "ObsValue/cloudOpticalThickness4"
-      source: variables/cloudOpticalThickness4
-      chunks: [1000000]
-      longName: "Cloud Optical Thickness (4)"
-
-    - name: "ObsValue/iceLiquidWaterPath1"
-      source: variables/iceLiquidWaterPath1
-      chunks: [1000000]
-      longName: "ICE/LIQUID Water Path (1)"
+    - name: "ObsValue/iceLiquidWaterPath"
+      source: variables/iceLiquidWaterPath
+      longName: "ICE/LIQUID Water Path"
       units: "kg m-2"
 
-    - name: "ObsValue/iceLiquidWaterPath2"
-      source: variables/iceLiquidWaterPath2
-      chunks: [1000000]
-      longName: "ICE/LIQUID Water Path (2)"
-      units: "kg m-2"
-
-    - name: "ObsValue/iceLiquidWaterPath3"
-      source: variables/iceLiquidWaterPath3
-      chunks: [1000000]
-      longName: "ICE/LIQUID Water Path (3)"
-      units: "kg m-2"
-
-    - name: "ObsValue/iceLiquidWaterPath4"
-      source: variables/iceLiquidWaterPath4
-      chunks: [1000000]
-      longName: "ICE/LIQUID Water Path (4)"
-      units: "kg m-2"
-
-    - name: "ObsValue/cloudParticleSize1"
-      source: variables/cloudParticleSize1
-      chunks: [1000000]
-      longName: "Cloud Particle Size (1)"
+    - name: "ObsValue/cloudParticleSize"
+      source: variables/cloudParticleSize
+      longName: "Cloud Particle Size"
       units: "m"
 
-    - name: "ObsValue/cloudParticleSize2"
-      source: variables/cloudParticleSize2
-      chunks: [1000000]
-      longName: "Cloud Particle Size (2)"
-      units: "m"
-
-    - name: "ObsValue/cloudParticleSize3"
-      source: variables/cloudParticleSize3
-      chunks: [1000000]
-      longName: "Cloud Particle Size (3)"
-      units: "m"
-
-    - name: "ObsValue/cloudParticleSize4"
-      source: variables/cloudParticleSize4
-      chunks: [1000000]
-      longName: "Cloud Particle Size (4)"
-      units: "m"
-
-    - name: "ObsValue/emissivity1"
-      source: variables/emissivity1
-      chunks: [1000000]
-      longName: "Emissivity (1)"
-      units: "%"
-
-    - name: "ObsValue/emissivity2"
-      source: variables/emissivity2
-      chunks: [1000000]
-      longName: "Emissivity (2)"
-      units: "%"
-
-    - name: "ObsValue/emissivity3"
-      source: variables/emissivity3
-      chunks: [1000000]
-      longName: "Emissivity (3)"
-      units: "%"
-
-    - name: "ObsValue/emissivity4"
-      source: variables/emissivity4
-      chunks: [1000000]
-      longName: "Emissivity (4)"
+    - name: "ObsValue/emissivity"
+      source: variables/emissivity
+      longName: "Emissivity"
       units: "%"
 
     # QualityMarker

@@ -34,53 +34,21 @@ bufr:
     cloudFromAVHRRCloudMask:
       query: "*/CLAVR"
 
-    sensorChannelNumber1:
-      query: "*/AVCSEQ{1}/INCN"
+    sensorChannelNumber:
+      query: "*/AVCSEQ{1-5}/INCN"
 
-    sensorChannelNumber2:
-      query: "*/AVCSEQ{2}/INCN"
-
-    sensorChannelNumber3:
-      query: "*/AVCSEQ{3}/INCN"
-
-    sensorChannelNumber4:
-      query: "*/AVCSEQ{4}/INCN"
-
-    sensorChannelNumber5:
-      query: "*/AVCSEQ{5}/INCN"
-
-    albedo1:
-      query: "*/AVCSEQ{1}/ALBD"
-
-    albedo2:
-      query: "*/AVCSEQ{2}/ALBD"
-
-    albedo3:
-      query: "*/AVCSEQ{3}/ALBD"
-
-    albedo4:
-      query: "*/AVCSEQ{4}/ALBD"
-
-    albedo5:
-      query: "*/AVCSEQ{5}/ALBD"
+    albedo:
+      query: "*/AVCSEQ{1-5}/ALBD"
 
     # ObsValue
-    brightnessTemperature1:
-      query: "*/AVCSEQ{1}/TMBR"
-
-    brightnessTemperature2:
-      query: "*/AVCSEQ{2}/TMBR"
-
-    brightnessTemperature3:
-      query: "*/AVCSEQ{3}/TMBR"
-
-    brightnessTemperature4:
-      query: "*/AVCSEQ{4}/TMBR"
-
-    brightnessTemperature5:
-      query: "*/AVCSEQ{5}/TMBR"
+    brightnessTemperature:
+      query: "*/AVCSEQ{1-5}/TMBR"
 
 encoder:
+  dimensions:
+    - name: AvhrrChannel
+      path: "*/AVCSEQ{1-5}"
+
   globals:
     - name: "description"
       type: string
@@ -174,88 +142,17 @@ encoder:
       chunks: [1000000]
       longName: "Cloud From Avhrr (CLAVR) Cloud Mask"
 
-    - name: "MetaData/sensorChannelNumber1"
-      source: variables/sensorChannelNumber1
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (1)"
+    - name: "MetaData/sensorChannelNumber"
+      source: variables/sensorChannelNumber
+      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number"
 
-    - name: "MetaData/sensorChannelNumber2"
-      source: variables/sensorChannelNumber2
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (2)"
-
-    - name: "MetaData/sensorChannelNumber3"
-      source: variables/sensorChannelNumber3
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (3)"
-
-    - name: "MetaData/sensorChannelNumber4"
-      source: variables/sensorChannelNumber4
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (4)"
-
-    - name: "MetaData/sensorChannelNumber5"
-      source: variables/sensorChannelNumber5
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (5)"
-
-    - name: "MetaData/albedo1"
-      source: variables/albedo1
-      chunks: [1000000]
-      longName: "Albedo (1)"
-      units: "%"
-
-    - name: "MetaData/albedo2"
-      source: variables/albedo2
-      chunks: [1000000]
-      longName: "Albedo (2)"
-      units: "%"
-
-    - name: "MetaData/albedo3"
-      source: variables/albedo3
-      chunks: [1000000]
-      longName: "Albedo (3)"
-      units: "%"
-
-    - name: "MetaData/albedo4"
-      source: variables/albedo4
-      chunks: [1000000]
-      longName: "Albedo (4)"
-      units: "%"
-
-    - name: "MetaData/albedo5"
-      source: variables/albedo5
-      chunks: [1000000]
-      longName: "Albedo (5)"
+    - name: "MetaData/albedo"
+      source: variables/albedo
+      longName: "Albedo"
       units: "%"
 
     # ObsValue
-    - name: "ObsValue/brightnessTemperature1"
-      source: variables/brightnessTemperature1
-      chunks: [1000000]
-      longName: "Brightness Temperature (HIGH ACCURACY) (1)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature2"
-      source: variables/brightnessTemperature2
-      chunks: [1000000]
-      longName: "Brightness Temperature (HIGH ACCURACY) (2)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature3"
-      source: variables/brightnessTemperature3
-      chunks: [1000000]
-      longName: "Brightness Temperature (HIGH ACCURACY) (3)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature4"
-      source: variables/brightnessTemperature4
-      chunks: [1000000]
-      longName: "Brightness Temperature (HIGH ACCURACY) (4)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature5"
-      source: variables/brightnessTemperature5
-      chunks: [1000000]
-      longName: "Brightness Temperature (HIGH ACCURACY) (5)"
+    - name: "ObsValue/brightnessTemperature"
+      source: variables/brightnessTemperature
+      longName: "Brightness Temperature (HIGH ACCURACY)"
       units: "K"
