@@ -22,6 +22,9 @@ ways:
   Fixed-length sequences get the same filter with their own count, so a file without
   the sequence still declares its size. In tanks with levels, variable-length sequences
   become numbered variables instead, with a limit from the same file.
+- A variable-length sequence inside another one, such as AMVIVS in AMVIVR, gets one
+  dimension per element of the outer sequence (*/AMVIVR{2}/AMVIVS{1-4}), because
+  bufr-query misplaces elements when both levels have a {1-N} filter.
 - Raw report text stays in pieces for tanks without levels, for the ingestor to join.
   Tanks with levels do not store it, and file names are never stored.
 
@@ -727,11 +730,29 @@ def plan_sequences(dim_paths, queries, sizes, replications, tank_dropped=None, n
             plan.keep[plan.group_path] = (dimension_name(plan.group_path, None), None, True)
             plan.group_path = None
 
+    # bufr-query misplaces elements when a variable-length sequence is read with a {1-N}
+    # filter inside another filtered sequence: it packs the inner elements of every outer
+    # element one after another. So the outer sequence is numbered up to its own cap, and
+    # each of its elements gets a dimension for the inner one (see cap_dimensions).
+    split = set()
+    for path, (_name, source, varies) in list(plan.keep.items()):
+        if not varies or source is not None or sequence_of(path) == RAW_REPORT_SEQUENCE:
+            continue
+        for parent in list(plan.keep):
+            if path.startswith(parent + "/") and plan.keep[parent][1] is None:
+                kind, fixed = replications.get(sequence_of(parent), ("delayed", None))
+                del plan.keep[parent]
+                plan.number[parent] = fixed if kind == "fixed" else max(MIN_CAP, CAP_FACTOR * size(parent))
+                split.add(parent)
+
     # A dimension nested in a fixed-length sequence gets one dimension per element.
     # A variable-length parent cannot have a stable set of those, so read its first element.
     for path in plan.keep:
         for parent in plan.number:
-            if path.startswith(parent + "/") and replications.get(sequence_of(parent), ("delayed",))[0] != "fixed":
+            if (
+                path.startswith(parent + "/") and parent not in split
+                and replications.get(sequence_of(parent), ("delayed",))[0] != "fixed"
+            ):  # fmt: skip
                 plan.number[parent] = 1
 
     def short(path):

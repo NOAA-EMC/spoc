@@ -87,14 +87,32 @@ bufr:
     sensorChannelNumberIasichn:
       query: "*/IASICHN/CHNM"
 
-    startChannelIasisc:
-      query: "*/IASISC{1-3}/STCH"
+    startChannelIasisc1:
+      query: "*/IASISC{1}/STCH"
 
-    endChannelIasisc:
-      query: "*/IASISC{1-3}/ENCH"
+    startChannelIasisc2:
+      query: "*/IASISC{2}/STCH"
 
-    databaseIdentification:
-      query: "*/IASISC{1-3}/DBID"
+    startChannelIasisc3:
+      query: "*/IASISC{3}/STCH"
+
+    endChannelIasisc1:
+      query: "*/IASISC{1}/ENCH"
+
+    endChannelIasisc2:
+      query: "*/IASISC{2}/ENCH"
+
+    endChannelIasisc3:
+      query: "*/IASISC{3}/ENCH"
+
+    databaseIdentification1:
+      query: "*/IASISC{1}/DBID"
+
+    databaseIdentification2:
+      query: "*/IASISC{2}/DBID"
+
+    databaseIdentification3:
+      query: "*/IASISC{3}/DBID"
 
     instrumentIdentifier2:
       query: "*/SIID[2]"
@@ -148,14 +166,32 @@ bufr:
     scaledIasiRadiance:
       query: "*/IASICHN/SCRA"
 
-    scoreQuantizationFactor:
-      query: "*/IASISC{1-3}/SQFA"
+    scoreQuantizationFactor1:
+      query: "*/IASISC{1}/SQFA"
 
-    residualRmsInBand:
-      query: "*/IASISC{1-3}/RRIB"
+    scoreQuantizationFactor2:
+      query: "*/IASISC{2}/SQFA"
 
-    nonNormalisedPrincipalComponentScore:
-      query: "*/IASISC{1-3}/IASIPCS{1-240}/NNPCS"
+    scoreQuantizationFactor3:
+      query: "*/IASISC{3}/SQFA"
+
+    residualRmsInBand1:
+      query: "*/IASISC{1}/RRIB"
+
+    residualRmsInBand2:
+      query: "*/IASISC{2}/RRIB"
+
+    residualRmsInBand3:
+      query: "*/IASISC{3}/RRIB"
+
+    nonNormalisedPrincipalComponentScore1:
+      query: "*/IASISC{1}/IASIPCS{1-240}/NNPCS"
+
+    nonNormalisedPrincipalComponentScore2:
+      query: "*/IASISC{2}/IASIPCS{1-240}/NNPCS"
+
+    nonNormalisedPrincipalComponentScore3:
+      query: "*/IASISC{3}/IASIPCS{1-240}/NNPCS"
 
     cloudFree:
       query: "*/IASIL1CS{1-7}/FCPH"
@@ -214,11 +250,15 @@ encoder:
       path: "*/IASIL1CS{1-7}/AVHRCHN"
     - name: Iasiqf
       path: "*/IASIQF{1-3}"
-    - name: Iasisc
-      path: "*/IASISC{1-3}"
     # Variable length: read as the first 240 elements
-    - name: Iasipcs
-      path: "*/IASISC{1-3}/IASIPCS{1-240}"
+    - name: Iasipcs1
+      path: "*/IASISC{1}/IASIPCS{1-240}"
+    # Variable length: read as the first 240 elements
+    - name: Iasipcs2
+      path: "*/IASISC{2}/IASIPCS{1-240}"
+    # Variable length: read as the first 240 elements
+    - name: Iasipcs3
+      path: "*/IASISC{3}/IASIPCS{1-240}"
 
   globals:
     - name: "description"
@@ -390,17 +430,50 @@ encoder:
       source: variables/sensorChannelNumberIasichn
       longName: "Channel Number"
 
-    - name: "MetaData/startChannelIasisc"
-      source: variables/startChannelIasisc
-      longName: "Start Channel"
+    - name: "MetaData/startChannelIasisc1"
+      source: variables/startChannelIasisc1
+      chunks: [1000000]
+      longName: "Start Channel (1)"
 
-    - name: "MetaData/endChannelIasisc"
-      source: variables/endChannelIasisc
-      longName: "End Channel"
+    - name: "MetaData/startChannelIasisc2"
+      source: variables/startChannelIasisc2
+      chunks: [1000000]
+      longName: "Start Channel (2)"
 
-    - name: "MetaData/databaseIdentification"
-      source: variables/databaseIdentification
-      longName: "Database Identification"
+    - name: "MetaData/startChannelIasisc3"
+      source: variables/startChannelIasisc3
+      chunks: [1000000]
+      longName: "Start Channel (3)"
+
+    - name: "MetaData/endChannelIasisc1"
+      source: variables/endChannelIasisc1
+      chunks: [1000000]
+      longName: "End Channel (1)"
+
+    - name: "MetaData/endChannelIasisc2"
+      source: variables/endChannelIasisc2
+      chunks: [1000000]
+      longName: "End Channel (2)"
+
+    - name: "MetaData/endChannelIasisc3"
+      source: variables/endChannelIasisc3
+      chunks: [1000000]
+      longName: "End Channel (3)"
+
+    - name: "MetaData/databaseIdentification1"
+      source: variables/databaseIdentification1
+      chunks: [1000000]
+      longName: "Database Identification (1)"
+
+    - name: "MetaData/databaseIdentification2"
+      source: variables/databaseIdentification2
+      chunks: [1000000]
+      longName: "Database Identification (2)"
+
+    - name: "MetaData/databaseIdentification3"
+      source: variables/databaseIdentification3
+      chunks: [1000000]
+      longName: "Database Identification (3)"
 
     - name: "MetaData/instrumentIdentifier2"
       source: variables/instrumentIdentifier2
@@ -485,17 +558,47 @@ encoder:
       longName: "Scaled Iasi Radiance"
       units: "W m-2 sr-1 m"
 
-    - name: "ObsValue/scoreQuantizationFactor"
-      source: variables/scoreQuantizationFactor
-      longName: "Score Quantization Factor"
+    - name: "ObsValue/scoreQuantizationFactor1"
+      source: variables/scoreQuantizationFactor1
+      chunks: [1000000]
+      longName: "Score Quantization Factor (1)"
 
-    - name: "ObsValue/residualRmsInBand"
-      source: variables/residualRmsInBand
-      longName: "Residual Rms In Band"
+    - name: "ObsValue/scoreQuantizationFactor2"
+      source: variables/scoreQuantizationFactor2
+      chunks: [1000000]
+      longName: "Score Quantization Factor (2)"
 
-    - name: "ObsValue/nonNormalisedPrincipalComponentScore"
-      source: variables/nonNormalisedPrincipalComponentScore
-      longName: "NON-NORMALISED Principal Component Score"
+    - name: "ObsValue/scoreQuantizationFactor3"
+      source: variables/scoreQuantizationFactor3
+      chunks: [1000000]
+      longName: "Score Quantization Factor (3)"
+
+    - name: "ObsValue/residualRmsInBand1"
+      source: variables/residualRmsInBand1
+      chunks: [1000000]
+      longName: "Residual Rms In Band (1)"
+
+    - name: "ObsValue/residualRmsInBand2"
+      source: variables/residualRmsInBand2
+      chunks: [1000000]
+      longName: "Residual Rms In Band (2)"
+
+    - name: "ObsValue/residualRmsInBand3"
+      source: variables/residualRmsInBand3
+      chunks: [1000000]
+      longName: "Residual Rms In Band (3)"
+
+    - name: "ObsValue/nonNormalisedPrincipalComponentScore1"
+      source: variables/nonNormalisedPrincipalComponentScore1
+      longName: "NON-NORMALISED Principal Component Score (1)"
+
+    - name: "ObsValue/nonNormalisedPrincipalComponentScore2"
+      source: variables/nonNormalisedPrincipalComponentScore2
+      longName: "NON-NORMALISED Principal Component Score (2)"
+
+    - name: "ObsValue/nonNormalisedPrincipalComponentScore3"
+      source: variables/nonNormalisedPrincipalComponentScore3
+      longName: "NON-NORMALISED Principal Component Score (3)"
 
     - name: "ObsValue/cloudFree"
       source: variables/cloudFree
