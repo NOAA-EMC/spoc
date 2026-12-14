@@ -42,16 +42,16 @@ bufr:
       query: "*/ACAV"
 
     satelliteConstellationRO:
-      query: "*/GNSSRPSQ/SCLF"
+      query: "*/GNSSRPSQ{1-25}/SCLF"
 
     satelliteTransmitterId:
-      query: "*/GNSSRPSQ/PTID"
+      query: "*/GNSSRPSQ{1-25}/PTID"
 
     sensorAzimuthAngle:
-      query: "*/GNSSRPSQ/BEARAZ"
+      query: "*/GNSSRPSQ{1-25}/BEARAZ"
 
     elevation:
-      query: "*/GNSSRPSQ/ELEV"
+      query: "*/GNSSRPSQ{1-25}/ELEV"
 
     sampleScanningModeSignificance1:
       query: "*/SSMS[1]"
@@ -94,10 +94,10 @@ bufr:
       query: "*/REHU"
 
     atmosphericPathDelayInSatelliteSignal:
-      query: "*/GNSSRPSQ/APDS"
+      query: "*/GNSSRPSQ{1-25}/APDS"
 
     estimatedErrorInAtmosphericPathDelay:
-      query: "*/GNSSRPSQ/APDE"
+      query: "*/GNSSRPSQ{1-25}/APDE"
 
     differenceInPathDelaysForLimbViewsAtExtremes1:
       query: "*/PDDX[1]"
@@ -130,7 +130,7 @@ bufr:
 encoder:
   dimensions:
     - name: Gnssrpsq
-      path: "*/GNSSRPSQ"
+      path: "*/GNSSRPSQ{1-25}"
 
   globals:
     - name: "description"

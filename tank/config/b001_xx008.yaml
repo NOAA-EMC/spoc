@@ -95,41 +95,8 @@ bufr:
     minute:
       query: "*/MINU"
 
-    timePeriodMinutes1:
-      query: "*/CTWNDS{1}/TPMI"
-
-    timePeriodMinutes2:
-      query: "*/CTWNDS{2}/TPMI"
-
-    timePeriodMinutes3:
-      query: "*/CTWNDS{3}/TPMI"
-
-    timePeriodMinutes4:
-      query: "*/CTWNDS{4}/TPMI"
-
-    timePeriodMinutes5:
-      query: "*/CTWNDS{5}/TPMI"
-
-    timePeriodMinutes6:
-      query: "*/CTWNDS{6}/TPMI"
-
-    timePeriodMinutes7:
-      query: "*/CTWNDS{7}/TPMI"
-
-    timePeriodMinutes8:
-      query: "*/CTWNDS{8}/TPMI"
-
-    timePeriodMinutes9:
-      query: "*/CTWNDS{9}/TPMI"
-
-    timePeriodMinutes10:
-      query: "*/CTWNDS{10}/TPMI"
-
-    timePeriodMinutes11:
-      query: "*/CTWNDS{11}/TPMI"
-
-    timePeriodMinutes12:
-      query: "*/CTWNDS{12}/TPMI"
+    timePeriodMinutesCtwnds:
+      query: "*/CTWNDS{1-12}/TPMI"
 
     rawReportString:
       query: "*/RAWRPT/RRSTG"
@@ -228,41 +195,14 @@ bufr:
     windWaveHeight:
       query: "*/WAVSQ2/HOWW"
 
-    swellWaveDirection1:
-      query: "*/WAVSQ3{1}/DOSW"
+    swellWaveDirection:
+      query: "*/WAVSQ3{1-4}/DOSW"
 
-    swellWaveDirection2:
-      query: "*/WAVSQ3{2}/DOSW"
+    swellWavePeriod:
+      query: "*/WAVSQ3{1-4}/POSW"
 
-    swellWaveDirection3:
-      query: "*/WAVSQ3{3}/DOSW"
-
-    swellWaveDirection4:
-      query: "*/WAVSQ3{4}/DOSW"
-
-    swellWavePeriod1:
-      query: "*/WAVSQ3{1}/POSW"
-
-    swellWavePeriod2:
-      query: "*/WAVSQ3{2}/POSW"
-
-    swellWavePeriod3:
-      query: "*/WAVSQ3{3}/POSW"
-
-    swellWavePeriod4:
-      query: "*/WAVSQ3{4}/POSW"
-
-    swellWaveHeight1:
-      query: "*/WAVSQ3{1}/HOSW"
-
-    swellWaveHeight2:
-      query: "*/WAVSQ3{2}/HOSW"
-
-    swellWaveHeight3:
-      query: "*/WAVSQ3{3}/HOSW"
-
-    swellWaveHeight4:
-      query: "*/WAVSQ3{4}/HOSW"
+    swellWaveHeight:
+      query: "*/WAVSQ3{1-4}/HOSW"
 
     peakWindDirection:
       query: "*/PKWDDR"
@@ -270,77 +210,11 @@ bufr:
     peakWindSpeed:
       query: "*/PKWDSP"
 
-    continuousWindDirectionInDegrees1:
-      query: "*/CTWNDS{1}/WDRC"
+    continuousWindDirectionInDegrees:
+      query: "*/CTWNDS{1-12}/WDRC"
 
-    continuousWindDirectionInDegrees2:
-      query: "*/CTWNDS{2}/WDRC"
-
-    continuousWindDirectionInDegrees3:
-      query: "*/CTWNDS{3}/WDRC"
-
-    continuousWindDirectionInDegrees4:
-      query: "*/CTWNDS{4}/WDRC"
-
-    continuousWindDirectionInDegrees5:
-      query: "*/CTWNDS{5}/WDRC"
-
-    continuousWindDirectionInDegrees6:
-      query: "*/CTWNDS{6}/WDRC"
-
-    continuousWindDirectionInDegrees7:
-      query: "*/CTWNDS{7}/WDRC"
-
-    continuousWindDirectionInDegrees8:
-      query: "*/CTWNDS{8}/WDRC"
-
-    continuousWindDirectionInDegrees9:
-      query: "*/CTWNDS{9}/WDRC"
-
-    continuousWindDirectionInDegrees10:
-      query: "*/CTWNDS{10}/WDRC"
-
-    continuousWindDirectionInDegrees11:
-      query: "*/CTWNDS{11}/WDRC"
-
-    continuousWindDirectionInDegrees12:
-      query: "*/CTWNDS{12}/WDRC"
-
-    continuousWindSpeedInMSec1:
-      query: "*/CTWNDS{1}/WDSC"
-
-    continuousWindSpeedInMSec2:
-      query: "*/CTWNDS{2}/WDSC"
-
-    continuousWindSpeedInMSec3:
-      query: "*/CTWNDS{3}/WDSC"
-
-    continuousWindSpeedInMSec4:
-      query: "*/CTWNDS{4}/WDSC"
-
-    continuousWindSpeedInMSec5:
-      query: "*/CTWNDS{5}/WDSC"
-
-    continuousWindSpeedInMSec6:
-      query: "*/CTWNDS{6}/WDSC"
-
-    continuousWindSpeedInMSec7:
-      query: "*/CTWNDS{7}/WDSC"
-
-    continuousWindSpeedInMSec8:
-      query: "*/CTWNDS{8}/WDSC"
-
-    continuousWindSpeedInMSec9:
-      query: "*/CTWNDS{9}/WDSC"
-
-    continuousWindSpeedInMSec10:
-      query: "*/CTWNDS{10}/WDSC"
-
-    continuousWindSpeedInMSec11:
-      query: "*/CTWNDS{11}/WDSC"
-
-    continuousWindSpeedInMSec12:
-      query: "*/CTWNDS{12}/WDSC"
+    continuousWindSpeedInMSec:
+      query: "*/CTWNDS{1-12}/WDSC"
 
     tideElevWithRespectToMeanLowerLowWater:
       query: "*/TLLW"
@@ -384,100 +258,12 @@ bufr:
       query: "*/ABSENT"
       type: int
 
-    tidalElevWithRespectToChart1:
-      query: "*/ABSENT"
+    tidalElevWithRespectToChartTide2:
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: float
 
-    tidalElevWithRespectToChart2:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart3:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart4:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart5:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart6:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart7:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart8:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart9:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart10:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart11:
-      query: "*/ABSENT"
-      type: float
-
-    tidalElevWithRespectToChart12:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation1:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation2:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation3:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation4:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation5:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation6:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation7:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation8:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation9:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation10:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation11:
-      query: "*/ABSENT"
-      type: float
-
-    meteorologicalResidualTidalElevation12:
-      query: "*/ABSENT"
+    meteorologicalResidualTidalElevation:
+      query: "*/ABSENT1{1-12}/ABSENT"
       type: float
 
     tideStationAutomatedMeteorologicalDataCheck:
@@ -922,8 +708,17 @@ bufr:
 
 encoder:
   dimensions:
+    # Not in this tank: other tanks in this dataset have it
+    - name: Tide2
+      path: "*/ABSENT1{1-12}"
+    # Variable length: read as the first 12 elements
+    - name: Ctwnds
+      path: "*/CTWNDS{1-12}"
     - name: RawReportChunk
       path: "*/RAWRPT"
+    # Variable length: read as the first 4 elements
+    - name: WaveSpectralBand
+      path: "*/WAVSQ3{1-4}"
 
   globals:
     - name: "description"
@@ -1104,76 +899,9 @@ encoder:
       longName: "Minute"
       units: "min"
 
-    - name: "MetaData/timePeriodMinutes1"
-      source: variables/timePeriodMinutes1
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (1)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes2"
-      source: variables/timePeriodMinutes2
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (2)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes3"
-      source: variables/timePeriodMinutes3
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (3)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes4"
-      source: variables/timePeriodMinutes4
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (4)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes5"
-      source: variables/timePeriodMinutes5
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (5)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes6"
-      source: variables/timePeriodMinutes6
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (6)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes7"
-      source: variables/timePeriodMinutes7
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (7)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes8"
-      source: variables/timePeriodMinutes8
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (8)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes9"
-      source: variables/timePeriodMinutes9
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (9)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes10"
-      source: variables/timePeriodMinutes10
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (10)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes11"
-      source: variables/timePeriodMinutes11
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (11)"
-      units: "min"
-
-    - name: "MetaData/timePeriodMinutes12"
-      source: variables/timePeriodMinutes12
-      chunks: [1000000]
-      longName: "Time Period Or Displacement (12)"
+    - name: "MetaData/timePeriodMinutesCtwnds"
+      source: variables/timePeriodMinutesCtwnds
+      longName: "Time Period Or Displacement"
       units: "min"
 
     - name: "MetaData/rawReportString"
@@ -1362,76 +1090,19 @@ encoder:
       longName: "Height Of Wind Waves"
       units: "m"
 
-    - name: "ObsValue/swellWaveDirection1"
-      source: variables/swellWaveDirection1
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (1)"
+    - name: "ObsValue/swellWaveDirection"
+      source: variables/swellWaveDirection
+      longName: "Direction Of Swell Waves"
       units: "degree"
 
-    - name: "ObsValue/swellWaveDirection2"
-      source: variables/swellWaveDirection2
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (2)"
-      units: "degree"
-
-    - name: "ObsValue/swellWaveDirection3"
-      source: variables/swellWaveDirection3
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (3)"
-      units: "degree"
-
-    - name: "ObsValue/swellWaveDirection4"
-      source: variables/swellWaveDirection4
-      chunks: [1000000]
-      longName: "Direction Of Swell Waves (4)"
-      units: "degree"
-
-    - name: "ObsValue/swellWavePeriod1"
-      source: variables/swellWavePeriod1
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (1)"
+    - name: "ObsValue/swellWavePeriod"
+      source: variables/swellWavePeriod
+      longName: "Period Of Swell Waves"
       units: "s"
 
-    - name: "ObsValue/swellWavePeriod2"
-      source: variables/swellWavePeriod2
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (2)"
-      units: "s"
-
-    - name: "ObsValue/swellWavePeriod3"
-      source: variables/swellWavePeriod3
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (3)"
-      units: "s"
-
-    - name: "ObsValue/swellWavePeriod4"
-      source: variables/swellWavePeriod4
-      chunks: [1000000]
-      longName: "Period Of Swell Waves (4)"
-      units: "s"
-
-    - name: "ObsValue/swellWaveHeight1"
-      source: variables/swellWaveHeight1
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (1)"
-      units: "m"
-
-    - name: "ObsValue/swellWaveHeight2"
-      source: variables/swellWaveHeight2
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (2)"
-      units: "m"
-
-    - name: "ObsValue/swellWaveHeight3"
-      source: variables/swellWaveHeight3
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (3)"
-      units: "m"
-
-    - name: "ObsValue/swellWaveHeight4"
-      source: variables/swellWaveHeight4
-      chunks: [1000000]
-      longName: "Height Of Swell Waves (4)"
+    - name: "ObsValue/swellWaveHeight"
+      source: variables/swellWaveHeight
+      longName: "Height Of Swell Waves"
       units: "m"
 
     - name: "ObsValue/peakWindDirection"
@@ -1446,148 +1117,14 @@ encoder:
       longName: "Peak Wind Speed"
       units: "m s-1"
 
-    - name: "ObsValue/continuousWindDirectionInDegrees1"
-      source: variables/continuousWindDirectionInDegrees1
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (1)"
+    - name: "ObsValue/continuousWindDirectionInDegrees"
+      source: variables/continuousWindDirectionInDegrees
+      longName: "Continuous Wind Direction In Degrees"
       units: "degree"
 
-    - name: "ObsValue/continuousWindDirectionInDegrees2"
-      source: variables/continuousWindDirectionInDegrees2
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (2)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees3"
-      source: variables/continuousWindDirectionInDegrees3
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (3)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees4"
-      source: variables/continuousWindDirectionInDegrees4
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (4)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees5"
-      source: variables/continuousWindDirectionInDegrees5
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (5)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees6"
-      source: variables/continuousWindDirectionInDegrees6
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (6)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees7"
-      source: variables/continuousWindDirectionInDegrees7
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (7)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees8"
-      source: variables/continuousWindDirectionInDegrees8
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (8)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees9"
-      source: variables/continuousWindDirectionInDegrees9
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (9)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees10"
-      source: variables/continuousWindDirectionInDegrees10
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (10)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees11"
-      source: variables/continuousWindDirectionInDegrees11
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (11)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindDirectionInDegrees12"
-      source: variables/continuousWindDirectionInDegrees12
-      chunks: [1000000]
-      longName: "Continuous Wind Direction In Degrees (12)"
-      units: "degree"
-
-    - name: "ObsValue/continuousWindSpeedInMSec1"
-      source: variables/continuousWindSpeedInMSec1
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (1)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec2"
-      source: variables/continuousWindSpeedInMSec2
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (2)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec3"
-      source: variables/continuousWindSpeedInMSec3
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (3)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec4"
-      source: variables/continuousWindSpeedInMSec4
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (4)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec5"
-      source: variables/continuousWindSpeedInMSec5
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (5)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec6"
-      source: variables/continuousWindSpeedInMSec6
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (6)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec7"
-      source: variables/continuousWindSpeedInMSec7
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (7)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec8"
-      source: variables/continuousWindSpeedInMSec8
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (8)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec9"
-      source: variables/continuousWindSpeedInMSec9
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (9)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec10"
-      source: variables/continuousWindSpeedInMSec10
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (10)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec11"
-      source: variables/continuousWindSpeedInMSec11
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (11)"
-      units: "m s-1"
-
-    - name: "ObsValue/continuousWindSpeedInMSec12"
-      source: variables/continuousWindSpeedInMSec12
-      chunks: [1000000]
-      longName: "Continuous Wind Speed In M/SEC (12)"
+    - name: "ObsValue/continuousWindSpeedInMSec"
+      source: variables/continuousWindSpeedInMSec
+      longName: "Continuous Wind Speed In M/SEC"
       units: "m s-1"
 
     - name: "ObsValue/tideElevWithRespectToMeanLowerLowWater"
@@ -1655,148 +1192,14 @@ encoder:
       chunks: [1000000]
       longName: "Tide Station Manual Water Data Check"
 
-    - name: "ObsValue/tidalElevWithRespectToChart1"
-      source: variables/tidalElevWithRespectToChart1
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (1)"
+    - name: "ObsValue/tidalElevWithRespectToChartTide2"
+      source: variables/tidalElevWithRespectToChartTide2
+      longName: "Tidal Elev With Respect To Chart"
       units: "m"
 
-    - name: "ObsValue/tidalElevWithRespectToChart2"
-      source: variables/tidalElevWithRespectToChart2
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (2)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart3"
-      source: variables/tidalElevWithRespectToChart3
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (3)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart4"
-      source: variables/tidalElevWithRespectToChart4
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (4)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart5"
-      source: variables/tidalElevWithRespectToChart5
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (5)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart6"
-      source: variables/tidalElevWithRespectToChart6
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (6)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart7"
-      source: variables/tidalElevWithRespectToChart7
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (7)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart8"
-      source: variables/tidalElevWithRespectToChart8
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (8)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart9"
-      source: variables/tidalElevWithRespectToChart9
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (9)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart10"
-      source: variables/tidalElevWithRespectToChart10
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (10)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart11"
-      source: variables/tidalElevWithRespectToChart11
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (11)"
-      units: "m"
-
-    - name: "ObsValue/tidalElevWithRespectToChart12"
-      source: variables/tidalElevWithRespectToChart12
-      chunks: [1000000]
-      longName: "Tidal Elev With Respect To Chart (12)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation1"
-      source: variables/meteorologicalResidualTidalElevation1
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (1)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation2"
-      source: variables/meteorologicalResidualTidalElevation2
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (2)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation3"
-      source: variables/meteorologicalResidualTidalElevation3
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (3)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation4"
-      source: variables/meteorologicalResidualTidalElevation4
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (4)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation5"
-      source: variables/meteorologicalResidualTidalElevation5
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (5)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation6"
-      source: variables/meteorologicalResidualTidalElevation6
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (6)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation7"
-      source: variables/meteorologicalResidualTidalElevation7
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (7)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation8"
-      source: variables/meteorologicalResidualTidalElevation8
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (8)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation9"
-      source: variables/meteorologicalResidualTidalElevation9
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (9)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation10"
-      source: variables/meteorologicalResidualTidalElevation10
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (10)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation11"
-      source: variables/meteorologicalResidualTidalElevation11
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (11)"
-      units: "m"
-
-    - name: "ObsValue/meteorologicalResidualTidalElevation12"
-      source: variables/meteorologicalResidualTidalElevation12
-      chunks: [1000000]
-      longName: "Meteorological Residual Tidal Elevation (12)"
+    - name: "ObsValue/meteorologicalResidualTidalElevation"
+      source: variables/meteorologicalResidualTidalElevation
+      longName: "Meteorological Residual Tidal Elevation"
       units: "m"
 
     - name: "ObsValue/tideStationAutomatedMeteorologicalDataCheck"

@@ -66,122 +66,23 @@ bufr:
     stationElevation:
       query: "*/SELV"
 
-    startChannelIasiqf1:
-      query: "*/IASIQF{1}/STCH"
+    startChannelIasiqf:
+      query: "*/IASIQF{1-3}/STCH"
 
-    startChannelIasiqf2:
-      query: "*/IASIQF{2}/STCH"
+    endChannelIasiqf:
+      query: "*/IASIQF{1-3}/ENCH"
 
-    startChannelIasiqf3:
-      query: "*/IASIQF{3}/STCH"
+    qualityFlags:
+      query: "*/IASIQF{1-3}/QGFQ"
 
-    endChannelIasiqf1:
-      query: "*/IASIQF{1}/ENCH"
+    startChannelIasil1cb:
+      query: "*/IASIL1CB{1-10}/STCH"
 
-    endChannelIasiqf2:
-      query: "*/IASIQF{2}/ENCH"
+    endChannelIasil1cb:
+      query: "*/IASIL1CB{1-10}/ENCH"
 
-    endChannelIasiqf3:
-      query: "*/IASIQF{3}/ENCH"
-
-    qualityFlags1:
-      query: "*/IASIQF{1}/QGFQ"
-
-    qualityFlags2:
-      query: "*/IASIQF{2}/QGFQ"
-
-    qualityFlags3:
-      query: "*/IASIQF{3}/QGFQ"
-
-    startChannelIasil1cb1:
-      query: "*/IASIL1CB{1}/STCH"
-
-    startChannelIasil1cb2:
-      query: "*/IASIL1CB{2}/STCH"
-
-    startChannelIasil1cb3:
-      query: "*/IASIL1CB{3}/STCH"
-
-    startChannelIasil1cb4:
-      query: "*/IASIL1CB{4}/STCH"
-
-    startChannelIasil1cb5:
-      query: "*/IASIL1CB{5}/STCH"
-
-    startChannelIasil1cb6:
-      query: "*/IASIL1CB{6}/STCH"
-
-    startChannelIasil1cb7:
-      query: "*/IASIL1CB{7}/STCH"
-
-    startChannelIasil1cb8:
-      query: "*/IASIL1CB{8}/STCH"
-
-    startChannelIasil1cb9:
-      query: "*/IASIL1CB{9}/STCH"
-
-    startChannelIasil1cb10:
-      query: "*/IASIL1CB{10}/STCH"
-
-    endChannelIasil1cb1:
-      query: "*/IASIL1CB{1}/ENCH"
-
-    endChannelIasil1cb2:
-      query: "*/IASIL1CB{2}/ENCH"
-
-    endChannelIasil1cb3:
-      query: "*/IASIL1CB{3}/ENCH"
-
-    endChannelIasil1cb4:
-      query: "*/IASIL1CB{4}/ENCH"
-
-    endChannelIasil1cb5:
-      query: "*/IASIL1CB{5}/ENCH"
-
-    endChannelIasil1cb6:
-      query: "*/IASIL1CB{6}/ENCH"
-
-    endChannelIasil1cb7:
-      query: "*/IASIL1CB{7}/ENCH"
-
-    endChannelIasil1cb8:
-      query: "*/IASIL1CB{8}/ENCH"
-
-    endChannelIasil1cb9:
-      query: "*/IASIL1CB{9}/ENCH"
-
-    endChannelIasil1cb10:
-      query: "*/IASIL1CB{10}/ENCH"
-
-    channelScaleFactor1:
-      query: "*/IASIL1CB{1}/CHSF"
-
-    channelScaleFactor2:
-      query: "*/IASIL1CB{2}/CHSF"
-
-    channelScaleFactor3:
-      query: "*/IASIL1CB{3}/CHSF"
-
-    channelScaleFactor4:
-      query: "*/IASIL1CB{4}/CHSF"
-
-    channelScaleFactor5:
-      query: "*/IASIL1CB{5}/CHSF"
-
-    channelScaleFactor6:
-      query: "*/IASIL1CB{6}/CHSF"
-
-    channelScaleFactor7:
-      query: "*/IASIL1CB{7}/CHSF"
-
-    channelScaleFactor8:
-      query: "*/IASIL1CB{8}/CHSF"
-
-    channelScaleFactor9:
-      query: "*/IASIL1CB{9}/CHSF"
-
-    channelScaleFactor10:
-      query: "*/IASIL1CB{10}/CHSF"
+    channelScaleFactor:
+      query: "*/IASIL1CB{1-10}/CHSF"
 
     sensorChannelNumberIasichn:
       query: "*/IASICHN/CHNM"
@@ -219,110 +120,20 @@ bufr:
     avhrrChannelCombination:
       query: "*/AVHCST"
 
-    yAngularPositionFromCentreOfGravity1:
-      query: "*/IASIL1CS{1}/YAPCG"
+    yAngularPositionFromCentreOfGravity:
+      query: "*/IASIL1CS{1-7}/YAPCG"
 
-    yAngularPositionFromCentreOfGravity2:
-      query: "*/IASIL1CS{2}/YAPCG"
+    zAngularPositionFromCentreOfGravity:
+      query: "*/IASIL1CS{1-7}/ZAPCG"
 
-    yAngularPositionFromCentreOfGravity3:
-      query: "*/IASIL1CS{3}/YAPCG"
+    sensorChannelNumberAvhrchn:
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHNM"
 
-    yAngularPositionFromCentreOfGravity4:
-      query: "*/IASIL1CS{4}/YAPCG"
+    channelScaleFactor1:
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHSF[1]"
 
-    yAngularPositionFromCentreOfGravity5:
-      query: "*/IASIL1CS{5}/YAPCG"
-
-    yAngularPositionFromCentreOfGravity6:
-      query: "*/IASIL1CS{6}/YAPCG"
-
-    yAngularPositionFromCentreOfGravity7:
-      query: "*/IASIL1CS{7}/YAPCG"
-
-    zAngularPositionFromCentreOfGravity1:
-      query: "*/IASIL1CS{1}/ZAPCG"
-
-    zAngularPositionFromCentreOfGravity2:
-      query: "*/IASIL1CS{2}/ZAPCG"
-
-    zAngularPositionFromCentreOfGravity3:
-      query: "*/IASIL1CS{3}/ZAPCG"
-
-    zAngularPositionFromCentreOfGravity4:
-      query: "*/IASIL1CS{4}/ZAPCG"
-
-    zAngularPositionFromCentreOfGravity5:
-      query: "*/IASIL1CS{5}/ZAPCG"
-
-    zAngularPositionFromCentreOfGravity6:
-      query: "*/IASIL1CS{6}/ZAPCG"
-
-    zAngularPositionFromCentreOfGravity7:
-      query: "*/IASIL1CS{7}/ZAPCG"
-
-    sensorChannelNumberAvhrchn1:
-      query: "*/IASIL1CS{1}/AVHRCHN/CHNM"
-
-    sensorChannelNumberAvhrchn2:
-      query: "*/IASIL1CS{2}/AVHRCHN/CHNM"
-
-    sensorChannelNumberAvhrchn3:
-      query: "*/IASIL1CS{3}/AVHRCHN/CHNM"
-
-    sensorChannelNumberAvhrchn4:
-      query: "*/IASIL1CS{4}/AVHRCHN/CHNM"
-
-    sensorChannelNumberAvhrchn5:
-      query: "*/IASIL1CS{5}/AVHRCHN/CHNM"
-
-    sensorChannelNumberAvhrchn6:
-      query: "*/IASIL1CS{6}/AVHRCHN/CHNM"
-
-    sensorChannelNumberAvhrchn7:
-      query: "*/IASIL1CS{7}/AVHRCHN/CHNM"
-
-    channelScaleFactor11:
-      query: "*/IASIL1CS{1}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor12:
-      query: "*/IASIL1CS{2}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor13:
-      query: "*/IASIL1CS{3}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor14:
-      query: "*/IASIL1CS{4}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor15:
-      query: "*/IASIL1CS{5}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor16:
-      query: "*/IASIL1CS{6}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor17:
-      query: "*/IASIL1CS{7}/AVHRCHN/CHSF[1]"
-
-    channelScaleFactor21:
-      query: "*/IASIL1CS{1}/AVHRCHN/CHSF[2]"
-
-    channelScaleFactor22:
-      query: "*/IASIL1CS{2}/AVHRCHN/CHSF[2]"
-
-    channelScaleFactor23:
-      query: "*/IASIL1CS{3}/AVHRCHN/CHSF[2]"
-
-    channelScaleFactor24:
-      query: "*/IASIL1CS{4}/AVHRCHN/CHSF[2]"
-
-    channelScaleFactor25:
-      query: "*/IASIL1CS{5}/AVHRCHN/CHSF[2]"
-
-    channelScaleFactor26:
-      query: "*/IASIL1CS{6}/AVHRCHN/CHSF[2]"
-
-    channelScaleFactor27:
-      query: "*/IASIL1CS{7}/AVHRCHN/CHSF[2]"
+    channelScaleFactor2:
+      query: "*/IASIL1CS{1-7}/AVHRCHN/CHSF[2]"
 
     surfaceType1:
       query: "*/RSST[1]"
@@ -374,76 +185,22 @@ bufr:
       query: "*/IASISC{3}/RRIB"
 
     nonNormalisedPrincipalComponentScore1:
-      query: "*/IASISC{1}/IASIPCS/NNPCS"
+      query: "*/IASISC{1}/IASIPCS{1-240}/NNPCS"
 
     nonNormalisedPrincipalComponentScore2:
-      query: "*/IASISC{2}/IASIPCS/NNPCS"
+      query: "*/IASISC{2}/IASIPCS{1-240}/NNPCS"
 
     nonNormalisedPrincipalComponentScore3:
-      query: "*/IASISC{3}/IASIPCS/NNPCS"
+      query: "*/IASISC{3}/IASIPCS{1-240}/NNPCS"
 
-    cloudFree1:
-      query: "*/IASIL1CS{1}/FCPH"
+    cloudFree:
+      query: "*/IASIL1CS{1-7}/FCPH"
 
-    cloudFree2:
-      query: "*/IASIL1CS{2}/FCPH"
+    scaledMeanAvhrrRadiance:
+      query: "*/IASIL1CS{1-7}/AVHRCHN/SMRA"
 
-    cloudFree3:
-      query: "*/IASIL1CS{3}/FCPH"
-
-    cloudFree4:
-      query: "*/IASIL1CS{4}/FCPH"
-
-    cloudFree5:
-      query: "*/IASIL1CS{5}/FCPH"
-
-    cloudFree6:
-      query: "*/IASIL1CS{6}/FCPH"
-
-    cloudFree7:
-      query: "*/IASIL1CS{7}/FCPH"
-
-    scaledMeanAvhrrRadiance1:
-      query: "*/IASIL1CS{1}/AVHRCHN/SMRA"
-
-    scaledMeanAvhrrRadiance2:
-      query: "*/IASIL1CS{2}/AVHRCHN/SMRA"
-
-    scaledMeanAvhrrRadiance3:
-      query: "*/IASIL1CS{3}/AVHRCHN/SMRA"
-
-    scaledMeanAvhrrRadiance4:
-      query: "*/IASIL1CS{4}/AVHRCHN/SMRA"
-
-    scaledMeanAvhrrRadiance5:
-      query: "*/IASIL1CS{5}/AVHRCHN/SMRA"
-
-    scaledMeanAvhrrRadiance6:
-      query: "*/IASIL1CS{6}/AVHRCHN/SMRA"
-
-    scaledMeanAvhrrRadiance7:
-      query: "*/IASIL1CS{7}/AVHRCHN/SMRA"
-
-    scaledStandardDeviationAvhrrRadiance1:
-      query: "*/IASIL1CS{1}/AVHRCHN/SSDR"
-
-    scaledStandardDeviationAvhrrRadiance2:
-      query: "*/IASIL1CS{2}/AVHRCHN/SSDR"
-
-    scaledStandardDeviationAvhrrRadiance3:
-      query: "*/IASIL1CS{3}/AVHRCHN/SSDR"
-
-    scaledStandardDeviationAvhrrRadiance4:
-      query: "*/IASIL1CS{4}/AVHRCHN/SSDR"
-
-    scaledStandardDeviationAvhrrRadiance5:
-      query: "*/IASIL1CS{5}/AVHRCHN/SSDR"
-
-    scaledStandardDeviationAvhrrRadiance6:
-      query: "*/IASIL1CS{6}/AVHRCHN/SSDR"
-
-    scaledStandardDeviationAvhrrRadiance7:
-      query: "*/IASIL1CS{7}/AVHRCHN/SSDR"
+    scaledStandardDeviationAvhrrRadiance:
+      query: "*/IASIL1CS{1-7}/AVHRCHN/SSDR"
 
     cloudAmount:
       query: "*/CLDMNT"
@@ -484,36 +241,24 @@ encoder:
     - name: Channel
       source: variables/sensorChannelNumberIasichn
       path: "*/IASICHN"
-    - name: Avhrchn1
-      source: variables/sensorChannelNumberAvhrchn1
-      path: "*/IASIL1CS{1}/AVHRCHN"
-    - name: Avhrchn2
-      source: variables/sensorChannelNumberAvhrchn2
-      path: "*/IASIL1CS{2}/AVHRCHN"
-    - name: Avhrchn3
-      source: variables/sensorChannelNumberAvhrchn3
-      path: "*/IASIL1CS{3}/AVHRCHN"
-    - name: Avhrchn4
-      source: variables/sensorChannelNumberAvhrchn4
-      path: "*/IASIL1CS{4}/AVHRCHN"
-    - name: Avhrchn5
-      source: variables/sensorChannelNumberAvhrchn5
-      path: "*/IASIL1CS{5}/AVHRCHN"
-    - name: Avhrchn6
-      source: variables/sensorChannelNumberAvhrchn6
-      path: "*/IASIL1CS{6}/AVHRCHN"
-    - name: Avhrchn7
-      source: variables/sensorChannelNumberAvhrchn7
-      path: "*/IASIL1CS{7}/AVHRCHN"
-    # Variable length: appending can fail if the size changes
+    - name: IasiBand
+      path: "*/IASIL1CB{1-10}"
+    - name: AvhrrScene
+      path: "*/IASIL1CS{1-7}"
+    - name: AvhrrChannel
+      source: variables/sensorChannelNumberAvhrchn
+      path: "*/IASIL1CS{1-7}/AVHRCHN"
+    - name: Iasiqf
+      path: "*/IASIQF{1-3}"
+    # Variable length: read as the first 240 elements
     - name: Iasipcs1
-      path: "*/IASISC{1}/IASIPCS"
-    # Variable length: appending can fail if the size changes
+      path: "*/IASISC{1}/IASIPCS{1-240}"
+    # Variable length: read as the first 240 elements
     - name: Iasipcs2
-      path: "*/IASISC{2}/IASIPCS"
-    # Variable length: appending can fail if the size changes
+      path: "*/IASISC{2}/IASIPCS{1-240}"
+    # Variable length: read as the first 240 elements
     - name: Iasipcs3
-      path: "*/IASISC{3}/IASIPCS"
+      path: "*/IASISC{3}/IASIPCS{1-240}"
 
   globals:
     - name: "description"
@@ -657,200 +402,29 @@ encoder:
       longName: "Height Of Station"
       units: "m"
 
-    - name: "MetaData/startChannelIasiqf1"
-      source: variables/startChannelIasiqf1
-      chunks: [1000000]
-      longName: "Start Channel (1)"
+    - name: "MetaData/startChannelIasiqf"
+      source: variables/startChannelIasiqf
+      longName: "Start Channel"
 
-    - name: "MetaData/startChannelIasiqf2"
-      source: variables/startChannelIasiqf2
-      chunks: [1000000]
-      longName: "Start Channel (2)"
+    - name: "MetaData/endChannelIasiqf"
+      source: variables/endChannelIasiqf
+      longName: "End Channel"
 
-    - name: "MetaData/startChannelIasiqf3"
-      source: variables/startChannelIasiqf3
-      chunks: [1000000]
-      longName: "Start Channel (3)"
+    - name: "MetaData/qualityFlags"
+      source: variables/qualityFlags
+      longName: "GqisFlagQual - individual IASI-System quality flag"
 
-    - name: "MetaData/endChannelIasiqf1"
-      source: variables/endChannelIasiqf1
-      chunks: [1000000]
-      longName: "End Channel (1)"
+    - name: "MetaData/startChannelIasil1cb"
+      source: variables/startChannelIasil1cb
+      longName: "Start Channel"
 
-    - name: "MetaData/endChannelIasiqf2"
-      source: variables/endChannelIasiqf2
-      chunks: [1000000]
-      longName: "End Channel (2)"
+    - name: "MetaData/endChannelIasil1cb"
+      source: variables/endChannelIasil1cb
+      longName: "End Channel"
 
-    - name: "MetaData/endChannelIasiqf3"
-      source: variables/endChannelIasiqf3
-      chunks: [1000000]
-      longName: "End Channel (3)"
-
-    - name: "MetaData/qualityFlags1"
-      source: variables/qualityFlags1
-      chunks: [1000000]
-      longName: "GqisFlagQual - individual IASI-System quality flag (1)"
-
-    - name: "MetaData/qualityFlags2"
-      source: variables/qualityFlags2
-      chunks: [1000000]
-      longName: "GqisFlagQual - individual IASI-System quality flag (2)"
-
-    - name: "MetaData/qualityFlags3"
-      source: variables/qualityFlags3
-      chunks: [1000000]
-      longName: "GqisFlagQual - individual IASI-System quality flag (3)"
-
-    - name: "MetaData/startChannelIasil1cb1"
-      source: variables/startChannelIasil1cb1
-      chunks: [1000000]
-      longName: "Start Channel (1)"
-
-    - name: "MetaData/startChannelIasil1cb2"
-      source: variables/startChannelIasil1cb2
-      chunks: [1000000]
-      longName: "Start Channel (2)"
-
-    - name: "MetaData/startChannelIasil1cb3"
-      source: variables/startChannelIasil1cb3
-      chunks: [1000000]
-      longName: "Start Channel (3)"
-
-    - name: "MetaData/startChannelIasil1cb4"
-      source: variables/startChannelIasil1cb4
-      chunks: [1000000]
-      longName: "Start Channel (4)"
-
-    - name: "MetaData/startChannelIasil1cb5"
-      source: variables/startChannelIasil1cb5
-      chunks: [1000000]
-      longName: "Start Channel (5)"
-
-    - name: "MetaData/startChannelIasil1cb6"
-      source: variables/startChannelIasil1cb6
-      chunks: [1000000]
-      longName: "Start Channel (6)"
-
-    - name: "MetaData/startChannelIasil1cb7"
-      source: variables/startChannelIasil1cb7
-      chunks: [1000000]
-      longName: "Start Channel (7)"
-
-    - name: "MetaData/startChannelIasil1cb8"
-      source: variables/startChannelIasil1cb8
-      chunks: [1000000]
-      longName: "Start Channel (8)"
-
-    - name: "MetaData/startChannelIasil1cb9"
-      source: variables/startChannelIasil1cb9
-      chunks: [1000000]
-      longName: "Start Channel (9)"
-
-    - name: "MetaData/startChannelIasil1cb10"
-      source: variables/startChannelIasil1cb10
-      chunks: [1000000]
-      longName: "Start Channel (10)"
-
-    - name: "MetaData/endChannelIasil1cb1"
-      source: variables/endChannelIasil1cb1
-      chunks: [1000000]
-      longName: "End Channel (1)"
-
-    - name: "MetaData/endChannelIasil1cb2"
-      source: variables/endChannelIasil1cb2
-      chunks: [1000000]
-      longName: "End Channel (2)"
-
-    - name: "MetaData/endChannelIasil1cb3"
-      source: variables/endChannelIasil1cb3
-      chunks: [1000000]
-      longName: "End Channel (3)"
-
-    - name: "MetaData/endChannelIasil1cb4"
-      source: variables/endChannelIasil1cb4
-      chunks: [1000000]
-      longName: "End Channel (4)"
-
-    - name: "MetaData/endChannelIasil1cb5"
-      source: variables/endChannelIasil1cb5
-      chunks: [1000000]
-      longName: "End Channel (5)"
-
-    - name: "MetaData/endChannelIasil1cb6"
-      source: variables/endChannelIasil1cb6
-      chunks: [1000000]
-      longName: "End Channel (6)"
-
-    - name: "MetaData/endChannelIasil1cb7"
-      source: variables/endChannelIasil1cb7
-      chunks: [1000000]
-      longName: "End Channel (7)"
-
-    - name: "MetaData/endChannelIasil1cb8"
-      source: variables/endChannelIasil1cb8
-      chunks: [1000000]
-      longName: "End Channel (8)"
-
-    - name: "MetaData/endChannelIasil1cb9"
-      source: variables/endChannelIasil1cb9
-      chunks: [1000000]
-      longName: "End Channel (9)"
-
-    - name: "MetaData/endChannelIasil1cb10"
-      source: variables/endChannelIasil1cb10
-      chunks: [1000000]
-      longName: "End Channel (10)"
-
-    - name: "MetaData/channelScaleFactor1"
-      source: variables/channelScaleFactor1
-      chunks: [1000000]
-      longName: "Channel Scale Factor (1)"
-
-    - name: "MetaData/channelScaleFactor2"
-      source: variables/channelScaleFactor2
-      chunks: [1000000]
-      longName: "Channel Scale Factor (2)"
-
-    - name: "MetaData/channelScaleFactor3"
-      source: variables/channelScaleFactor3
-      chunks: [1000000]
-      longName: "Channel Scale Factor (3)"
-
-    - name: "MetaData/channelScaleFactor4"
-      source: variables/channelScaleFactor4
-      chunks: [1000000]
-      longName: "Channel Scale Factor (4)"
-
-    - name: "MetaData/channelScaleFactor5"
-      source: variables/channelScaleFactor5
-      chunks: [1000000]
-      longName: "Channel Scale Factor (5)"
-
-    - name: "MetaData/channelScaleFactor6"
-      source: variables/channelScaleFactor6
-      chunks: [1000000]
-      longName: "Channel Scale Factor (6)"
-
-    - name: "MetaData/channelScaleFactor7"
-      source: variables/channelScaleFactor7
-      chunks: [1000000]
-      longName: "Channel Scale Factor (7)"
-
-    - name: "MetaData/channelScaleFactor8"
-      source: variables/channelScaleFactor8
-      chunks: [1000000]
-      longName: "Channel Scale Factor (8)"
-
-    - name: "MetaData/channelScaleFactor9"
-      source: variables/channelScaleFactor9
-      chunks: [1000000]
-      longName: "Channel Scale Factor (9)"
-
-    - name: "MetaData/channelScaleFactor10"
-      source: variables/channelScaleFactor10
-      chunks: [1000000]
-      longName: "Channel Scale Factor (10)"
+    - name: "MetaData/channelScaleFactor"
+      source: variables/channelScaleFactor
+      longName: "Channel Scale Factor"
 
     - name: "MetaData/sensorChannelNumberIasichn"
       source: variables/sensorChannelNumberIasichn
@@ -911,173 +485,27 @@ encoder:
       chunks: [1000000]
       longName: "Avhrr Channel Combination"
 
-    - name: "MetaData/yAngularPositionFromCentreOfGravity1"
-      source: variables/yAngularPositionFromCentreOfGravity1
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (1)"
+    - name: "MetaData/yAngularPositionFromCentreOfGravity"
+      source: variables/yAngularPositionFromCentreOfGravity
+      longName: "Y Angular Position From Centre Of Gravity"
       units: "degree"
 
-    - name: "MetaData/yAngularPositionFromCentreOfGravity2"
-      source: variables/yAngularPositionFromCentreOfGravity2
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (2)"
+    - name: "MetaData/zAngularPositionFromCentreOfGravity"
+      source: variables/zAngularPositionFromCentreOfGravity
+      longName: "Z Angular Position From Centre Of Gravity"
       units: "degree"
 
-    - name: "MetaData/yAngularPositionFromCentreOfGravity3"
-      source: variables/yAngularPositionFromCentreOfGravity3
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (3)"
-      units: "degree"
+    - name: "MetaData/sensorChannelNumberAvhrchn"
+      source: variables/sensorChannelNumberAvhrchn
+      longName: "Channel Number"
 
-    - name: "MetaData/yAngularPositionFromCentreOfGravity4"
-      source: variables/yAngularPositionFromCentreOfGravity4
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (4)"
-      units: "degree"
+    - name: "MetaData/channelScaleFactor1"
+      source: variables/channelScaleFactor1
+      longName: "Channel Scale Factor"
 
-    - name: "MetaData/yAngularPositionFromCentreOfGravity5"
-      source: variables/yAngularPositionFromCentreOfGravity5
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (5)"
-      units: "degree"
-
-    - name: "MetaData/yAngularPositionFromCentreOfGravity6"
-      source: variables/yAngularPositionFromCentreOfGravity6
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (6)"
-      units: "degree"
-
-    - name: "MetaData/yAngularPositionFromCentreOfGravity7"
-      source: variables/yAngularPositionFromCentreOfGravity7
-      chunks: [1000000]
-      longName: "Y Angular Position From Centre Of Gravity (7)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity1"
-      source: variables/zAngularPositionFromCentreOfGravity1
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (1)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity2"
-      source: variables/zAngularPositionFromCentreOfGravity2
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (2)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity3"
-      source: variables/zAngularPositionFromCentreOfGravity3
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (3)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity4"
-      source: variables/zAngularPositionFromCentreOfGravity4
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (4)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity5"
-      source: variables/zAngularPositionFromCentreOfGravity5
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (5)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity6"
-      source: variables/zAngularPositionFromCentreOfGravity6
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (6)"
-      units: "degree"
-
-    - name: "MetaData/zAngularPositionFromCentreOfGravity7"
-      source: variables/zAngularPositionFromCentreOfGravity7
-      chunks: [1000000]
-      longName: "Z Angular Position From Centre Of Gravity (7)"
-      units: "degree"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn1"
-      source: variables/sensorChannelNumberAvhrchn1
-      longName: "Channel Number (1)"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn2"
-      source: variables/sensorChannelNumberAvhrchn2
-      longName: "Channel Number (2)"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn3"
-      source: variables/sensorChannelNumberAvhrchn3
-      longName: "Channel Number (3)"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn4"
-      source: variables/sensorChannelNumberAvhrchn4
-      longName: "Channel Number (4)"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn5"
-      source: variables/sensorChannelNumberAvhrchn5
-      longName: "Channel Number (5)"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn6"
-      source: variables/sensorChannelNumberAvhrchn6
-      longName: "Channel Number (6)"
-
-    - name: "MetaData/sensorChannelNumberAvhrchn7"
-      source: variables/sensorChannelNumberAvhrchn7
-      longName: "Channel Number (7)"
-
-    - name: "MetaData/channelScaleFactor11"
-      source: variables/channelScaleFactor11
-      longName: "Channel Scale Factor (1)"
-
-    - name: "MetaData/channelScaleFactor12"
-      source: variables/channelScaleFactor12
-      longName: "Channel Scale Factor (2)"
-
-    - name: "MetaData/channelScaleFactor13"
-      source: variables/channelScaleFactor13
-      longName: "Channel Scale Factor (3)"
-
-    - name: "MetaData/channelScaleFactor14"
-      source: variables/channelScaleFactor14
-      longName: "Channel Scale Factor (4)"
-
-    - name: "MetaData/channelScaleFactor15"
-      source: variables/channelScaleFactor15
-      longName: "Channel Scale Factor (5)"
-
-    - name: "MetaData/channelScaleFactor16"
-      source: variables/channelScaleFactor16
-      longName: "Channel Scale Factor (6)"
-
-    - name: "MetaData/channelScaleFactor17"
-      source: variables/channelScaleFactor17
-      longName: "Channel Scale Factor (7)"
-
-    - name: "MetaData/channelScaleFactor21"
-      source: variables/channelScaleFactor21
-      longName: "Channel Scale Factor (1)"
-
-    - name: "MetaData/channelScaleFactor22"
-      source: variables/channelScaleFactor22
-      longName: "Channel Scale Factor (2)"
-
-    - name: "MetaData/channelScaleFactor23"
-      source: variables/channelScaleFactor23
-      longName: "Channel Scale Factor (3)"
-
-    - name: "MetaData/channelScaleFactor24"
-      source: variables/channelScaleFactor24
-      longName: "Channel Scale Factor (4)"
-
-    - name: "MetaData/channelScaleFactor25"
-      source: variables/channelScaleFactor25
-      longName: "Channel Scale Factor (5)"
-
-    - name: "MetaData/channelScaleFactor26"
-      source: variables/channelScaleFactor26
-      longName: "Channel Scale Factor (6)"
-
-    - name: "MetaData/channelScaleFactor27"
-      source: variables/channelScaleFactor27
-      longName: "Channel Scale Factor (7)"
+    - name: "MetaData/channelScaleFactor2"
+      source: variables/channelScaleFactor2
+      longName: "Channel Scale Factor"
 
     - name: "MetaData/surfaceType1"
       source: variables/surfaceType1
@@ -1172,109 +600,18 @@ encoder:
       source: variables/nonNormalisedPrincipalComponentScore3
       longName: "NON-NORMALISED Principal Component Score (3)"
 
-    - name: "ObsValue/cloudFree1"
-      source: variables/cloudFree1
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (1)"
+    - name: "ObsValue/cloudFree"
+      source: variables/cloudFree
+      longName: "Fraction Of Clear Pixels In Hirs Fov"
 
-    - name: "ObsValue/cloudFree2"
-      source: variables/cloudFree2
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (2)"
-
-    - name: "ObsValue/cloudFree3"
-      source: variables/cloudFree3
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (3)"
-
-    - name: "ObsValue/cloudFree4"
-      source: variables/cloudFree4
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (4)"
-
-    - name: "ObsValue/cloudFree5"
-      source: variables/cloudFree5
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (5)"
-
-    - name: "ObsValue/cloudFree6"
-      source: variables/cloudFree6
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (6)"
-
-    - name: "ObsValue/cloudFree7"
-      source: variables/cloudFree7
-      chunks: [1000000]
-      longName: "Fraction Of Clear Pixels In Hirs Fov (7)"
-
-    - name: "ObsValue/scaledMeanAvhrrRadiance1"
-      source: variables/scaledMeanAvhrrRadiance1
-      longName: "Scaled Mean Avhrr Radiance (1)"
+    - name: "ObsValue/scaledMeanAvhrrRadiance"
+      source: variables/scaledMeanAvhrrRadiance
+      longName: "Scaled Mean Avhrr Radiance"
       units: "W m-2 sr-1 m"
 
-    - name: "ObsValue/scaledMeanAvhrrRadiance2"
-      source: variables/scaledMeanAvhrrRadiance2
-      longName: "Scaled Mean Avhrr Radiance (2)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledMeanAvhrrRadiance3"
-      source: variables/scaledMeanAvhrrRadiance3
-      longName: "Scaled Mean Avhrr Radiance (3)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledMeanAvhrrRadiance4"
-      source: variables/scaledMeanAvhrrRadiance4
-      longName: "Scaled Mean Avhrr Radiance (4)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledMeanAvhrrRadiance5"
-      source: variables/scaledMeanAvhrrRadiance5
-      longName: "Scaled Mean Avhrr Radiance (5)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledMeanAvhrrRadiance6"
-      source: variables/scaledMeanAvhrrRadiance6
-      longName: "Scaled Mean Avhrr Radiance (6)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledMeanAvhrrRadiance7"
-      source: variables/scaledMeanAvhrrRadiance7
-      longName: "Scaled Mean Avhrr Radiance (7)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance1"
-      source: variables/scaledStandardDeviationAvhrrRadiance1
-      longName: "Scaled Standard Deviation Avhrr Radiance (1)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance2"
-      source: variables/scaledStandardDeviationAvhrrRadiance2
-      longName: "Scaled Standard Deviation Avhrr Radiance (2)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance3"
-      source: variables/scaledStandardDeviationAvhrrRadiance3
-      longName: "Scaled Standard Deviation Avhrr Radiance (3)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance4"
-      source: variables/scaledStandardDeviationAvhrrRadiance4
-      longName: "Scaled Standard Deviation Avhrr Radiance (4)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance5"
-      source: variables/scaledStandardDeviationAvhrrRadiance5
-      longName: "Scaled Standard Deviation Avhrr Radiance (5)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance6"
-      source: variables/scaledStandardDeviationAvhrrRadiance6
-      longName: "Scaled Standard Deviation Avhrr Radiance (6)"
-      units: "W m-2 sr-1 m"
-
-    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance7"
-      source: variables/scaledStandardDeviationAvhrrRadiance7
-      longName: "Scaled Standard Deviation Avhrr Radiance (7)"
+    - name: "ObsValue/scaledStandardDeviationAvhrrRadiance"
+      source: variables/scaledStandardDeviationAvhrrRadiance
+      longName: "Scaled Standard Deviation Avhrr Radiance"
       units: "W m-2 sr-1 m"
 
     - name: "ObsValue/cloudAmount"

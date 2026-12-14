@@ -93,65 +93,17 @@ bufr:
     radiometerIdentifier4:
       query: "*/RAID[4]"
 
-    sensorChannelNumber1:
-      query: "*/ATNCHV{1}/INCN"
+    sensorChannelNumber:
+      query: "*/ATNCHV{1-5}/INCN"
 
-    sensorChannelNumber2:
-      query: "*/ATNCHV{2}/INCN"
+    log10OfTemperatureRadianceCentralWavenumber:
+      query: "*/ATNCHV{1-5}/LOGRCW"
 
-    sensorChannelNumber3:
-      query: "*/ATNCHV{3}/INCN"
+    bandwidthCorrectionCoefficient1ForAtovs:
+      query: "*/ATNCHV{1-5}/BWCC1"
 
-    sensorChannelNumber4:
-      query: "*/ATNCHV{4}/INCN"
-
-    sensorChannelNumber5:
-      query: "*/ATNCHV{5}/INCN"
-
-    log10OfTemperatureRadianceCentralWavenumber1:
-      query: "*/ATNCHV{1}/LOGRCW"
-
-    log10OfTemperatureRadianceCentralWavenumber2:
-      query: "*/ATNCHV{2}/LOGRCW"
-
-    log10OfTemperatureRadianceCentralWavenumber3:
-      query: "*/ATNCHV{3}/LOGRCW"
-
-    log10OfTemperatureRadianceCentralWavenumber4:
-      query: "*/ATNCHV{4}/LOGRCW"
-
-    log10OfTemperatureRadianceCentralWavenumber5:
-      query: "*/ATNCHV{5}/LOGRCW"
-
-    bandwidthCorrectionCoefficient1ForAtovs1:
-      query: "*/ATNCHV{1}/BWCC1"
-
-    bandwidthCorrectionCoefficient1ForAtovs2:
-      query: "*/ATNCHV{2}/BWCC1"
-
-    bandwidthCorrectionCoefficient1ForAtovs3:
-      query: "*/ATNCHV{3}/BWCC1"
-
-    bandwidthCorrectionCoefficient1ForAtovs4:
-      query: "*/ATNCHV{4}/BWCC1"
-
-    bandwidthCorrectionCoefficient1ForAtovs5:
-      query: "*/ATNCHV{5}/BWCC1"
-
-    bandwidthCorrectionCoefficient2ForAtovs1:
-      query: "*/ATNCHV{1}/BWCC2"
-
-    bandwidthCorrectionCoefficient2ForAtovs2:
-      query: "*/ATNCHV{2}/BWCC2"
-
-    bandwidthCorrectionCoefficient2ForAtovs3:
-      query: "*/ATNCHV{3}/BWCC2"
-
-    bandwidthCorrectionCoefficient2ForAtovs4:
-      query: "*/ATNCHV{4}/BWCC2"
-
-    bandwidthCorrectionCoefficient2ForAtovs5:
-      query: "*/ATNCHV{5}/BWCC2"
+    bandwidthCorrectionCoefficient2ForAtovs:
+      query: "*/ATNCHV{1-5}/BWCC2"
 
     softwareIdentification:
       query: "*/SWID"
@@ -187,20 +139,8 @@ bufr:
     instrumentTemperature4:
       query: "*/TMINST[4]"
 
-    brightnessTemperature1:
-      query: "*/ATNCHV{1}/TMBRST"
-
-    brightnessTemperature2:
-      query: "*/ATNCHV{2}/TMBRST"
-
-    brightnessTemperature3:
-      query: "*/ATNCHV{3}/TMBRST"
-
-    brightnessTemperature4:
-      query: "*/ATNCHV{4}/TMBRST"
-
-    brightnessTemperature5:
-      query: "*/ATNCHV{5}/TMBRST"
+    brightnessTemperature:
+      query: "*/ATNCHV{1-5}/TMBRST"
 
     # QualityMarker
     scanLineStatusFlagsForAtovs:
@@ -212,37 +152,17 @@ bufr:
     fieldOfViewQualityFlagsForAtovs:
       query: "*/FOVQ"
 
-    channelQualityFlagsForAtovs1:
-      query: "*/ATNCHV{1}/ACQF"
+    channelQualityFlagsForAtovs:
+      query: "*/ATNCHV{1-5}/ACQF"
 
-    channelQualityFlagsForAtovs2:
-      query: "*/ATNCHV{2}/ACQF"
-
-    channelQualityFlagsForAtovs3:
-      query: "*/ATNCHV{3}/ACQF"
-
-    channelQualityFlagsForAtovs4:
-      query: "*/ATNCHV{4}/ACQF"
-
-    channelQualityFlagsForAtovs5:
-      query: "*/ATNCHV{5}/ACQF"
-
-    noiseEquivalentDeltaTemperatureNedtQuality1:
-      query: "*/ATNCHV{1}/NEDTQW"
-
-    noiseEquivalentDeltaTemperatureNedtQuality2:
-      query: "*/ATNCHV{2}/NEDTQW"
-
-    noiseEquivalentDeltaTemperatureNedtQuality3:
-      query: "*/ATNCHV{3}/NEDTQW"
-
-    noiseEquivalentDeltaTemperatureNedtQuality4:
-      query: "*/ATNCHV{4}/NEDTQW"
-
-    noiseEquivalentDeltaTemperatureNedtQuality5:
-      query: "*/ATNCHV{5}/NEDTQW"
+    noiseEquivalentDeltaTemperatureNedtQuality:
+      query: "*/ATNCHV{1-5}/NEDTQW"
 
 encoder:
+  dimensions:
+    - name: Atnchv
+      path: "*/ATNCHV{1-5}"
+
   globals:
     - name: "description"
       type: string
@@ -430,110 +350,22 @@ encoder:
       chunks: [1000000]
       longName: "Radiometer Identifier"
 
-    - name: "MetaData/sensorChannelNumber1"
-      source: variables/sensorChannelNumber1
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (1)"
+    - name: "MetaData/sensorChannelNumber"
+      source: variables/sensorChannelNumber
+      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number"
 
-    - name: "MetaData/sensorChannelNumber2"
-      source: variables/sensorChannelNumber2
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (2)"
-
-    - name: "MetaData/sensorChannelNumber3"
-      source: variables/sensorChannelNumber3
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (3)"
-
-    - name: "MetaData/sensorChannelNumber4"
-      source: variables/sensorChannelNumber4
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (4)"
-
-    - name: "MetaData/sensorChannelNumber5"
-      source: variables/sensorChannelNumber5
-      chunks: [1000000]
-      longName: "TOVS/ATOVS/AVHRR Instrumentation Channel Number (5)"
-
-    - name: "MetaData/log10OfTemperatureRadianceCentralWavenumber1"
-      source: variables/log10OfTemperatureRadianceCentralWavenumber1
-      chunks: [1000000]
-      longName: "LOG-10 Of (TEMPERATURE-RADIANCE Central WAVENUMBER) (1)"
+    - name: "MetaData/log10OfTemperatureRadianceCentralWavenumber"
+      source: variables/log10OfTemperatureRadianceCentralWavenumber
+      longName: "LOG-10 Of (TEMPERATURE-RADIANCE Central WAVENUMBER)"
       units: "log(m-1)"
 
-    - name: "MetaData/log10OfTemperatureRadianceCentralWavenumber2"
-      source: variables/log10OfTemperatureRadianceCentralWavenumber2
-      chunks: [1000000]
-      longName: "LOG-10 Of (TEMPERATURE-RADIANCE Central WAVENUMBER) (2)"
-      units: "log(m-1)"
+    - name: "MetaData/bandwidthCorrectionCoefficient1ForAtovs"
+      source: variables/bandwidthCorrectionCoefficient1ForAtovs
+      longName: "Bandwidth Correction Coefficient 1 For Atovs"
 
-    - name: "MetaData/log10OfTemperatureRadianceCentralWavenumber3"
-      source: variables/log10OfTemperatureRadianceCentralWavenumber3
-      chunks: [1000000]
-      longName: "LOG-10 Of (TEMPERATURE-RADIANCE Central WAVENUMBER) (3)"
-      units: "log(m-1)"
-
-    - name: "MetaData/log10OfTemperatureRadianceCentralWavenumber4"
-      source: variables/log10OfTemperatureRadianceCentralWavenumber4
-      chunks: [1000000]
-      longName: "LOG-10 Of (TEMPERATURE-RADIANCE Central WAVENUMBER) (4)"
-      units: "log(m-1)"
-
-    - name: "MetaData/log10OfTemperatureRadianceCentralWavenumber5"
-      source: variables/log10OfTemperatureRadianceCentralWavenumber5
-      chunks: [1000000]
-      longName: "LOG-10 Of (TEMPERATURE-RADIANCE Central WAVENUMBER) (5)"
-      units: "log(m-1)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient1ForAtovs1"
-      source: variables/bandwidthCorrectionCoefficient1ForAtovs1
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 1 For Atovs (1)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient1ForAtovs2"
-      source: variables/bandwidthCorrectionCoefficient1ForAtovs2
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 1 For Atovs (2)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient1ForAtovs3"
-      source: variables/bandwidthCorrectionCoefficient1ForAtovs3
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 1 For Atovs (3)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient1ForAtovs4"
-      source: variables/bandwidthCorrectionCoefficient1ForAtovs4
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 1 For Atovs (4)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient1ForAtovs5"
-      source: variables/bandwidthCorrectionCoefficient1ForAtovs5
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 1 For Atovs (5)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient2ForAtovs1"
-      source: variables/bandwidthCorrectionCoefficient2ForAtovs1
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 2 For Atovs (1)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient2ForAtovs2"
-      source: variables/bandwidthCorrectionCoefficient2ForAtovs2
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 2 For Atovs (2)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient2ForAtovs3"
-      source: variables/bandwidthCorrectionCoefficient2ForAtovs3
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 2 For Atovs (3)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient2ForAtovs4"
-      source: variables/bandwidthCorrectionCoefficient2ForAtovs4
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 2 For Atovs (4)"
-
-    - name: "MetaData/bandwidthCorrectionCoefficient2ForAtovs5"
-      source: variables/bandwidthCorrectionCoefficient2ForAtovs5
-      chunks: [1000000]
-      longName: "Bandwidth Correction Coefficient 2 For Atovs (5)"
+    - name: "MetaData/bandwidthCorrectionCoefficient2ForAtovs"
+      source: variables/bandwidthCorrectionCoefficient2ForAtovs
+      longName: "Bandwidth Correction Coefficient 2 For Atovs"
 
     - name: "MetaData/softwareIdentification"
       source: variables/softwareIdentification
@@ -595,34 +427,9 @@ encoder:
       longName: "Instrument Temperature"
       units: "K"
 
-    - name: "ObsValue/brightnessTemperature1"
-      source: variables/brightnessTemperature1
-      chunks: [1000000]
-      longName: "Brightness Temperature (1)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature2"
-      source: variables/brightnessTemperature2
-      chunks: [1000000]
-      longName: "Brightness Temperature (2)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature3"
-      source: variables/brightnessTemperature3
-      chunks: [1000000]
-      longName: "Brightness Temperature (3)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature4"
-      source: variables/brightnessTemperature4
-      chunks: [1000000]
-      longName: "Brightness Temperature (4)"
-      units: "K"
-
-    - name: "ObsValue/brightnessTemperature5"
-      source: variables/brightnessTemperature5
-      chunks: [1000000]
-      longName: "Brightness Temperature (5)"
+    - name: "ObsValue/brightnessTemperature"
+      source: variables/brightnessTemperature
+      longName: "Brightness Temperature"
       units: "K"
 
     # QualityMarker
@@ -641,57 +448,11 @@ encoder:
       chunks: [1000000]
       longName: "Field Of View Quality Flags For Atovs"
 
-    - name: "QualityMarker/channelQualityFlagsForAtovs1"
-      source: variables/channelQualityFlagsForAtovs1
-      chunks: [1000000]
-      longName: "Channel Quality Flags For Atovs (1)"
+    - name: "QualityMarker/channelQualityFlagsForAtovs"
+      source: variables/channelQualityFlagsForAtovs
+      longName: "Channel Quality Flags For Atovs"
 
-    - name: "QualityMarker/channelQualityFlagsForAtovs2"
-      source: variables/channelQualityFlagsForAtovs2
-      chunks: [1000000]
-      longName: "Channel Quality Flags For Atovs (2)"
-
-    - name: "QualityMarker/channelQualityFlagsForAtovs3"
-      source: variables/channelQualityFlagsForAtovs3
-      chunks: [1000000]
-      longName: "Channel Quality Flags For Atovs (3)"
-
-    - name: "QualityMarker/channelQualityFlagsForAtovs4"
-      source: variables/channelQualityFlagsForAtovs4
-      chunks: [1000000]
-      longName: "Channel Quality Flags For Atovs (4)"
-
-    - name: "QualityMarker/channelQualityFlagsForAtovs5"
-      source: variables/channelQualityFlagsForAtovs5
-      chunks: [1000000]
-      longName: "Channel Quality Flags For Atovs (5)"
-
-    - name: "QualityMarker/noiseEquivalentDeltaTemperatureNedtQuality1"
-      source: variables/noiseEquivalentDeltaTemperatureNedtQuality1
-      chunks: [1000000]
-      longName: "Noise equivalent delta temperature (NEdT) quality indi (1)"
-      units: "K"
-
-    - name: "QualityMarker/noiseEquivalentDeltaTemperatureNedtQuality2"
-      source: variables/noiseEquivalentDeltaTemperatureNedtQuality2
-      chunks: [1000000]
-      longName: "Noise equivalent delta temperature (NEdT) quality indi (2)"
-      units: "K"
-
-    - name: "QualityMarker/noiseEquivalentDeltaTemperatureNedtQuality3"
-      source: variables/noiseEquivalentDeltaTemperatureNedtQuality3
-      chunks: [1000000]
-      longName: "Noise equivalent delta temperature (NEdT) quality indi (3)"
-      units: "K"
-
-    - name: "QualityMarker/noiseEquivalentDeltaTemperatureNedtQuality4"
-      source: variables/noiseEquivalentDeltaTemperatureNedtQuality4
-      chunks: [1000000]
-      longName: "Noise equivalent delta temperature (NEdT) quality indi (4)"
-      units: "K"
-
-    - name: "QualityMarker/noiseEquivalentDeltaTemperatureNedtQuality5"
-      source: variables/noiseEquivalentDeltaTemperatureNedtQuality5
-      chunks: [1000000]
-      longName: "Noise equivalent delta temperature (NEdT) quality indi (5)"
+    - name: "QualityMarker/noiseEquivalentDeltaTemperatureNedtQuality"
+      source: variables/noiseEquivalentDeltaTemperatureNedtQuality
+      longName: "Noise equivalent delta temperature (NEdT) quality indi"
       units: "K"
